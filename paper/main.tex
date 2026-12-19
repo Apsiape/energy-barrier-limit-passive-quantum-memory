@@ -15,6 +15,19 @@
 \captionsetup{labelsep=period}
 \setlength{\textfloatsep}{16pt plus 4pt minus 2pt}
 \usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+% Characters of the Lean excerpt in the appendix (ActualText keeps the double-struck letters when copied)
+\usepackage{accsupp}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03B2}{\ensuremath{\beta}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{2102}{\BeginAccSupp{method=hex,unicode,ActualText=2102}\ensuremath{\mathbb{C}}\EndAccSupp{}}
+\DeclareUnicodeCharacter{2115}{\BeginAccSupp{method=hex,unicode,ActualText=2115}\ensuremath{\mathbb{N}}\EndAccSupp{}}
+\DeclareUnicodeCharacter{211D}{\BeginAccSupp{method=hex,unicode,ActualText=211D}\ensuremath{\mathbb{R}}\EndAccSupp{}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
 \setcounter{tocdepth}{1}
 \hypersetup{pdftitle={The energy-barrier scale limits passive quantum memory for every local Hamiltonian},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
 \newtheorem{mainthm}{Theorem}
@@ -100,16 +113,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-How long can a passive quantum memory protect a qubit at fixed positive temperature? In a box of side $L$ in dimension $D\ge2$, local stabilizer codes have energy barriers of order at most $L^{D-2}$, and recent constructions in $D\ge3$ keep a qubit at low temperature for times $T$ with $\log T$ of that order up to logarithms. We prove that in $D\ge3$ no bounded finite-range Hamiltonian, commuting or not, does better under Gibbs-preserving Markovian noise with uniform single-site dissipation: storing even one qubit or one secret bit at fixed accuracy requires $\log T\le CL^{D-2}$ up to powers of $\log L$. For the complete exact Davies--Metropolis bath at a sufficiently low fixed temperature these constructions satisfy our assumptions and match this bound up to logarithms. In $D\ge3$, limits at this scale were known only for commuting Hamiltonians and their small perturbations. In the plane, storing $k$ qubits or secret bits on $N$ sites requires $\log(1+T)\le C\log^4(2+N/k)$. The bounds limit private information: for each waiting time $T$, one finite measurement of the purified bath, fixed before the input, leaves at most $C\exp(-cu^{1/4})$ nats of conditional mutual information per site in the plane and $Cu^{-2/(D-2)}$ up to logarithms for $D\ge3$, where $u=1+\log(1+T)$, for every encoding and reference. Public classical data can survive longer. Two finite-dimensional results carry the proof: small conditional mutual information bounds entanglement cost through the conditioning entropy and local dimension, and that cost with a second conditional mutual information bounds the correlations left by a measurement on one subsystem of a purification.
+How long can a passive quantum memory protect a qubit at fixed positive temperature? In a box of side $L$ in dimension $D\ge2$, local stabilizer codes have energy barriers of order at most $L^{D-2}$, and recent constructions in $D\ge3$ keep a qubit at low temperature for times $T$ with $\log T$ of that order up to logarithms. We prove that in $D\ge3$ no bounded finite-range Hamiltonian, commuting or not, does better under Gibbs-preserving Markovian noise with uniform single-site dissipation: storing even one qubit or one secret bit at fixed accuracy requires $\log T\le CL^{D-2}$ up to powers of $\log L$. For the complete exact Davies--Metropolis bath at a sufficiently low fixed temperature these constructions satisfy our assumptions and match this bound up to logarithms. In $D\ge3$, limits at this scale were known only for commuting Hamiltonians and their small perturbations. In the plane, storing $k$ qubits or secret bits on $N$ sites requires $\log(1+T)\le C\log^4(2+N/k)$. The bounds limit private information: for each waiting time $T$, one finite measurement of the purified bath, fixed before the input, leaves at most $C\exp(-cu^{1/4})$ nats of conditional mutual information per site in the plane and $Cu^{-2/(D-2)}$ up to logarithms for $D\ge3$, where $u=1+\log(1+T)$, for every encoding and reference. Public classical data can survive longer. Two finite-dimensional results carry the proof: small conditional mutual information bounds entanglement cost through the conditioning entropy and local dimension, and that cost with a second conditional mutual information bounds the correlations left by a measurement on one subsystem of a purification. Lean 4 proofs cover the upper bounds for finite environments and both finite-dimensional information results.
 \end{abstract}
 \begin{center}\small
 The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work. The authors take responsibility for every claim \mbox{(see \hyperref[method]{How this work was done}).}
-\par\phantomsection\label{archive}Archive and source files: \href{https://doi.org/10.5281/zenodo.25401693}{doi:10.5281/zenodo.25401693}.
-The main theorems were first deposited there in December 2026.
+\par\phantomsection\label{archive}Archive, LaTeX and Lean sources: \href{https://doi.org/10.5281/zenodo.25401693}{doi:10.5281/zenodo.25401693}.
+Theorems~\ref{law}--\ref{onecopy} were first deposited there on \mbox{18~December~2026}, and the Lean proofs described in Appendix~\ref{lean} on \mbox{19~December~2026}.
 \end{center}
 \vspace{-3pt}\noindent{\small\textit{Keywords}\quad self-correcting quantum memory, private information, entanglement cost, Gibbs states\par
 \noindent\textit{2020 MSC}\quad 81P45, 81P73, 81S22, 82B10, 82C10\par}
-\par\vspace{-1pt}
+\par\vspace{-4pt}
 {\small
 \setlength{\baselineskip}{10.6pt}
 \renewcommand{\numberline}[1]{\makebox[1.95em][l]{#1}}
@@ -130,10 +143,10 @@ The main theorems were first deposited there in December 2026.
 \input{locality}
 \input{recovery}
 \input{shells}
-\addtocontents{toc}{\protect\columnbreak}
 \keeppart\part{Recovery in higher dimensions}
 \input{ordered}
 \input{multiplicative}
+\addtocontents{toc}{\protect\columnbreak}
 \input{recursion}
 \input{broad}
 \keeppart\part{Storage bounds}
@@ -146,5 +159,6 @@ The main theorems were first deposited there in December 2026.
 \input{rank}
 \input{example}
 \input{imports}\par
+\input{lean}\par
 {\normalsize\raggedright\input{references}}
 \end{document}

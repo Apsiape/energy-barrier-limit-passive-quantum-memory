@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Barrier.TheoremA",
+    "Barrier.TheoremB",
+    "Barrier.TheoremD",
+    "Barrier.TheoremE",
+    "Barrier.Nonvacuity",
+    "Barrier.Nontriviality"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

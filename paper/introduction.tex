@@ -98,14 +98,14 @@ Planar local stabilizers & Constant energy barrier for a logical error & Bravyi-
 Planar commuting qubits & Joint Bell lifetime ${aT=O_\delta((N/k)\log(2+N/k))}$ & Wang \mbox{\cite[Theorem~11.1]{wang}}\\\addlinespace[4pt]
 Planar general interactions & Polynomial cutoff for one qubit & Earlier work \mbox{\cite[Theorem~D]{plane}}\\\addlinespace[4pt]
 Commuting, $D=3$ & Joint Bell cutoff $u=O_\delta(L)$ & Wang \cite[Theorem~10.1 and Proposition~9.5]{wang}\\\addlinespace[3pt]
-Stabilizers, $D\ge3$ & Specified Pauli dynamics and encodings, $\log T=O(L^{D-2})$ & Yuan \cite[Theorem~73]{yuan}\\\addlinespace[3pt]
+Stabilizers, $D\ge3$ & Specified Pauli dynamics and encodings, $\log T=O(L^{D-2})$ & Yuan \cite[Theorem~73]{yuan}, Wang \cite[Theorem~23]{wanglife}\\\addlinespace[3pt]
 Commuting or weakly perturbed, $D\ge3$ & Classical outcome, density $O(u^{-2/(D-2)})$ & Earlier work \cite[Theorems~A and~F]{private}\\\addlinespace[3pt]
 General, $D\ge2$ & Quantum register, density $O(u^{-2/(D-1)})$ & Earlier work \cite[Theorem~D]{private}\\\addlinespace[3pt]
 General planar interactions & Classical outcome, density $O(\exp(-cu^{1/4}))$ & This paper, \thref{law}\\\addlinespace[3pt]
 General, $D\ge3$ & Classical outcome, density $O(u^{-2/(D-2)})$ up to logs & This paper, \thref{law}\\
 \bottomrule
 \end{tabular}
-\caption{Storage limits under the dynamics of each source. Density is conditional mutual information per site. In the planar Bell estimate $a$ denotes Wang's dissipation strength.}\label{landscape}
+\caption{Storage limits under the dynamics of each source. Density is conditional mutual information per site. The planar Bell estimate holds at fixed thickness, and $a$ denotes Wang's dissipation strength.}\label{landscape}
 \end{table}
 
 \subsection{What the storage test changes}
@@ -123,7 +123,8 @@ turns it into an upper bound by a reversible-chain comparison. His
 single-qubit Pauli dynamics includes $X,Z$ updates with a heat-bath rate
 comparison. The input lies in the code space or uses the decoder-defined
 thermal encoding. The test is recovery of the entire register at
-entanglement fidelity $2/3$.
+entanglement fidelity $2/3$. Wang \cite[Theorems 23 and 29]{wanglife} gives the per-qubit ceiling
+$\log\kappa T\le\beta B_D+O(\log L)$ with $B_D=O(L^{D-2})$ for stabilizer codes, also for individual logical qubits.
 
 Wang also bounded joint Bell storage for
 stabilizer Hamiltonians in every $D\ge3$ and for commuting Hamiltonians
@@ -242,4 +243,5 @@ the information inequalities. Part II compares the local state with a
 Gibbs state and treats the plane, adapting \cite[Sections 6--8 and
 Appendix A]{plane}. Part III treats higher dimensions. Part IV combines
 disjoint measurements and converts information into lifetimes. The appendices cover broadcasting, Schmidt number, spatial decay and prior results.
-The proofs are analytic. No result has been formally verified.
+Appendix~\ref{lean} describes Lean~4 proofs of Theorems~\ref{law} and~\ref{higher} for finite environments and of
+Theorems~\ref{static}--\ref{onecopy}.

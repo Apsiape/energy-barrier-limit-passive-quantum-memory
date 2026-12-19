@@ -1,0 +1,134 @@
+\clearpage
+\section{Lean formalization}\label{lean}
+\noindent Lean~4 proves Theorems~\ref{law} and~\ref{higher} for finite-dimensional environments under
+Assumptions~\mbox{\ref{local}--\ref{bath}}, Definitions~\mbox{\ref{channel}--\ref{formdef}} and the constants of
+Table~\ref{constants}, Theorem~\ref{static} under Assumption~\ref{local}, and Theorems~\ref{costbound}
+and~\ref{onecopy} for all finite registers. The table also lists two auxiliary checks. The comparator targets are
+Theorems~\ref{law}, \ref{higher}, \ref{costbound} and~\ref{onecopy} and the two auxiliary checks, all stated in
+\texttt{lean/Statements.lean}. Theorem~\ref{static} is stated with definitions from the proof modules; it is audited
+and replayed as a dependency of Theorem~\ref{law}. The formalization excludes Propositions~\ref{davies}
+and~\ref{lower} and the sharpness claims of Section~\ref{discussion}, which rest on Proposition~\ref{davies} and on
+Yuan's construction.
+
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.28\linewidth}p{.51\linewidth}@{}}
+\toprule
+Result & Lean declaration & Scope and hypotheses\\
+\midrule
+Theorem~\ref{law}
+& \texttt{Barrier.TheoremA}
+& \raggedright\arraybackslash Boxes and tori in every dimension $D\ge2$, either filter, every $T\ge0$ and every
+finite-dimensional dilation. The constants depend only on the microscopic bounds and the bath. For each $T$ and
+dilation one finite measurement of $E$ serves every reference and input, with the bounds
+\eqref{planarlaw}--\eqref{strong} for all three quantities.\\
+\addlinespace[.6em]
+Theorem~\ref{higher}
+& \texttt{Barrier.TheoremB}
+& \raggedright\arraybackslash The same class. The secret test, with average block error and secrecy at most $1/16$,
+and for each $\delta>0$ the Bell test imply the cutoffs \eqref{eq:cut46}. Encoder and decoder may depend on $T$.\\
+\addlinespace[.6em]
+Theorem~\ref{static}
+& \texttt{Barrier.TheoremC}
+& \raggedright\arraybackslash Boxes and tori in every dimension $D\ge2$ under Assumption~\ref{local}. Both
+inequalities of \eqref{rankhyp}, hence \eqref{onetest}, for all large $h$, every piece of Definition~\ref{pieces}, every
+site test basis and every joint state. The thresholds for $C_0$ and $c_0$ depend only on the microscopic bounds. The
+reference is carried by non-interacting sites outside the lattice regions.\\
+\addlinespace[.6em]
+Theorem~\ref{costbound}
+& \texttt{Barrier.TheoremD}
+& \raggedright\arraybackslash All finite registers and states, with absolute constants.\\
+\addlinespace[.6em]
+Theorem~\ref{onecopy}
+& \texttt{Barrier.TheoremE}
+& \raggedright\arraybackslash All finite registers and pure states. The minimum over finite measurements is
+attained.\\
+\addlinespace[.6em]
+Normalization
+& \texttt{Barrier.Nontriviality}
+& \raggedright\arraybackslash At $H=0$ the time-filter form is finite and equals half the sum of squared KMS
+commutator norms.\\
+\addlinespace[.6em]
+Example
+& \texttt{Barrier.Nonvacuity}
+& \raggedright\arraybackslash For every $D\ge2$, $L\ge1$, $\beta>0$ and positive time-filter width, one qubit under depolarizing
+noise meets all hypotheses of Theorems~\ref{law} and~\ref{higher}, evolves at every positive time and passes the Bell
+test at $T=0$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The last two rows show that the formal hypotheses are not vacuous, but only for one non-interacting
+qubit. That interacting and noncommuting Hamiltonians with the exact Davies--Metropolis bath satisfy
+Assumptions~\ref{markov} and~\ref{bath} is Proposition~\ref{davies}, which is proved in this paper and not in Lean.
+
+\par\Needspace{7\baselineskip}\noindent
+Lean assumes a finite environment; the finite-span reduction of Definition~\ref{channel} is proved only in the paper.
+Finiteness of the form is also assumed for the time filter, where it holds automatically in finite dimension.
+Otherwise the formal hypotheses are as general as the printed ones or more general: scalar terms are allowed, and the
+constants are uniform in the Hamiltonian, the generator and the environment.
+
+\Needspace{27\baselineskip}
+\paragraph{Formal statement of Theorem~\ref{law}.}
+\begingroup\footnotesize
+\begin{verbatim}
+def UniformBound (V : Matrix (S × E) S ℂ) (N bound : ℝ) : Prop :=
+  (∃ P : POVM E, ∀ (R : Type) [Fintype R] [DecidableEq R] (ρ : Op (R × S)),
+    State ρ → cmi (observe P (output V ρ)) / N ≤ bound) ∧
+  (∀ (n : ℕ) (p : Prior n) (ρ : Fin n → Op S), (∀ i, State (ρ i)) →
+    advantage V (cq p ρ) / N ≤ bound) ∧
+  (∀ (R : Type) [Fintype R] [DecidableEq R] (ρ : Op (R × S)), Pure ρ →
+    advantage V ρ / N ≤ bound)
+
+/-- All channels allowed by the fixed parameters. L^D always counts positions. -/
+def AtWait (m : Micro) (b : Bath)
+    (goal : ∀ (S E : Type) [Fintype S] [DecidableEq S] [Fintype E] [DecidableEq E],
+      ℕ → ℝ → SuperC S → Matrix (S × E) S ℂ → Prop) : Prop :=
+  ∀ (L : ℕ), 1 ≤ L → ∀ (Vtx : Type) [Fintype Vtx] [DecidableEq Vtx]
+    (periodic : Bool) (loc : Vtx → Point m L) (d : Sites Vtx) (h : Interaction d),
+    LocalBounds m L periodic loc h →
+    ∀ F gen P, Dynamics b m.β (energy h) F gen P →
+    ∀ T : ℝ, 0 ≤ T → ∀ (E : Type) [Fintype E] [DecidableEq E]
+      (V : Matrix (Config d × E) (Config d) ℂ), IsDilation (P T 0) V →
+        goal (Config d) E L T (P T 0) V
+
+def TheoremA_statement : Prop :=
+  ∀ (m : Micro) (b : Bath), ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
+    AtWait m b fun _ _ _ _ _ _ L T _ V =>
+      UniformBound V ((L : ℝ)^m.D) (C * rate m.D c (clock T))
+\end{verbatim}
+\endgroup
+
+\noindent The record \texttt{m} holds the bounds of Assumption~\ref{local} and $\beta$, and \texttt{b} holds the
+filter and $c_d$ of Assumption~\ref{bath}, so $c,C$ cannot depend on $L$, $T$ or the input. \texttt{LocalBounds} is
+Assumption~\ref{local}, and \texttt{Dynamics} collects Assumptions~\ref{markov} and~\ref{bath} for the generator
+path \texttt{gen} and propagator \texttt{P}. \texttt{IsDilation (P T 0) V} makes $V$ a Stinespring isometry of
+$\mathcal N_T$. In \texttt{UniformBound} the three clauses are the conditional mutual information after one
+measurement of $E$, the private information of every ensemble, and twice the coherent information. \texttt{clock T}
+is $u=1+\log(1+T)$ and \texttt{rate} is the right side of \eqref{planarlaw}--\eqref{strong} without $C$.
+All definitions are in \texttt{lean/Statements.lean}, which imports only Mathlib.
+
+\paragraph{Axioms, versions and checks.}
+All seven declarations depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The comparator of Lean~4.35.0 matched its six targets against \texttt{lean/Challenge.lean}
+and replayed the proofs in the Lean kernel and in the independent Nanoda kernel.
+\begin{verbatim}
+lean-toolchain   leanprover/lean4:v4.35.0
+Lean commit      eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+mathlib          56a005855ea17e0b0958f73ec801ae140b0a1679
+SHA-256 of lean/SHA256SUMS
+8295f19eb2a7215d7d3aee9f25a405d4120d2b4901689d560d7846824f1cf340
+\end{verbatim}
+
+\par\Needspace{12\baselineskip}
+\paragraph{Reproduction.}
+The archive on p.~\pageref{archive} contains \texttt{lean/}. With Lean~4.35.0 installed through \texttt{elan}, Git
+and network access, and \texttt{lake-manifest.json} kept in place, run these commands in order from \texttt{lean/},
+stopping on any error.
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env lean -j1 -M6144 scripts/Audit.lean
+\end{verbatim}
+The last command checks all 10,318 compiled declarations in the 1,024 project modules against the three axioms above.
+\texttt{lean/README.md} describes the optional comparison in both kernels.

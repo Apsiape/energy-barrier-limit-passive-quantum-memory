@@ -1,6 +1,6 @@
 \Needspace{8\baselineskip}
 \section[Discussion and outlook]{Discussion and outlook}\label{discussion}
-For the measurement in \thref{law}, the conditional mutual information per site $I(R:S_T\mid Z)/N$ tends to zero as the waiting time grows. It may
+For the measurement in \thref{law}, \mbox{$I(R:S_T\mid Z)/N$}, the conditional mutual information per site, tends to zero as the waiting time grows. It may
 still be difficult to implement the measurement. The construction allows collective access to the entire environment,
 including its purification. Restricting the observer to spatially local operations or to the mixed bath alone changes
 the problem.
@@ -28,7 +28,7 @@ gap $x$ in Definition~\textup{\ref{exact}} equals $P/\sqrt2$ for the single gap 
 every other gap, whether or not equal gaps are grouped. On mixtures of Pauli error labels of a code state with an
 untouched reference the bath therefore acts exactly as the reversible classical chain with rates
 $(\kappa/2)\min(1,e^{-\beta\Delta E})$, which depend only on the syndrome, are bounded per qubit and include $Y$
-updates, as the lifetime argument after \cite[Eq.~(23)]{yuan} for the thermal encoding \cite[Eq.~(C3)]{yuan}
+updates, as the lifetime argument after \cite[Eq.~(23)]{yuan} for the thermal encoding \mbox{\cite[Eq.~(C3)]{yuan}}
 requires. Definition~\textup{\ref{exact}} and \pref{davies} give Assumptions~\textup{\ref{markov}} and
 \textup{\ref{bath}} for the same generator.\par\Needspace{5\baselineskip}
 At a sufficiently low fixed temperature and for each fixed $\eps>0$, this
@@ -41,4 +41,6 @@ $\log T\ge cL^{D-2}\log^{-(1+\eps)}L$ \cite[Eq.~(25)]{yuan}. For this bath the p
 The proofs use finite-dimensional entropy inequalities, analytic interpolation and geometric counting. The arguments
 with auxiliary copies take limits of finite ensembles. The spatial estimates bound finite matrix products before
 optimizing the size of a region. The example in Appendix~\textup{\ref{example}} is evaluated by an exact determinant
-calculation. No numerical computation or formal proof certificate enters the results.
+calculation. No numerical computation enters the results. Lean~4 proofs of Theorems~\ref{law} and~\ref{higher} for finite
+environments and of Theorems~\ref{static}--\ref{onecopy} were added afterwards and replayed in two kernels
+(Appendix~\ref{lean}).
