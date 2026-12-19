@@ -1,0 +1,45 @@
+\section[Secret bits and qubits]{Private information limits secret bits and joint Bell storage}\label{storage}
+Let $B_T$ denote an upper bound on $I(R:S_T\mid Z)$ with the measurement quantifiers of \thref{law}. We include the
+one-use reductions of \cite[Propositions 8.1 and 8.3]{private}. For the joint Bell test the relevant baseline depends
+on the entire register size.
+
+\begin{lem}[Secret messages]\label{secret}
+For the classical test of Definition~\textup{\ref{scores}},
+\[
+ B_T\ge(1-\eps-p_e)k\log2
+ -(1+\eps)h_2(\eps/(1+\eps))-h_2(p_e)\ge c k .
+\]
+\end{lem}
+\begin{proof}
+By secrecy and data processing the joint law of $M,Z$ is within distance $\eps$ of the uniform message times the
+answer marginal. The common mixture proof of \lref{continuity} costs only $\eps k\log2$ plus the mixing entropy here,
+since classical conditional entropy is nonnegative. This lower bounds $H(M\mid Z)$. Decode and condition on the error
+bit to bound ${H(M\mid S_T Z)\le h_2(p_e)+p_e k\log2}$. At $\eps,p_e\le1/16$ the two binary terms sum to at most
+$[2+\log(16\cdot17)]/16$ by $h_2(t)\le t\log(e/t)$. This is less than $(14/16)\log2$, giving a positive coefficient
+already for $k=1$.
+\end{proof}
+
+\begin{lem}[Joint Bell advantage]\label{bell}
+For $d=2^k$, $k\ge1$, the recovered Bell probability $F\ge1/d+\delta$ implies $B_T\ge c_\delta k$.
+\end{lem}
+\begin{proof}
+Decode after the waiting channel and condition on the bath outcome. Denote the decoded pair states by $\rho_z$.
+Measure the reference in a random orthonormal basis and the decoded register in the conjugate basis, giving outcomes
+$M,V$. For each fixed basis, $I(M:V\mid Z)\le B_T$ by data processing. The ensemble $\rho_z$ is common to the bases.
+
+The average match effect is $(I+d\Phi_d)/(d+1)$. Indeed the second moment of a Haar unit vector projector is
+$(I+\mathrm{Swap})/[d(d+1)]$ by the Gaussian moment computation of \lref{moments} below. Transpose the second factor
+and sum over the $d$ basis vectors. Thus the mean match probability is $p=(1+dF)/(d+1)$. For products of the two
+conditional marginals the mean is at most $2/(d+1)$ since a product has Bell probability at most $1/d$. Pinsker's
+inequality applied to the binary match event and Jensen's inequality therefore give
+$B_T\ge2(d\delta/(d+1))^2$.
+
+The same second moment gives mean collision probability for $M$ at most $2/(d+1)$ in each branch. Shannon entropy
+dominates negative log collision probability by Jensen, so the mean of $H(M\mid Z)$ over bases is at least
+$\log((d+1)/2)$. The error indicator gives a mean $H(M\mid VZ)$ at most $\log2+(1-p)\log d$. Consequently
+$B_T\ge p\log d-2\log2$. Use $p\ge d\delta/(d+1)$ for large $k$ and the first lower bound for the finitely many smaller $k$.
+\end{proof}
+
+\begin{proof}[Proof of \thref{lifetime} in the plane]
+Apply the two lemmas to \eqref{planarlaw}, then take logarithms and enlarge the constant to include bounded $N/k$.
+\end{proof}

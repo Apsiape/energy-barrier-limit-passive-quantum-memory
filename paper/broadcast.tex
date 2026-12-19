@@ -1,0 +1,70 @@
+\section[The broadcasting inequality]{The broadcasting inequality for regularized formation}\label{broadcast}
+We give a convex-roof proof of the broadcasting theorem of Wyderka, Brinster, Kampermann, Bru\ss\ and Kondra
+\cite[Theorem 1]{wb}. See also Schmitt's marginal bound \cite[Theorem 1.1]{schmitt} and Parentin and Ganardi on
+broadcast regularization \cite{pg}. The theorem of Wyderka et al.\ uses operational entanglement cost under local operations and
+classical communication. We use only the proof below for the regularized formation formula of
+Definition~\textup{\ref{formdef}}. The proof explains why the cost in \eqref{costeq} must be regularized in this argument.
+
+\begin{lem}[Symmetrized insertions]\label{insertion}
+Let $\tau$ be fixed on $m$ pairs, with every matched pair marginal $\xi$. Let $\ell=\lfloor\alpha n\rfloor$ with
+$0<\alpha<1/(2m)$. Denote by $\omega_n$ the uniform symmetrization over pair positions of
+$\tau^{\otimes\ell}\otimes\xi^{\otimes(n-m\ell)}$. Then
+$\ddist(\omega_n,\xi^{\otimes n})\le C_{\tau,m}\alpha$.
+\end{lem}
+\begin{proof}
+First insert one block in $L$ independent pairs and symmetrize, obtaining $\eta_L$. Work on the support of
+$W=\xi^{\otimes L}$. All inserted states are supported there, since each single-pair support projection has
+probability one. We claim
+\[
+ \tr(\eta_L-W)W^{-1}(\eta_L-W)
+             =\tr\eta_L W^{-1}\eta_L-1\le C_{\tau,m} L^{-2}.
+\]
+Expand the bilinear term using two independent uniformly chosen ordered embeddings. If they share at most one
+position the cross trace is one. Indeed, at each noncommon position at least one tensor is an independent $\xi$
+there, cancelling the inverse on that position, and tracing down leaves the common marginal $\xi$ if there is a
+shared position. Cauchy--Schwarz in the weighted Hilbert--Schmidt pairing bounds all terms by their common diagonal
+value $\tr\tau(\xi^{\otimes m})^{-1}\tau$. The chance of at least two coincidences is $O_m(L^{-2})$ by the union
+bound over two positions.
+
+In spectral bases of $\eta_L,W$ the left side is $\sum_{ij}|\langle u_i|v_j\rangle|^2(a_i-b_j)^2/b_j$ with
+eigenvalues $a_i,b_j$. It dominates $\norm{\sqrt{\eta_L}-\sqrt W}_2^2$, which dominates $\ddist^2$ since
+$\Fid\ge\tr\sqrt{\eta_L}\sqrt W$. For each of $\ell$ insertions symmetrize first within the remaining independent
+positions, then over the entire list. Each change costs $C_{\tau,m}/L$ by contractivity, with $L\ge n/2$. Sum by the
+triangle inequality.
+\end{proof}
+
+\begin{lem}[Truncating independent formation ensembles]\label{truncate}
+For fixed $\alpha$ and $\eps>0$, the state $\omega_n$ lies at purified distance tending to zero as $n\to\infty$ from
+a state of Schmidt number at most
+\[
+ r_n=\left\lceil\exp\{\ell\EC(\tau)+(n-m\ell)\EC(\xi)+2n\eps\}\right\rceil .
+\]
+\end{lem}
+\begin{proof}
+For each of $\tau,\xi$ choose a fixed block length and an optimal formation ensemble with cost per instance within
+$\eps$ of the limit. Use independent blocks and bounded remainders. Draw each ensemble member and then a Schmidt
+index with its Schmidt probability. The negative log of that probability has expectation equal to the mean
+entanglement in the block. For fixed block lengths these are independent variables from two finite laws, with
+zero-probability indices omitted. Their total variance is $O(n)$ and the bounded leftovers cost $O(1)$. The mean is
+at most $\ell\EC(\tau)+(n-m\ell)\EC(\xi)+n\eps+O(1)$ since $\ell+n-m\ell\le n$. By Chebyshev's inequality the mass of
+coefficients with probability below $1/r_n$ tends to zero. Retaining the others gives at most $r_n$ coefficients per
+vector. Apply \lref{ensemble} and symmetrize by the same permutation on both sides, preserving the Schmidt-number bound.
+\end{proof}
+
+\begin{thm}[Broadcasting {\cite[Theorem 1]{wb}}]\label{wbthm}
+In the notation of \lref{insertion},
+\[
+ m\EC(\xi)\le\EC(\tau).
+\]
+\end{thm}
+\begin{proof}
+Lemmas~\textup{\ref{insertion}}, \ref{truncate} and \ref{ensemble} give an ensemble of $\xi^{\otimes n}$ with mean tail past
+$r_n$ at most $(C_{\tau,m}\alpha+o(1))^2$, as $n\to\infty$ with $\alpha,\eps,\tau,m$ fixed. A member of tail $u$ has
+entropy at most $\log r_n+\log 2+un\log d$ by splitting into leading and discarded indices, where $d$ is the smaller
+single-pair dimension. Divide by $n$ and use the formation infimum. Thus
+\[
+ \EC(\xi)\le\alpha\EC(\tau)+(1-m\alpha)\EC(\xi)
+        +2\eps+C_{\tau,m}^2\alpha^2\log d
+\]
+after the limit. Send $\eps$ to zero, cancel $\EC(\xi)$, divide by $\alpha$ and let $\alpha\downarrow0$.
+\end{proof}

@@ -1,0 +1,328 @@
+\section[Comparison with a Gibbs state]{Approximate site identities give a Gibbs comparison}\label{patch}
+The proof in this section works in every dimension. We first express the approximation problem as a distance in a
+weighted matrix norm. We give the full-boundary estimate by exchanging a patch with a Gibbs copy. We then prove that
+any bound on the distance gives a state with an arbitrary exterior potential, and derive the ordinary Markov bound
+with that potential. These arguments adapt \cite[Lemmas 9.3, C.4 and D.1--D.5]{private} so that both spatial estimates can enter directly in place of the exchange.
+
+\begin{defn}[Distance to operators outside a patch]\label{avoid}
+With $s=1/p$ as above, let
+\[
+ V=\rho^s e^{sK},\quad \norm{M}_*=\norm{Me^{-sK}}_p,\quad
+ \mathcal A_Q=I_Q\otimes\mathcal B(Q^c),\quad
+ d(Q)=\inf_{M\in\mathcal A_Q}\norm{V-M}_* .
+\]
+We say that an operator in $\mathcal A_Q$ avoids $Q$. To vary both
+the list and the matrix we write
+\[
+ \begin{gathered}
+ n_K(M)=\|M e^{-sK}\|_p,\qquad
+ d_K(Q,M)=\inf_{B\in\mathcal A_Q}n_K(M-B),\\
+ j_K(U,M)^2=\sum_{j:\,\mathrm{site}(j)\in U} n_K([A_j,M])^2 .
+ \end{gathered}
+\]
+Thus $d(Q)=d_K(Q,V)$ and $g_s(U)=j_K(U,V)^2$.
+All these spaces include the reference. We have $d(Q)\le1$, and the tests in \eqref{tests} are squares of
+$\norm{[A_j,V]}_*$. We write $\Gamma_x^H(M)=e^{xH}Me^{-xH}$ and drop the superscript for $H=K$.
+\end{defn}
+
+\begin{lem}[Short imaginary times]\label{radius}
+For a local term or site operator $O$ and an interaction list with the fixed bounds,
+$\norm{\ad_K^j(O)}\le C^j j!\norm O$. For any prescribed $q>0$, if $|x|$ is sufficiently small, the commutator
+expansion of $\Gamma_x(O)$ from degree $j$ onward has norm sum at most $C e^{-qj}\norm O$. If $K_0$ differs by local
+terms of total norm $v_0$, then
+\[
+ \norm{e^{xK}e^{-xK_0}},\ \norm{e^{xK_0}e^{-xK}}\le e^{C|x|v_0}
+\]
+for such $x$. The bounds hold with a fixed number of layers of spins per site.
+\end{lem}
+\begin{proof}
+At step $i$ a nonzero commutator must meet a union of at most $Ci$ sites, giving total incident norm at most $C'i$.
+Each commutator costs at most twice the product of the norms. Multiplication and then summation of the exponential
+series give the first two bounds, also for a prescribed sequence of lists. The left logarithmic derivative of
+$e^{xK}e^{-xK_0}$ is $\Gamma_x^K(K-K_0)$. Each summand has bounded norm relative to its initial norm. Integrate along
+the segment, and do the same for the inverse.
+\end{proof}
+
+\begin{lem}[Exchange at the full boundary cost]\label{exchange}
+Order the sites of any patch $P$. Let $b_P$ be the total strength of terms crossing its boundary plus the largest
+total strength of internal terms crossing from a prefix to the rest of $P$, in units of $K$. Then
+\begin{equation}\label{sweep}
+ d(P)\le C\sqrt{1+|P|}\, e^{Cs b_P}\sqrt{g_s(P)} .
+\end{equation}
+\end{lem}
+\begin{proof}
+Put $K_0=K_P+K_{P^c}$, where subscripts keep only terms internal to the indicated set. Append an independent copy
+$P'$ in density $\gamma=e^{-K_P}/\tr e^{-K_P}$ with Hamiltonian $K_{P'}$. For the pair of lists use
+$\widetilde K=K+K_{P'}$, $D=\rho^s\otimes\gamma^s$ and $E(O)=OD-D\Gamma_s^{\widetilde K}(O)$. Then
+$E(O_1O_2)=O_1 E(O_2)+E(O_1)\Gamma_s^{\widetilde K}(O_2)$. The error vanishes on the added copy. At a site the swap
+is $\sum_a A_{xa}\otimes A'_{xa}$ with identical matrix bases, by pairing with product matrices in trace. Its error
+is bounded in Schatten $p$ by $C\sum_a\norm{[A_{xa},V]}_*$ by \lref{radius}.
+
+Let $U_j$ swap a prefix. The lists $\widetilde K$ and $U_j\widetilde K U_j^\dagger$ differ only on terms crossing the
+prefix or patch boundary, with total change at most $4b_P$. Thus $\norm{\Gamma_s^{\widetilde K}(U_j)}\le e^{Cs b_P}$.
+Expanding the product error of the complete swap $U$ uses one such prefix per summand and a unitary suffix on the
+left. Cauchy--Schwarz bounds $\norm{E(U)}_p$ by the right side of \eqref{sweep}.
+
+For $G=e^{sK}e^{-sK_0}$ and $M=\rho^sG$, commutation of $U$ with $K_0+K_{P'}$ gives
+\[
+ E(U)(G\otimes I)=[U,M\otimes\gamma^s].
+\]
+Multiply on the right by $U$ and contract the copy against $\gamma^{1-s}$. The contraction has norm at most one by
+Schatten duality since $\norm{\gamma^{1-s}}_{1/(1-s)}=1$. The two terms become $\gamma^s\otimes Z$ for an exterior
+matrix $Z$, and $M$. Multiply by $G^{-1}$. Both changes of weight cost at most $e^{Cs b_P}$. Finally
+$(\gamma^s\otimes Z)G^{-1}$ is an exterior matrix times $e^{-sK}$ since $\gamma^s e^{sK_P}$ is scalar.
+\end{proof}
+
+\subsection{The exterior weight can have arbitrarily small eigenvalues}
+Write $E_0=P^c$ including the reference, $J=P^{+w}\setminus P$, $F_0=E_0\setminus J$, $n=1+|P|+|J|$. Neighbourhoods
+of the exterior retain all its nonspatial systems. Throughout this comparison $p=2m$ is as in Definition~\textup{\ref{pieces}}.
+
+\begin{lem}[Relative truncation]\label{relative}
+Write $K_l,K_{0l}$ for restrictions of $K,K_0$ to terms internal to $P^{+w}$, with $K_0$ as in \lref{exchange}. There
+is a matrix
+\[
+ B=e^{-sK_l}(I_P\otimes Y)e^{-sK_l},\quad Y\ge0,\quad \tr B^m=1,
+\]
+such that $\norm{\rho-B^m}_1\le C(n+w)^C(e^{-cw}+d(P))$.
+\end{lem}
+\begin{proof}
+Let $M_*\in\mathcal A_P$ attain $d(P)$ in Definition~\textup{\ref{avoid}}. Write $M_*e^{-sK}=(\gamma^s\otimes Z)e^{sK_0}e^{-sK}$ by
+absorbing exterior factors into $Z$; its Schatten $p$ distance to $\rho^s$ is $d(P)$. Normalize in Schatten $p$, at most doubling the error. When an error before normalization
+is larger than $1/2$ the trace bound two suffices with any normalized comparison. For $V_0=K-K_0=K_l-K_{0l}$ set
+\[
+ R(x)=e^{xK}e^{-xK_0}e^{xK_{0l}}e^{-xK_l},\qquad
+ R'R^{-1}=\Gamma_x^K\left(V_0-\Gamma_{-x}^{K_0}\Gamma_x^{K_{0l}}V_0\right).
+\]
+For each crossing term the coefficients through degree $\lfloor w/(3r)\rfloor$ vanish. A nested commutator of that
+length cannot reach any omitted term, and replacing $K_{0l}$ by $K_0$ gives zero. The expansion at total degree $j$
+costs at most $(Cx)^j$ times the starting norm by \lref{radius} and the multinomial formula. Integration gives
+$\norm{R(s)-I}\le Cn e^{-cw}$ when the latter is small. Right multiplication by $R(s)$ therefore truncates the last
+two factors at this cost on the normalized approximant, regardless of boundary strength. Normalize once more to get
+$W_l$. Then $B=W_l^\dagger W_l$ has the stated form. Telescope the $p$ factors of $(W_l^\dagger W_l)^m$ against
+$\rho^s$ using Schatten H\"older.
+\end{proof}
+
+In the next three lemmas abbreviate $K_l$ by $K$ inside the proofs. We include the details of the logarithm
+comparison from \cite[Appendix D]{private}.
+
+\begin{lem}[Regularization on the exterior]\label{regpatch}
+For the sandwich of Lemma~\textup{\ref{relative}}, up to trace error $Ce^{-cw}$ in $B^m$ one can restrict $F_0$ to a support
+and take $B$ faithful there with
+${\norm{H-H_f}\le C(n+w)}$, where $H=-\log B$ and $H_f$ acts only on $F_0$.
+\end{lem}
+\begin{proof}
+Let $d_J=\dim\cH_J$, $Y_f=\tr_JY$. Pinching into $d_J$ blocks gives $Y\le d_J I_J\otimes Y_f$ (apply Cauchy--Schwarz
+to the sum of block vectors after $\sqrt Y$). Restrict to the support of $Y_f$ and add $\xi I_J\otimes Y_f$ to $Y$,
+with $\xi=e^{-C_1(n+w)}$. By duality $\norm{I_J\otimes Y_f}_m\le d_J\norm Y_m$, and
+$\norm{I_P\otimes Y}_m\le e^{2s\norm K}$. Thus the change in $B$ in Schatten $m$ costs at most
+$\xi d_J e^{4s\norm K}$. Normalize in that norm and telescope, costing at most $2m$ times this error. Take $C_1$
+large since $\norm K\le Cn$. The new $Y$ lies between $\xi$ and $d_J+\xi$ times the same rescaled $I_J\otimes Y_f$.
+Congruence by $e^{-sK}$ costs factors $e^{\pm2s\norm K}$ because $K$ misses $F_0$. Operator monotonicity of log gives
+the assertion with $H_f$ the negative logarithm of the rescaled exterior weight.
+\end{proof}
+
+\begin{lem}[Agreement of local evolutions]\label{evolpatch}
+On the regularized support of Lemma~\textup{\ref{regpatch}}, for a site unitary $A$ at depth greater than $3w$ in $P$ and $|t|\le1$,
+\[
+ \norm{B^{\ii t}e^{2\ii stK} A e^{-2\ii stK} B^{-\ii t}-A}
+ \le C(n+w)^C e^{-cw}.
+\]
+\end{lem}
+\begin{proof}
+Let $K_b$ be internal to the radius-$w$ ball at the site and $K_d$ the result of deleting just the boundary terms of
+this ball. Write $G=e^{-sK}$. On the strip of width $1/2$ set
+\[
+ L(z)=B^zG^{-1} e^{(2z-1)sK_b} A e^{-(2z-1)sK_b}G B^{-z}.
+\]
+On the far edge this is unitary since $B^{1/2}G^{-1}$ is a unitary times $\sqrt Y$ by polar decomposition, and
+$\sqrt Y$ commutes with the ball. On the near edge the expression between the $B$ powers is $R A_b(t)R^{-1}$ with
+$R=e^{sK}e^{-sK_d}$ and $A_b(t)=e^{2\ii stK_b}Ae^{-2\ii stK_b}$. The detached exterior cancels. Lemma~\textup{\ref{radius}}
+bounds both norms of $R^{\pm1}$ by a constant since $sw^D$ is bounded.
+
+For $|t|\le w$ truncate the series for $A_b(t)$, the corresponding full evolution and each term of the generator
+$\Gamma_x^K(K-K_d)$, $0\le x\le s$, at degree $\lfloor w/(5r)\rfloor$. The tails are $Ce^{-cw}$ per term by
+\lref{radius}, since $2sw$ is within half the convergence radius. The first two truncations agree and commute with
+the third by separation of supports. Integrating the commutator of $e^{xK}e^{-xK_d}$ with $A_b(t)$ therefore costs
+$Ce^{-cw}$, absorbing powers of $w$ into the exponent. Consequently, for both $A$ and $A^\dagger$,
+\[
+ \norm{R A_b(t)R^{-1}-e^{2\ii stK}Ae^{-2\ii stK}}\le Ce^{-cw}.
+\]
+
+The log norms of $L$ and $L^{-1}$ on either edge are thus bounded above by a constant everywhere and by $Ce^{-cw}$
+for $|\Im z|\le w$. In $|\Im z|\le2$ throughout the strip they are at most $\epsilon=Ce^{-c'w}$. Indeed
+$\Re(C'e^{-c'w}\cos(z-1/4))$ majorizes the edge bounds for $0<c'<\min(c,1)$ and large $C'$. Apply the maximum
+principle to scalar pairings divided by the exponential of this analytic majorant on expanding rectangles. At fixed
+size the strip norms are finite.
+
+On a circle of radius $a$ inside the smaller rectangle, the mean of $\norm{L(z)v}^2$ for unit $v$ is at least the
+squared centre value plus $a^2\norm{L'v}^2$ there, by Taylor expansion. The centre value squared is at least
+$e^{-2\epsilon}$ by the inverse bound, so $\norm{L'}\le C\sqrt\epsilon/a$. Join $d$ to $d+\ii t$ via real part $1/4$
+for $0<d<1/8$. Radii half the distance to the nearer edge give total variation at most $C\sqrt\epsilon(1+\log(1/d))$.
+
+For the two remaining segments, differentiation on the near edge costs at most $C(n+w)^C$. Indeed the commutator with
+$H$ there can use $H-H_f$ since $H_f$ misses $R A_b(t)R^{-1}$, and differentiating $A_b(t)$ costs at most
+$4s\norm{K_b}$. The strip norm is bounded by an absolute constant by three lines. For $L(z)-L(\ii t)$ the near-edge
+Poisson density at $d+\ii t$ is
+\[
+ \sin(2\pi d)/(\cosh(2\pi(y-t))-\cos(2\pi d)).
+\]
+It is at most $Cd/(d^2+(y-t)^2)$ for $|y-t|\le1$ and has tail mass $O(d)$. The opposite edge has mass $2d$.
+Integrating the near-edge Lipschitz bound on that unit interval and the constant elsewhere costs
+$C(n+w)^C d(1+\log(1/d))$. Use $d=e^{-w}$ at both ends and the truncated comparison above at $0$ and $t$.
+\end{proof}
+
+\begin{lem}[A Gibbs state with an exterior term]\label{polarpatch}
+For the original normalized sandwich of \lref{relative}, some Hermitian $V$ supported in $E_0^{+5w}$ satisfies
+\[
+ \left\| B^m-\frac{\exp(-K_l-V)}{\tr\exp(-K_l-V)}\right\|_1
+ \le C(n+w)^C e^{-cw}.
+\]
+\end{lem}
+\begin{proof}
+Use \lref{regpatch}. Set $H_0=2sK$, $U(t)=e^{-\ii tH}e^{\ii tH_0}$. Average over site unitaries on all sites deeper
+than $3w$ by the conditional expectation $\mathcal E$ that traces them out and restores normalized identities.
+Lemma~\textup{\ref{evolpatch}} and telescoping give $\norm{U(t)-\mathcal E U(t)}\le\delta=C(n+w)^C e^{-cw}$ for $|t|\le1$. If
+$\delta$ is larger than a small constant use the trace bound two. Otherwise the polar unitary $V_t$ of
+$\mathcal E U(t)$ is within $2\delta$ of $U(t)$ and supported in $E_0^{+3w}$.
+
+The derivative of $e^{\ii tH_f}V_t$ costs at most a polynomial. Before polar normalization this follows from
+$\norm{H-H_f}+\norm{H_0}$ and the bimodule property of $\mathcal E$ over the exterior. For singular values in
+$[1/2,2]$ the polar operation has bounded derivative by differentiating
+\[
+ (A^\dagger A)^{-1/2}=\pi^{-1}\int_0^\infty v^{-1/2}(A^\dagger A+v I)^{-1}\,\dd v .
+\]
+Thus $D_t=\ii V_t'V_t^\dagger-H_f+V_tH_0V_t^\dagger-H_0$ is Hermitian, polynomially bounded and supported in
+$E_0^{+4w}$, since all disjoint terms cancel. For $W_t=U(t)V_t^\dagger$ differentiation gives
+\[
+ \ii W_t'=H W_t-W_t(H_0+H_f+D_t).
+\]
+
+Average $W_t,D_t$ with a smooth probability density compactly supported in $(-1,1)$ to get $W,D$. With
+$H_1=H_0+H_f+D$, integration by parts gives
+$\norm{HW-WH_1}\le C(n+w)^C\delta$.
+Indeed the derivative integral uses $W_t-I$ and the covariance term uses $(W_t-W)D_t$. The polar unitary $O$ of $W$
+satisfies the same estimate up to a constant and $\norm{O-I}\le C\delta$. To see this put $A=HW-WH_1$. Then
+$[H_1,W^\dagger W]=W^\dagger A-A^\dagger W$, and the resolvent integral bounds the commutator with the inverse square
+root. No exterior log norm occurs.
+
+The generators $mO^\dagger H O$ and $mH_1$ now differ by a polynomial times $\delta$. For normalized Gibbs densities
+a generator change $B_1$ costs at most $2\norm{B_1}$ in trace norm. Along a straight segment with instantaneous
+density $\omega$ the derivative is $-\int_0^1\omega^v B_1\omega^{1-v}\dd v+\omega\tr(\omega B_1)$, so this follows by
+H\"older. Undoing $O$ costs at most $2\norm{O-I}$. Since $mH_0=K_l$, take $V=m(H_f+D)$ on the restricted support. On
+its complement in $F_0$ use a sufficiently large scalar energy to give trace error at most $e^{-w}$. The local
+generator misses $F_0$, so this extension preserves the support assertion.
+\end{proof}
+
+\begin{prop}[Comparison from the weighted distance]\label{gibbs}
+For any patch as above there exists a faithful $\gamma\propto e^{-K-V_{\rm out}}$, with $V_{\rm out}$ supported in
+$E_0^{+5w}$, satisfying
+\begin{equation}\label{cmp}
+ \norm{\rho-\gamma}_1\le C(n+w)^C\big(e^{-cw}+d(P)\big).
+\end{equation}
+When $P$ is the entire lattice, $\gamma$ can be taken to be a product of the lattice Gibbs state and a reference
+state with error at most $2p\,d(P)$, for any sufficiently small reciprocal even power.
+\end{prop}
+\begin{proof}
+Combine Lemmas~\textup{\ref{relative}} and \ref{polarpatch}. Set $V_{\rm out}=V+K_l-K$, so that $K+V_{\rm out}=K_l+V$.
+All omitted terms lie outside $P$ for $w>r$. With no physical exterior the normalized approximant already factors, so telescoping its
+alternating adjoints gives the product assertion. In this last assertion the reference density may be singular.
+\end{proof}
+
+\subsection{The ordinary information across a separating region}
+We give the ordered estimate of Kim \cite[Proposition 1]{kim} in the special case needed here, then the distance sum
+of \cite[Lemma C.4]{private}. Compare also the treatment of arbitrary terminal interactions in \cite[Theorem A.13]{goel}.
+
+\begin{lem}[Ordered evolution]\label{ordered}
+Let $\gamma\propto e^{-K}$ on $FYX$, where $K=K_L+K_R$ with terms on $FY$ and $YX$ respectively. Define
+\[
+ \norm{U}_{\Ord}=\inf_{U=\sum_i L_i R_i}\sum_i\norm{L_i}\norm{R_i},
+ \qquad L_i\in\mathcal B(FY),\quad R_i\in\mathcal B(YX).
+\]
+Then
+\[
+ I(F:X\mid Y)_\gamma\le
+ \int_{\mathbb R}\frac{\pi\log\norm{e^{-\ii tK}}_{\Ord}}{\sinh^2(\pi t)}\,\dd t .
+\]
+\end{lem}
+\begin{proof}
+Write $\lambda=\gamma_{FY},\mu=\gamma_{YX},\theta=\gamma_Y$ and consider
+$f(z)=\tr\theta^{z-1}\lambda^{1-z}\gamma^z\mu^{1-z}$
+on the strip in \lref{strip}. It is bounded at fixed dimension. Tracing out both ends gives $f(0)=1$. Differentiating
+gives $f'(0)=I(F:X\mid Y)$, since the term from $\log\gamma$ splits over $FY$ and $YX$, and each term reduces to its
+marginal trace by cycling the end trace. On the far edge use Hilbert--Schmidt Cauchy--Schwarz between $\gamma^z$ and
+$\mu^{1-z}\theta^{z-1}\lambda^{1-z}$, both of norm one as in \lref{strip}.
+
+At $z=\ii t$, expand $\gamma^z$ in ordered products $LR$. Put
+\[
+ P=\theta^{-1/2}\tr_F(\lambda^{1-\ii t}L)\quad\text{and}\quad Q=\tr_X(R\mu^{1-\ii t})\theta^{-1/2}.
+\]
+The trace for this term is $\tr\theta^{\ii t} P Q$. We have $\norm P_2\le\norm L$ by testing against a
+Hilbert--Schmidt unit $D$ and factoring
+$D^\dagger\theta^{-1/2}\lambda^{1/2}\cdot\lambda^{1/2-\ii t}L$.
+The first factor has Hilbert--Schmidt norm one after tracing $F$ and the second has Hilbert--Schmidt norm at most
+$\norm L$. The adjoint argument gives $\norm Q_2\le\norm R$. Thus $|f(\ii t)|\le\norm{e^{-\ii tK}}_{\Ord}$.
+
+Apply the strip Poisson majorant to $\log|f|$ and divide by the positive real argument tending to zero. The near-edge
+density divided by that argument tends to $\pi/\sinh^2(\pi t)$ and is bounded by it. The log norm is nonnegative,
+bounded at fixed dimension and $O(t^2)$ at zero because the ordered unitary $e^{-\ii t K_L}e^{-\ii t K_R}$ agrees to
+first order and finite-dimensional norms are equivalent. Dominated convergence proves the claim.
+\end{proof}
+
+\begin{lem}[Distance sum with an unrestricted exterior]\label{weightedkim}
+Let $X$ and $F$ be disjoint, with $F$ allowed to contain arbitrary reference systems, and let $Y$ be the complement of
+$XF$. Suppose the local list satisfies Assumption~\textup{\ref{local}}, with any extra Hermitian term supported on $F$. For
+$\dist(X,F)>r$ the resulting Gibbs density on $XYF$ satisfies
+\begin{equation}\label{distancebound}
+ I(X:F\mid Y)_\gamma\le C\sum_{x\in X}e^{-c\,\dist(x,F)}.
+\end{equation}
+The constant is independent of the norm of the extra term and the dimension of $F$.
+\end{lem}
+\begin{proof}
+Use \lref{ordered}. We detail the locality argument of \cite[Lemma 1]{kim} with the distance counting of \cite[Lemma
+C.4]{private}.
+
+For $t\ge0$ let $G(t)$ be the supremum of the ordered norm of evolutions $U(t)$ over piecewise continuous generators
+of the same bounds, with an unrestricted term on $F$. Matrix units on $X$ bound $G$ by $(\dim X)^2$. Write $U_J$ for
+the evolution with terms contained in $J$ and put
+\[
+ D_O(t)=OU(t)-U(t)U_{YX}(t)^\dagger O U_{YX}(t),\qquad O\in\mathcal B(YX).
+\]
+Let $K_R$ collect the terms meeting $X$, so that
+\[
+ K_R=K-K_{FY}=K_{YX}-K_Y.
+\]
+Differentiating
+$U_{FY}^\dagger U(U_Y^\dagger U_{YX})^\dagger$ gives
+$-\ii U_{FY}^\dagger D_{K_R}(U_Y^\dagger U_{YX})^\dagger$, with all factors evaluated at the same time. Left $FY$ and
+right $YX$ unitaries preserve the ordered norm, by absorption into the factors and the inverse operation. Thus
+\[
+ \norm{U(t)}_{\rm ord}\le1+\int_0^t\norm{D_{K_R(v)}(v)}_{\rm ord}\,\dd v.
+\]
+For fixed $O$ differentiate $U(t,v)D_O(v)$ instead. Its integral gives $D_O(t)$ with integrand
+\[
+ -\ii U(t,v)\big(D_{[O,K_{YX}(v)]}(v)+[O,K(v)-K_{YX}(v)]U(v)\big).
+\]
+The unrestricted term is absent from both commutators. Expand each bounded local operator in products of site
+unitaries, using shift and clock matrices. The coefficient sum is at most a constant times its norm. The identity
+$D_{AB}=A D_B+D_A U_{YX}^\dagger B U_{YX}$
+reduces subsequent steps to single sites. Each step costs a bounded coefficient sum by incidence, moves at most $r$,
+and can terminate only at a term meeting $F$.
+
+Each chronological product costs just $G(t)$. Its right factors are $YX$ unitaries. Move intervening site products to
+the far left by conjugating the later generators. They stay in the same class, and the intervals together have length
+$t$. The $X$ part of a left site product commutes through every first factor of an ordered decomposition. The
+unexpanded remainder after $j$ steps costs at most $2G(t)(Ct)^j/j!$ per unit initial norm by expanding the final
+difference. For a starting term incident to $x\in X$, termination requires $jr\ge\dist(x,F)-r$ and $j\ge1$. Fix
+$\mu=1/r$; the velocity $v=v(\mu)$ below then depends only on the local data, not on the width coefficient. Weighting
+the series by $e^{\mu(jr+r-\dist(x,F))}$ therefore bounds the term by $CG(t)t\exp(vt-\mu\dist(x,F))$ times its norm.
+Summing by incidence and applying Gronwall to the integral inequality gives
+\[
+ \log G(t)\le Ct^2\sum_{x\in X} e^{vt-\mu\dist(x,F)} .
+\]
+This handles $|t|\le1$, including the singularity. For $|t|\ge1$ put the sites $X_0$ within $M|t|+2r$ of $F$ in the
+middle instead. Expand the first factor on $X_0$ in matrix units and move the units to the second factor. Each block
+has norm at most the original norm. This adds at most $2|X_0|\log d_0$ to the log bound (times the occupancy bound
+for grouped sites). With $M>2v/\mu$ every remaining site retains half its spatial exponent. Each moved site is
+charged only for $|t|\ge(\dist(x,F)-2r)/M$ against an exponentially decreasing kernel. Integrating and using both
+signs proves the result.
+\end{proof}

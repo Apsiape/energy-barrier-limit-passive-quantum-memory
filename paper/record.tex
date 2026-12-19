@@ -1,0 +1,109 @@
+\section[A measurement on one copy]{Entanglement cost gives a measurement on one copy}\label{record}
+Consider a pure state $\psi_{AMSU B}$. Only $B$ is available for the measurement. To obtain a bound in terms of
+regularized formation we will use a fixed group of $q$ positions inside a much larger ensemble of $n$ copies. The
+first lemma charges only the $q$ factors that change. The second makes their $U$ systems almost independent after
+conditioning. The last step implements the answer with a POVM on $B$ alone.
+
+\begin{lem}[Changing selected factors]\label{few}
+Write $\tau=\psi_{AMSU}$, $\sigma=\psi_{SU}$ with $U$ the right party, $\delta=I(AM:U\mid S)$ and
+$l=1+\log\dim(AMS)$. For every bipartite $\zeta$,
+\begin{equation}\label{replace}
+ 0\le \EF(\tau\otimes\zeta)-\EF(\sigma\otimes\zeta)
+                 \le C l\,\delta^{1/8}.
+\end{equation}
+On $n$ copies, let $Z$ be the result of a rank-one POVM on $B^n$ realizing $\EF(\tau^{\otimes n})$. For every set
+$T_0$ of $q$ positions and rank-one measurement of $M_{T_0}$ with answer $a$,
+\begin{equation}\label{accessible}
+ I(U^n:a\mid Z)\le q C l\,\delta^{1/8}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Discarding $AM$ gives the lower bound. By Fawzi--Renner \cite[Eqs.~(2)--(3)]{fr}, with natural logarithms a channel
+on $S$ recovers a state $\widetilde\tau$ from $\sigma$ with $\Fid(\widetilde\tau,\tau)\ge e^{-\delta/2}$. Thus
+$v\le\ddist\le\sqrt{1-e^{-\delta}}\le\sqrt\delta$. Recovery acts on the left and cannot increase formation even with
+$\zeta$ attached. In \lref{continuity}, $\sqrt{v(2-v)}\le\sqrt{2v}$ and the smaller log dimension is at most
+$\log\dim(AMS)$. Hence the comparison costs at most $Cl v^{1/4}$, which proves \eqref{replace}.
+
+By optimality $H(U^n\mid Z)=\EF(\tau^{\otimes n})$. After both measurements, discard $A_{T_0}$ on the left. The
+ensemble averages to $\tau^{\otimes(n-q)}\otimes\sigma^{\otimes q}$ up to reordering. Its formation is at most
+$H(U^n\mid Za)$, by refining any mixed branch and using entropy concavity. Subtract and replace just those $q$
+factors successively by \eqref{replace}. This proves \eqref{accessible}.
+\end{proof}
+
+\begin{lem}[Sampling unused systems]\label{sampling}
+For any classical-quantum state on $Z U^n$ and fixed $q$ there are disjoint deterministic sets $P_0,T_0$ with
+$|T_0|=q$, and a finite measurement $W$ on $U_{P_0}$, such that
+\begin{equation}\label{sample}
+ \sum_{i\in T_0} H(U_i\mid ZW)-H(U_{T_0}\mid ZW)=o(1).
+\end{equation}
+The error tends to zero as $n\to\infty$ at fixed $q,\dim U$, uniformly in the state and the size of $Z$.
+\end{lem}
+\begin{proof}
+First consider the distribution obtained by measuring the same informationally complete POVM at every position,
+giving $Y_i$ with alphabet size $a_0$. Such a POVM is obtained from small multiples of coordinate projections and
+projections onto sums of two basis vectors with relative phases $1,\ii$, completed to the identity. Their real span
+contains all Hermitian matrices. The product measurement on $q$ factors therefore has a linear inverse on its image
+of finite norm $K_q$ from $\ell_1$ to trace norm.
+
+For a uniform random permutation $\pi$ define
+\[
+ b_j=\EE_\pi H(Y_{\pi(j+1)}\mid ZY_{\pi(1)}\cdots Y_{\pi(j)}),
+                    \qquad 0\le j<n .
+\]
+They decrease from at most $\log a_0$ to at least zero by conditioning and interchanging unused positions in the
+average. For $m_0=\lfloor n/2\rfloor\ge q$, summation over $0\le j<m_0$ telescopes for each offset, giving some $j$ with
+\[
+ \sum_{t=0}^{q-1}(b_j-b_{j+t})\le q^2\log(a_0)/m_0 .
+\]
+The left side is the permutation average of the sum of the next $q$ marginal entropies minus their joint entropy, all
+conditioned on $Z$ and the first $j$ answers. This follows by expanding the joint entropy in order. Fix a permutation
+attaining at most the average. Use the first $j$ positions for $P_0$ and the next $q$ for $T_0$. Actually measure
+only $P_0$, obtaining $W$.
+
+The classical entropy difference is the mean relative entropy to the product of the conditional one-position laws.
+Pinsker's inequality and Jensen's inequality bound the mean $\ell_1$ error by $q\sqrt{2\log(a_0)/m_0}$. Those laws
+come from measuring the conditional density on $U_{T_0}$ and the product of its conditional marginals. Applying the
+inverse gives mean trace-norm error at most $K_q q\sqrt{2\log(a_0)/m_0}$. The product has entropy the sum in
+\eqref{sample}. Conditional entropy continuity in dimension $(\dim U)^q$ finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of \thref{onecopy}]
+Use the ensemble of \lref{few} and the positions given by \lref{sampling}. For the auxiliary answer $a$ choose the
+measurement of $M_{T_0}$ that realizes formation of the $q$ copies of $\psi_{A:SUB}$. Its support is disjoint from
+those producing $Z,W$. In particular forgetting $Z,W$ leaves exactly the ensemble marginal on $A_{T_0},a$. Since $W$
+was obtained on the $U$ side, data processing and the chain rule give
+\[
+ I(U_{T_0}:a\mid ZW)\le I(U_{T_0}W:a\mid Z)
+ \le I(U^n:a\mid Z)\le Cql\,\delta^{1/8}.
+\]
+Forgetting $a$ leaves the original $A_{T_0}U_{T_0}ZW$ marginal. The entropy triangle inequality in each classical
+branch gives
+\begin{align}
+ I(A_{T_0}:U_{T_0}\mid ZW)
+ &\le I(a:U_{T_0}\mid ZW)+2H(A_{T_0}\mid a ZW)\notag\\
+ &\le C q l\,\delta^{1/8}+2\EF\big((\psi_{A:SUB})^{\otimes q}\big).\label{fewcost}
+\end{align}
+Here conditioning on $ZW$ can only decrease $H(A_{T_0}\mid a)$. Strong subadditivity yields
+\[
+ H(U_{T_0}\mid A_{T_0}ZW)\le\sum_{i\in T_0}H(U_i\mid A_i ZW).
+\]
+Subtracting from \eqref{sample} gives
+\[
+ \sum_{i\in T_0} I(A_i:U_i\mid ZW)
+ \le I(A_{T_0}:U_{T_0}\mid ZW)+o(1).
+\]
+
+For each such $i$ the answer $(Z,W)$ is realizable on $B_i$ alone. All other copies can be prepared independently
+within the measurement. More explicitly, for the joint effects $F_z$ of these two measurements on $B_i$ and the other
+systems in density $\lambda$, take
+$\tr_{\rm aux}[(I\otimes\sqrt\lambda)F_z(I\otimes\sqrt\lambda)]$.
+These are positive, sum to identity and give the required joint statistics with $A_iU_i$. The auxiliary measurement
+giving $a$ is absent. The one-copy infimum is thus bounded by the average over $i$. Divide \eqref{fewcost} with the
+sampling error by $q$, send $n\to\infty$ first and then $q\to\infty$. The inverse norm in \lref{sampling} need never
+be uniform in $q$.
+
+Finally measurements of $B$ give decompositions of its complementary marginal into possibly mixed densities.
+Conversely refine any such decomposition into pure vectors, apply \lref{ensemble} and group the answers. The compact
+graph of densities and their $A:U$ mutual information has a compact convex hull. Minimization at fixed marginal
+therefore attains its value with a finite list.
+\end{proof}

@@ -1,0 +1,150 @@
+\pdfoutput=1
+\input{glyphtounicode}\pdfgentounicode=1
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{booktabs,array,enumitem,microtype,xcolor}
+\usepackage{tikz}
+\usepackage{multicol,needspace,placeins}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\usepackage[font=small,labelfont=bf,margin=1.5em]{caption}
+\captionsetup{labelsep=period}
+\setlength{\textfloatsep}{16pt plus 4pt minus 2pt}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setcounter{tocdepth}{1}
+\hypersetup{pdftitle={The energy-barrier scale limits passive quantum memory for every local Hamiltonian},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{ass}{Assumption}
+
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\KMS}{\mathrm{KMS}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\thref}[1]{Theorem~\textup{\ref{#1}}}
+\newcommand{\lref}[1]{Lemma~\textup{\ref{#1}}}
+\newcommand{\pref}[1]{Proposition~\textup{\ref{#1}}}
+\newcommand{\corref}[1]{Corollary~\textup{\ref{#1}}}
+\definecolor{sea}{HTML}{096961}
+\definecolor{rust}{HTML}{AB421D}
+\definecolor{ink}{HTML}{213952}
+\definecolor{gold}{HTML}{C88A24}
+\tikzset{flow/.style={-{Stealth[length=2mm]},draw=ink,semithick},box/.style={draw=ink,rounded corners=2pt,align=center,minimum height=9mm,inner sep=4pt,fill=ink!4},every picture/.style={font=\small}}
+\setlist{leftmargin=*,topsep=4pt,itemsep=3pt,parsep=0pt}
+\raggedbottom
+\binoppenalty=9500
+\relpenalty=9500
+\clubpenalty=9000
+\widowpenalty=9000
+\setlength{\emergencystretch}{1.6em}
+\newcommand{\EF}{E_{\mathrm F}}
+\newcommand{\EC}{E_{\mathrm C}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Adv}{\operatorname{Ad}}
+\newcommand{\cost}{\ell_X}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\hx}{\log(2+h)}
+\newcommand{\Ord}{\mathrm{ord}}
+\newcommand{\Fid}{F_0}
+\newcommand{\ddist}{\mathsf P}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calB}{\mathcal B}
+\makeatletter
+\newcommand{\compacttoc}{%
+ \renewcommand*{\l@section}{\@dottedtocline{1}{0em}{1.95em}}
+ \setlength{\multicolsep}{6pt}
+ \setlength{\columnsep}{1.6em}
+ \renewcommand{\tableofcontents}{\section*{\contentsname}%
+  \begin{multicols}{2}\raggedcolumns\@starttoc{toc}\end{multicols}}%
+ \renewcommand*{\l@part}[2]{%
+  \addpenalty{-\@highpenalty}\vskip 3pt plus 1pt
+  \begingroup\parindent\z@\rightskip\@pnumwidth\parfillskip-\@pnumwidth
+  \leavevmode\bfseries ##1\hfil\hb@xt@\@pnumwidth{\hss ##2}\par\nobreak
+  \endgroup}%
+ \renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-1.2ex plus -.3ex}{.9ex}{\normalfont\Large\bfseries}}}
+\g@addto@macro\normalsize{\abovedisplayshortskip 4\p@ \@plus2\p@}
+\AtBeginDocument{\abovedisplayshortskip 4\p@ \@plus2\p@}
+\newcommand{\keeppart}{%
+ \let\kp@addcl\addcontentsline
+ \def\addcontentsline##1##2##3{\kp@addcl{##1}{##2}{##3}\nobreak
+  \let\addcontentsline\kp@addcl}}
+\makeatother
+\title{\vspace{-2.5em}The energy-barrier scale limits passive quantum memory\\for every local Hamiltonian\\[.25em]\small One bath measurement bounds private information per site in dimensions $D\ge2$}
+\author{\begin{tabular}{@{}c@{\qquad}c@{}}Seth Douglas & Nidhal Mghirbi\\[-1pt]\small\href{https://orcid.org/0009-0007-4708-3252}{0009-0007-4708-3252} & \small\href{https://orcid.org/0009-0005-6534-1118}{0009-0005-6534-1118}\end{tabular}\\[3pt]\normalsize\href{https://finite.works}{finite.works}}
+\date{\normalsize December 2026\vspace{-.9em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+How long can a passive quantum memory protect a qubit at fixed positive temperature? In a box of side $L$ in dimension $D\ge2$, local stabilizer codes have energy barriers of order at most $L^{D-2}$, and recent constructions in $D\ge3$ keep a qubit at low temperature for times $T$ with $\log T$ of that order up to logarithms. We prove that in $D\ge3$ no bounded finite-range Hamiltonian, commuting or not, does better under Gibbs-preserving Markovian noise with uniform single-site dissipation: storing even one qubit or one secret bit at fixed accuracy requires $\log T\le CL^{D-2}$ up to powers of $\log L$. For the complete exact Davies--Metropolis bath at a sufficiently low fixed temperature these constructions satisfy our assumptions and match this bound up to logarithms. In $D\ge3$, limits at this scale were known only for commuting Hamiltonians and their small perturbations. In the plane, storing $k$ qubits or secret bits on $N$ sites requires $\log(1+T)\le C\log^4(2+N/k)$. The bounds limit private information: for each waiting time $T$, one finite measurement of the purified bath, fixed before the input, leaves at most $C\exp(-cu^{1/4})$ nats of conditional mutual information per site in the plane and $Cu^{-2/(D-2)}$ up to logarithms for $D\ge3$, where $u=1+\log(1+T)$, for every encoding and reference. Public classical data can survive longer. Two finite-dimensional results carry the proof: small conditional mutual information bounds entanglement cost through the conditioning entropy and local dimension, and that cost with a second conditional mutual information bounds the correlations left by a measurement on one subsystem of a purification.
+\end{abstract}
+\begin{center}\small
+The language models Claude Opus 5.5 and GPT-6.3 Astra assisted with this work. The authors take responsibility for every claim \mbox{(see \hyperref[method]{How this work was done}).}
+\par\phantomsection\label{archive}Archive and source files: \href{https://doi.org/10.5281/zenodo.25401693}{doi:10.5281/zenodo.25401693}.
+The main theorems were first deposited there in December 2026.
+\end{center}
+\vspace{-3pt}\noindent{\small\textit{Keywords}\quad self-correcting quantum memory, private information, entanglement cost, Gibbs states\par
+\noindent\textit{2020 MSC}\quad 81P45, 81P73, 81S22, 82B10, 82C10\par}
+\par\vspace{-1pt}
+{\small
+\setlength{\baselineskip}{10.6pt}
+\renewcommand{\numberline}[1]{\makebox[1.95em][l]{#1}}
+\let\contentskip\addvspace
+\renewcommand{\addvspace}[1]{\contentskip{.12pt plus .15pt}}
+\compacttoc
+\tableofcontents}
+\input{introduction}
+\input{setting}
+\input{results}
+\FloatBarrier
+\keeppart\part{Measuring a purification}
+\input{cost}
+\input{record}
+\input{rings}
+\keeppart\part{Local estimates in the plane}
+\input{patch}
+\input{locality}
+\input{recovery}
+\input{shells}
+\addtocontents{toc}{\protect\columnbreak}
+\keeppart\part{Recovery in higher dimensions}
+\input{ordered}
+\input{multiplicative}
+\input{recursion}
+\input{broad}
+\keeppart\part{Storage bounds}
+\input{time}
+\input{higher}
+\input{storage}
+\input{discussion}
+\appendix
+\input{broadcast}
+\input{rank}
+\input{example}
+\input{imports}\par
+{\normalsize\raggedright\input{references}}
+\end{document}

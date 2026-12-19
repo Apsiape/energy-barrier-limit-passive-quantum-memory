@@ -1,0 +1,109 @@
+\section[A lower bound on spatial decay]{An exponential lower bound for the doubled information}\label{example}
+We prove \pref{lower} using a finite hopping chain through a single ring. The example has no entanglement between the
+live piece and the ring. It limits the decay of the doubled information itself.
+
+\begin{defn}[Chain crossing the first ring]\label{chain}
+Take $L=h$ on the torus and a whole-side slab $X$ of Definition~\textup{\ref{pieces}}. On a line normal to a face use the
+sites at outward distances $2w,2w+1,\ldots,4w+1$. These form an open chain of $m=2w+2$ qubits
+(Figure~\textup{\ref{chainfig}}). All other qubits are
+free. The dimensionless Hamiltonian and density are
+\[
+ K=2\sum_{j=1}^{m-1}(\ket{10}\bra{01}+\ket{01}\bra{10})_{j,j+1},
+ \qquad \rho=e^{-K}/\tr e^{-K}.
+\]
+All local bounds are independent of $h$.
+\end{defn}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\fill[ink!8] (-.7,-.5) rectangle (2.5,.55);
+\fill[sea!12] (2.5,-.5) rectangle (8.5,.55);
+\fill[ink!8] (8.5,-.5) rectangle (11.7,.55);
+\foreach \x in {2.5,8.5} \draw[ink!55,thin] (\x,-.5)--(\x,.55);
+\draw[ink,thick] (2,0)--(9,0);
+\foreach \x in {2,3,4,5,6,7,8,9}\filldraw[fill=white,draw=ink,thick] (\x,0) circle (.09);
+\foreach \x in {2,9}\fill[rust] (\x,0) circle (.105);
+\node at (.5,0) {$J_1$};\node at (10.45,0) {$J_2^c$};
+\node at (5.5,.26) {$Y_1$};
+\node[below] at (2,-.57) {$2w$};\node[below] at (9,-.57) {$4w+1$};
+\end{tikzpicture}
+\caption{Schematic chain. The end qubits (filled) lie at outward distances $2w$ and $4w+1$ from $X$, on opposite sides of the first ring $Y_1$. The $2w$ intervening qubits (six shown) are the only interacting sites in the conditioning system.}\label{chainfig}
+\end{figure}
+
+\begin{lem}[Interval entropies]\label{fermions}
+Let $A$ be the path adjacency matrix, $T_0=\tanh A$ and $C=(I+e^{2A})^{-1}=(I-T_0)/2$. For each contiguous interval
+$I_0$ of the chain,
+\[
+ H(I_0)_\rho=\tr h_2(C_{I_0}),
+\]
+where the subscript on a matrix takes its principal submatrix.
+\end{lem}
+\begin{proof}
+We recall the correlation matrix argument \cite{peschel}. Multiply the lowering operator $\ket0\bra1$ at $j$ by the
+signs $\mathrm{diag}(1,-1)$ on all earlier sites to get $c_j$. The sign at the earlier of two sites gives
+$\{c_i,c_j^\dagger\}=\delta_{ij}I$, $\{c_i,c_j\}=0$, with the same-site identities by multiplication. Adjacent
+strings cancel, yielding $K=2\sum A_{ij}c_i^\dagger c_j$. Real orthogonal diagonalization of $A$ gives modes with the
+same relations and common vacuum. Ordered products of distinct creation modes on the vacuum form an orthonormal basis
+by the relations and dimension. Occupations in the Gibbs state are independent with means $(1+e^{2\lambda})^{-1}$ for
+eigenvalues $\lambda$ of $A$.
+
+Moments with unequal numbers of creations and annihilations vanish by number invariance. In normal order,
+\[
+ \tr\rho\, c_{i_1}^\dagger\cdots c_{i_k}^\dagger c_{j_k}\cdots c_{j_1}
+       =\det(C_{i_a j_b})_{a,b=1}^k .
+\]
+In the diagonal modes this follows from independence and the signs of permutations. Multilinearity gives the formula
+in the original basis. On an interval the common sign string to its left cancels in even moments, and odd interval
+moments vanish. Thus interval operators have the moments of independent modes diagonalizing $C_{I_0}$. The moments
+determine the state since one can recover site matrices using the occupation signs and then normally order by the
+relations. Summing binary entropies proves the formula.
+\end{proof}
+
+\begin{lem}[A corner entry controls the endpoint information]\label{endpoint}
+Let $a,b$ be the two end qubits and $B$ the intervening interval. With $v=|(T_0)_{1m}|$,
+\[
+ I(a:b\mid B)_\rho\ge v^3/64,\qquad v\ge2(4+\pi^2/4)^{-m/2}.
+\]
+\end{lem}
+\begin{proof}
+For $|x|<1$ the logarithm series gives
+\[
+ h_2((1-x)/2)=\log2+\frac12\int_0^1\log(1-t^2x^2)\frac{\dd t}{t^2},
+\]
+since the coefficients at $x^{2k}$ are $-1/[2k(2k-1)]$. Apply \lref{fermions} to the four intervals and split the
+determinant into the two signs. The conditional mutual information becomes
+\[
+ \frac12\int_0^1\sum_{\pm}\log
+  \frac{\det L_{aB}\det L_{Bb}}{\det L_B\,\det L}\frac{\dd t}{t^2},
+ \qquad L=I\pm tT_0 .
+\]
+Each $L$ is positive definite. Its Schur complement over $B$ has two diagonal entries equal to the respective
+single-end determinants divided by $\det L_B$. The inverse complement is the endpoint block of $L^{-1}$. Inverting a
+positive two-by-two matrix preserves the absolute normalized off-diagonal entry. Thus the ratio is $1/(1-r_t^2)$ where
+\[
+ r_t=\frac{|(L^{-1})_{1m}|}{\sqrt{(L^{-1})_{11}(L^{-1})_{mm}}}.
+\]
+Both integrands are nonnegative. For $0<t\le v/4$ the inverse differs from $I\mp tT_0$ by at most $t^2/(1-t)\le tv/2$
+in norm. Its diagonal entries are at most two. Hence $r_t\ge tv/4$. Integrating $-\log(1-r_t^2)\ge t^2v^2/16$ on that
+interval proves the first bound.
+
+For $a_j=(j+1/2)\pi$ we have
+$\tanh x=\sum_{j\ge0}2x/(x^2+a_j^2)$ for real $x$.
+Indeed expand $\sinh(xt)/(x\cosh x)$ on $[0,1]$ in $\sin(a_jt)$. Two integrations by parts using the second
+derivative equation and derivative one at $1$ give coefficients $2(-1)^j/(x^2+a_j^2)$. Even reflection at $1$ gives
+ordinary sine convergence there. Evaluate at $1$, multiply by $x$ and use continuity at zero.
+
+For $a>0$, $2A(A^2+a^2I)^{-1}=(A-\ii a I)^{-1}+(A+\ii a I)^{-1}$. The corner entry of either resolvent is
+$(-1)^{m+1}$ divided by its determinant, from the triangular cofactor with diagonal ones. Alternating signs on the
+path take $A$ to $-A$. For even $m$ the opposite eigenvalue pairs give both determinants sign $(-1)^{m/2}$ for every
+$a>0$. There is no cancellation, so using $\norm A\le2$ in the first term proves the second bound.
+\end{proof}
+
+\begin{proof}[Proof of \pref{lower}]
+Each site test vanishes by substitution of the Gibbs density. The piece $X$ is independent of the chain, giving
+$f_1=0$. Discard from the two ends of $\delta_1(t)$ to the live qubits $a,b$. The remaining sites in $Y_1$ outside
+the chain are independent, and the live state is unchanged at every $t$. Lemma~\textup{\ref{endpoint}} gives
+$\delta_1(t)\ge c_1 e^{-C_1 w}$. Since $\log h=O(w)$ for fixed $c_0$, any fixed polynomial in $h$ times
+$\exp(-cw^{1+\eps})$ is smaller for sufficiently large $h$.
+\end{proof}

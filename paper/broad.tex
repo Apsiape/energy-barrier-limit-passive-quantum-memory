@@ -1,0 +1,258 @@
+\section[Cutting a broad shell]{The cost of cutting a shell in higher dimensions}\label{sec:broad}
+We pass from a channel chosen for each positive test to a single linear
+map on all matrices. We then isolate disjoint blocks by changing the
+weight away from their cores. The resulting recursion charges a cut
+through the shell at each scale. Only the matrix estimate uses the
+larger buffer $W$. Figure~\ref{fig:widesplit} shows how the block
+supports and seams fit together.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=.92cm,y=.9cm,
+ twirl/.style={draw=rust,fill=rust!30,postaction={pattern=north east lines,pattern color=rust}}]
+ \fill[ink!8] (0,0) rectangle (5.2,3.6);
+ \fill[white] (.62,.62) rectangle (4.58,2.98);
+ \begin{scope}[even odd rule]
+  \clip (0,0) rectangle (5.2,3.6) (.62,.62) rectangle (4.58,2.98);
+  \foreach \a in {0,4.25} \foreach \b in {0,2.65}{
+   \filldraw[twirl] (\a,\b) rectangle ++(.95,.95);}
+ \end{scope}
+ \draw (0,0) rectangle (5.2,3.6);
+ \draw (.62,.62) rectangle (4.58,2.98);
+ \node at (2.6,1.8) {interior};
+ \node at (2.6,3.28) {face};
+ \node at (2.6,-.45) {Two short coordinates at a ridge};
+ \draw[flow] (5.38,1.8)--(5.96,1.8);
+ \begin{scope}[shift={(6.5,0)}]
+ \foreach \a in {0,4.25}{
+  \fill[ink!4] (\a-.38,1.12) rectangle ++(3.41,1.36);
+  \fill[sea!14] (\a-.13,1.37) rectangle ++(2.91,.86);
+  \fill[ink!16] (\a,1.5) rectangle ++(2.65,.60);}
+ \filldraw[twirl] (2.65,1.5) rectangle (4.25,2.1);
+ \foreach \a in {0,4.25}{
+  \draw[dashed] (\a-.38,1.12) rectangle ++(3.41,1.36);
+  \draw[sea!80!black] (\a-.13,1.37) rectangle ++(2.91,.86);
+  \draw[ink!70] (\a,1.5) rectangle ++(2.65,.60);
+  \node at (\a+1.325,1.8) {child};}
+ \node at (3.45,3.25) {central seam};
+ \draw[->] (3.45,2.96)--(3.45,2.19);
+ \node at (1.32,.55) {$3W$ block (dashed)};
+ \draw[->] (1.32,.78)--(1.32,1.06);
+ \node at (5.57,.55) {$W$ enlargement (solid)};
+ \draw[->] (5.57,.78)--(5.57,1.32);
+ \node at (3.45,-.45) {A transverse split of one face};
+ \end{scope}
+\end{tikzpicture}
+\caption{Cross-sections of the two splits. Hatching marks what is twirled:
+on the left the parts of the shell at its ridges, and on the right the central
+seam. The seam spans the whole gap between the children, including the parts
+inside their enlarged blocks. Each child has a dashed outer $3W$ block and a
+solid inner $W$ enlargement. The outer blocks are isolated together, and the
+recursion continues on the inner enlargements.}\label{fig:widesplit}
+\end{figure}
+
+\begin{lem}[Removing an idle system]\label{lem:partial22}
+For a density $r$ on a block and an idle system, block marginal $r_b$
+and operators $W_j$ on the block,
+\begin{equation}\label{eq:partial22}
+ \left\|\sum_j W_j^\dagger r^{1/m} W_j\right\|_m
+ \le\left\|\sum_j W_j^\dagger r_b^{1/m} W_j\right\|_m.
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $z=1/m$ and pair the left sum with $\xi^{1-z}$ for a joint density
+$\xi$. First use faithful densities. The map
+$J:X\xi_b^{1/2}\mapsto(X\otimes I)\xi^{1/2}$ is a Hilbert--Schmidt
+isometry. The positive operator $\Delta:Y\mapsto rY\xi^{-1}$ compresses
+to $Y\mapsto r_bY\xi_b^{-1}$, since the pairing on $X\xi_b^{1/2},Z\xi_b^{1/2}$
+is $\tr X^\dagger r_b Z$. For $0<z<1$,
+$J^\dagger\Delta^z J\le(J^\dagger\Delta J)^z$. Indeed the upper left
+block of $(\Delta+tI)^{-1}$ dominates $(J^\dagger\Delta J+tI)^{-1}$ by the Schur complement. Subtract $t$ times
+this inequality from identity and integrate against
+$(\sin\pi z/\pi)t^{z-1}\,\dd t$. Evaluation on $W_j\xi_b^{1/2}$ gives
+\[
+ \tr \xi^{1-z}W_j^\dagger r^zW_j
+ \le\tr\xi_b^{1-z}W_j^\dagger r_b^zW_j.
+\]
+Sum and use Schatten duality. Continuity removes faithfulness.
+\end{proof}
+
+\begin{prop}[A uniform map on an isolated block]\label{prop:amp21}
+Let $K_{\rm phys}$ be the internal physical list on a block of the
+specified polynomial size. With $D_0=AB=A^{+W}$ and remainder $C$,
+there is a linear map $\Pi$ acting on the block, with output avoiding $A$
+and fixing all matrices avoiding $AB$, such that on every extension by
+an idle system,
+\begin{equation}\label{eq:amp21}
+ n_{K_{\rm phys}}(\Pi V)\le \sqrt{\Lambda}\,n_{K_{\rm phys}}(V).
+\end{equation}
+\end{prop}
+\begin{proof}
+Write $G=e^{-sK_{\rm phys}}$. Apply Proposition~\ref{prop:recursion}
+to $-K_{\rm phys}$, so the test weight is $G^{-1}$ and the comparison
+state in \eqref{eq:gamma26} and \eqref{eq:adj40} is
+$\exp(-K_{\rm phys}+V_{\rm out})$, with the physical Gibbs sign.
+Thus $F(H)=\tr(G^{-1}HG^{-1})^{-m}$ here.
+
+First choose the map for one nonzero $V$. Normalize $M=VG$ to $p$-norm
+one, put $r=|M|^p$, and assume $r_b>0$. Then $H=G r_b^{-1/m}G$
+has $F(H)=1$. Let $L_\mu:B\to AB$ be Kraus operators of the channel
+$\Phi$ in \eqref{eq:dual20}, extended through $C$. Set
+\[
+ D'=\sum_\mu L_\mu^\dagger H L_\mu,\qquad
+ R_\mu=H L_\mu(D')^{-1},\qquad
+ \Pi_V(Z)=I_A\otimes\sum_\mu L_\mu^\dagger Z R_\mu .
+\]
+Here $\sum_\mu L_\mu^\dagger R_\mu=I_{BC}$ and
+$\sum_\mu R_\mu^\dagger H^{-1}R_\mu=(D')^{-1}$.
+The left factors commute through matrices on $C$ and the idle system,
+so the map fixes the required algebra even though the right factors
+can act throughout the block.
+
+For $J_a=\langle a|_A\otimes I_{BC}$ set
+$L'_j=L_\mu J_a$, $R'_j=R_\mu J_a$, $j=(\mu,a)$ and
+$W_j=G^{-1}R'_j G$. The row of adjoints of $L'_j$ is contractive
+since $\sum_j(L'_j)^\dagger L'_j=I$. Multiply the column of $MW_j$
+by this row and use $M^\dagger M=r^{1/m}$ to get
+\begin{align*}
+ n_{K_{\rm phys}}(\Pi_V V)^2
+ &\le \left\|\sum_j W_j^\dagger r^{1/m}W_j\right\|_m
+ \le \left\|\sum_j W_j^\dagger r_b^{1/m}W_j\right\|_m\\
+ &=\|G(I_A\otimes(D')^{-1})G\|_m
+ =F(I_A\otimes D')^{1/m}\le\Lambda .
+\end{align*}
+The second inequality is Lemma~\ref{lem:partial22}. If $r_b$ is singular,
+use $r_b+\delta I$ in $H$. Operator monotonicity of the power $1/m$
+bounds the last expression by $\Lambda(1+\delta\dim\mathcal H_b)^{1/m}$.
+Allowed outputs on this $V$ form a closed affine image in finite dimensions.
+A bounded subsequence of outputs converges there as $\delta\downarrow0$.
+
+For a finite list of unit inputs $V_j$ with arbitrary idle systems,
+pad them by zeros and take the direct sum $\bigoplus_j t_j^{1/p}V_j$
+on a further classical register, for any probability vector $t$.
+Its norm is one. The preceding argument gives a block map with
+$\sum_j t_j n_{K_{\rm phys}}(\Pi V_j)^p\le\Lambda^{p/2}$.
+The upward closure of the vectors of these powers is convex since the
+constraints are affine and the costs convex. If it missed the open box
+with each coordinate below $(\sqrt\Lambda+\epsilon)^p$, a separating
+normal would be nonnegative and could be normalized to a contradicting
+probability vector. Include a fixed normalized basis of the block algebra
+in every list. Its bounds for $\epsilon\le1$ restrict the maps to a
+compact set. The finite intersection property, including all
+$\epsilon>0$, now gives one map for every input and idle system.
+\end{proof}
+
+\subsection{The blocks can be detached before the maps are applied}
+\begin{lem}[Local change of weight]\label{lem:remote}
+Suppose two lists $K,H$ agree on every term meeting $U^{+b}$.
+For sufficiently small $s$ there is an invertible right multiplier $R_0$
+avoiding $U$ such that
+\[
+ e^{-\epsilon}n_K(V)\le n_H(VR_0)\le e^\epsilon n_K(V),
+ \qquad \epsilon=C(1+|U|)e^{-cb}.
+\]
+The same comparison holds for distances to avoiding any subset of $U$
+and for tests on $U$.
+\end{lem}
+\begin{proof}
+For large $b$ delete terms crossing $U^{+\lfloor b/2\rfloor}$ in both
+lists, obtaining $K_0,H_0$ with common deleted sum $W_0$.
+Set $R_0=e^{-sK_0}e^{sH_0}$. The common interior cancels,
+so $R_0$ avoids $U$. Differentiating $Q(x)=e^{xK}e^{-xK_0}e^{xH_0}e^{-xH}$
+gives
+\[
+ Q'Q^{-1}=\operatorname{Ad}_{e^{xK}}
+ \left(W_0-\operatorname{Ad}_{e^{-xK_0}}\operatorname{Ad}_{e^{xH_0}}W_0\right).
+\]
+For each crossing term the commutator sequences of length below $c b$
+see identical lists inside the parentheses, so these degrees vanish.
+The proof of Lemma~\ref{lem:circuit} bounds the remaining series by
+$Ce^{-cb}$ per term for $0\le x\le s$. There are at most
+$C|U|(1+b)^D$ crossing terms. Integration bounds both $Q(s)$ and
+its inverse by $e^\epsilon$ after reducing $c$.
+For bounded $b$ the same construction cuts at $U$, allowing different
+deleted sums on the two sides. Both cost $C|U|$ by the series estimate.
+Now $Ve^{-sK}Q(s)=VR_0 e^{-sH}$. Right multiplication maps each indicated
+algebra bijectively to itself and commutes with the tested commutators.
+\end{proof}
+
+\begin{lem}[One split]\label{lem:split42}
+Let a parent $P_0$ be the union of a seam $M$ and boundedly many
+children $A$ at mutual distances greater than $8W$, with their
+$3W$ enlargements of polynomial size. Then
+\begin{equation}\label{eq:split42}
+ d_K(P_0,V)\le C e^{Cs|M|}
+ \left(\sqrt{|M|}\, j_K(M,V)+\sum_A d_K(A^{+W},V)\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+Sever the terms crossing the boundaries of $A^{+3W}$, retaining their
+internal lists. This agrees with $K$ on terms meeting the $w$ enlargement
+of $U=\bigcup_A A^{+W}$. Lemma~\ref{lem:remote} compares all required
+distances with the same multiplier at bounded cost since $|U|$ is polynomial.
+In the detached weight the maps of Proposition~\ref{prop:amp21} have disjoint
+supports. Weights of other factors pass through each map into its input.
+Their product avoids all children. Expand identity minus the product as a
+telescoping sum with each individual error acting on the original argument
+in that weight. Each error has norm at most $1+\sqrt\Lambda$ times the distance
+to avoiding $A^{+W}$ by the fixed algebra property. The maps remaining on its
+left cost at most $\Lambda^{(k-1)/2}$ for $k$ children, a constant since $k$
+is bounded. Transfer this distance
+inequality back to $K$ before treating the seam.
+
+Let $\mathcal E_M$ average independent site conjugations on $M$. Deleting
+the terms incident to $M$ changes the weight in either direction by
+$e^{Cs|M|}$, since the left generator of $e^{xK}e^{-xH}$ for the deleted
+list $H$ is $\operatorname{Ad}_{e^{xK}}(K-H)$, bounded by $C|M|$
+by Lemma~\ref{lem:prodcomplex}. Thus right products of unitaries on $M$
+and the twirl cost at most $e^{Cs|M|}$ in the original norm.
+Expand the commutator of each product, using a bounded basis expansion
+for each single-site unitary and Cauchy--Schwarz over the sites. This gives
+$n_K((I-\mathcal E_M)V)\le C e^{Cs|M|}\sqrt{|M|}\,j_K(M,V)$.
+Twirl a nearest approximant avoiding the children. The result avoids
+$P_0$, and the triangle inequality gives \eqref{eq:split42}.
+\end{proof}
+
+\begin{prop}[Matrix distance on a broad piece]\label{prop:broad41}
+For $D\ge3$, a piece $X$ of the physical partition, $P_0=X^{+15w}$,
+$\widehat U=X^{+C_7 W\ell}$ and $b_D=2D+6$, every matrix satisfies
+\begin{equation}\label{eq:broad41}
+ d_K(P_0,V)\le C h^C \exp(Cs h^{D-2}\ell^{b_D}) j_K(\widehat U,V).
+\end{equation}
+\end{prop}
+\begin{proof}
+We have $W=O(\ell^{D+2})$. If $L\le C W\ell$, then $L\le h$ for large
+$h$, since $h<L\le CW\ell=O(\ell^{D+3})$ is impossible. Twirl directly,
+using $L^D\le L^{D-2}(CW\ell)^2\le C'h^{D-2}(W\ell)^2$. Otherwise $P_0$ lies in intervals of
+length $O(h)$, possibly circular, and in a union of $O_D(1)$ slabs,
+each specified by one coordinate in a band of length $O(w)$. Indeed
+expand the faces of a shell, or use a short side of the last box, a panel
+or a balanced slab. The same box count gives $|X^{+16w}|\le Ch^D$.
+
+On each axis merge bands within $20W$ by filling gaps until the remaining
+ones are farther apart. Their lengths are $O(W)$. Remove to the seam
+the points within $10W$ of bands in two different directions. The two
+coordinate restrictions cost $O(h^{D-2}W^2)$ sites. The remaining portions
+belong to individual bands and are mutually farther than $8W$ apart.
+
+Enlarge each portion by $W$ and carry its short direction without splitting.
+In any transverse periodic coordinate with a gap smaller than $12W$, open
+the interval by removing a band of width $12W$ at an endpoint, or anywhere
+on a full circle. Bisect each transverse interval longer than $60W$ by
+deleting a central band of width $12W$, with integer rounding. All deleted
+points form the seam. Intersect the boxes with the actual set and omit
+empty children. The gaps give the required separations even across a
+periodic join. Repeat on the $W$ enlargements, reopening gaps as needed.
+After a split a length $a$ becomes at most $a/2+2W+2$. Unsplit lengths
+can grow by $2W$ and split again. Hence within $O(\ell)$ levels every
+transverse length is at most $65W$, where we stop and twirl the leaf.
+
+The short length is now at most $CW\ell$. Each transverse seam costs
+at most $C h^{D-2}W^2\ell$ and each leaf $CW^D\ell$, which obeys the
+same bound. All tests are in $\widehat U$ for large enough $C_7$.
+The isolated blocks have $n\le C h^{2D+2}$ for large $h$, so one can fix
+$q=2D+2$ before choosing the width. Bounded branching and logarithmic
+depth give polynomially many nodes. Along one path the sum of seam and
+leaf sizes is at most $C h^{D-2}W^2\ell^2\le C' h^{D-2}\ell^{b_D}$.
+Iteration of \eqref{eq:split42} proves the claim.
+\end{proof}

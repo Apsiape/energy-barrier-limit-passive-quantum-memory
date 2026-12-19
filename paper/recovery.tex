@@ -1,0 +1,184 @@
+\section[Removing a rectangle]{A linear map removes a rectangle and fixes its exterior}\label{recovery}
+We will construct a recovery operation across the band of Definition~\textup{\ref{band}}. Two additional cuts allow us to
+compare the polar unitaries defining a recovery operator. An integral over real time controls both its normalization
+and its action on the weight. We use the adjoint operation to obtain the required linear map. Figure~\textup{\ref{bandfig}}
+shows a transverse section of the band with the two cuts of \lref{echo}.
+
+We fix the parameters in the following order. Choose the finite expansion rates and $C_0$ of Section~\textup{\ref{locality}}.
+Fix $\delta_0>0$ small enough that real-time growth up to $4\delta_0 b_0$ consumes at most half the spatial decay
+exponent in \lref{echo}. Next choose $C_1$ so large that for $w\ge C_1\log(2+h)$ the factors $h e^{-c b_0}$ in
+the localization estimates are at most $e^{-c b_0/2}$ and $e^{\delta_0 b_0}\ge h^2$ for large $h$. Finally take
+$c_0\ge C_1$, increasing it further in Section~\textup{\ref{shells}}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.95cm]
+\fill[ink!6] (0,0) rectangle (14,1.45);
+\fill[sea!12] (3,0) rectangle (11,1.45);
+\foreach \x in {3,11}{\fill[rust!24] (\x-.34,0) rectangle (\x+.34,1.45);
+ \draw[rust,thick] (\x,0)--(\x,1.45);}
+\foreach \x/\l in {5.67/a,8.33/d}{\draw[ink,dashed,thick] (\x,-.15)--(\x,1.65);
+ \node[above] at (\x,1.7) {cut $\l$};}
+\node at (1.25,.73) {$E$};\node at (7,.73) {$Z$};\node at (12.75,.73) {$Y$};
+\node[below] at (3,-.14) {entrance collar};
+\node[below] at (11,-.14) {exit collar};
+\draw[ink] (0,0) rectangle (14,1.45);
+\draw[flow] (13.5,2.35)--(10.25,2.35) node[midway,above]{distance from $J$};
+\end{tikzpicture}
+\caption{A transverse section of the band. From left to right lie the exterior $E$, the band $Z$ and the neighbourhood $Y$ of $J$. The shaded collars support the localized factors. Cut $a$ is inserted first. After cut $d$ the exit polar unitary has no support near cut $a$.}\label{bandfig}
+\end{figure}
+
+\begin{lem}[Visible conjugations and relative evolutions]\label{echo}
+Let $\Omega_{r0}=\tr_Y\Omega_r$, $\Omega_1=\Omega_l\Omega_r$ and $\Omega_0=\Omega_l\Omega_{r0}$. For $\Omega$ among
+$\Omega_r,\Omega_{r0},\Omega_1,\Omega_0$, an operator $T$ on a radius-$j$ ball in $Z$ satisfies
+\[
+ \norm{\Omega^{\pm1/2}T\Omega^{\mp1/2}}\le Ce^{C(j+1)}\norm T.
+\]
+For arbitrary operators on $Z$ the corresponding factor is at most $e^{Ch}$. Insert a cut a third of the way across
+$Z$ from $E$ and then another at two thirds by deleting the crossing terms. Call the successive Hamiltonians
+$K_Z,K_a,K_d$. For consecutive lists in either order let $Q(t)=e^{-\ii t K_i}e^{\ii tK_j}$. For fixed sufficiently
+small $\delta_0>0$ and $|t|\le4\delta_0 b_0$,
+\begin{equation}\label{echobound}
+ \norm{\Omega^{\pm1/2}Q(t)\Omega^{\mp1/2}-Q(t)}
+ \le C |t|e^{-c b_0}.
+\end{equation}
+There is also a unitary supported in a neighbourhood of the changed cut of radius $b_0/12$ within this norm error of
+$Q(t)$ in ordinary operator norm.
+\end{lem}
+\begin{proof}
+Before tracing, write $\Omega=DD^\dagger$ with $D$ the appropriate end Gibbs factors times the localized right
+factors. Then $D^{-1}TD$ has the desired bound by \lref{segments}, since the end Gibbs factors commute with $T$.
+Polar decomposition gives the negative sign and adjunction gives the positive one. For a unitary $T$ the negative
+sign is equivalent to $T\Omega T^\dagger\le C^2 e^{2C(j+1)}\Omega$. Take the partial trace and use adjunction again.
+Every contraction is an average of unitaries by singular value decomposition. The global estimate follows by bounding
+the norms of the right factors and their inverses using their $O(h)$ generator roots.
+
+The left generator of $Q$ is $-\ii\Adv_{e^{-\ii tK_i}}(K_i-K_j)$. Each crossing term has the expansion of
+\lref{real}. Only balls reaching the collars can change under conjugation by the weight. Summing tails with a rate
+larger than the ball cost gives $Ch e^{v|t|-c b_0}$ in norm. Truncation to the indicated neighbourhood has the same
+bound, and can preserve skew-adjointness by taking conditional expectations. Choose $\delta_0$ small and $c_0$ large
+to absorb time and length. Comparing each evolution to the unitary one by the relative equation and integrating
+proves both estimates.
+\end{proof}
+
+\begin{lem}[Polar comparison]\label{polar}
+For $\Omega=\Omega_r$ or $\Omega_{r0}$, let $G_i=e^{-K_i/2}$, $M_i=G_i\Omega G_i$, $V_i=M_i^{-1/2}G_i\sqrt\Omega$ for
+$i=a,d$. Then
+$\norm{V_d-V_a}\le C e^{-c b_0}$.
+\end{lem}
+\begin{proof}
+Consider on $0\le\Im z\le1/2$
+\[
+ L(z)=M_d^{-\ii z}e^{-\ii z K_d}e^{\ii zK_a}M_a^{\ii z}.
+\]
+On the lower edge it is unitary. On the upper edge, up to outer unitaries, it is
+\[
+ V_d\Omega^{1/2}Q(t)\Omega^{-1/2} V_a^\dagger
+\]
+with $t=\Re z$. This follows from $M_i^{1/2}G_i^{-1}=V_i\sqrt\Omega$.
+The inverse uses the reversed evolution. Thus the log norms of both on the upper edge are at most $C|t|e^{-c b_0}$ up
+to $4\delta_0 b_0$ and~$Ch$~everywhere.
+
+Use the analytic majorant
+\[
+ g(z)=C e^{-c' b_0}\cosh(z-\ii/4)\sqrt{-\ii z}\sqrt{1/2+\ii z}
+\]
+with principal roots. The arguments of the roots have opposite signs and their sum lies between $-\pi/4$ and $\pi/4$.
+The argument of the hyperbolic cosine has modulus at most $1/4$. Hence the real part dominates a positive constant times
+$C e^{-c'b_0}\cosh(t)|z|^{1/2}|z-\ii/2|^{1/2}$.
+For sufficiently small $c'$ and large $c_0$ this dominates the edge log norms, since $h\le e^{\delta_0 b_0}$ for
+large $h$. Apply the maximum principle to scalar pairings of $L$ and $L^{-1}$ multiplied by $e^{-g}$ on expanding
+rectangles. Both unweighted norms are bounded on the strip for each finite instance.
+
+At a point of the imaginary axis at distance $d'$ from the nearer edge, the log norms on the circle of radius $d'/2$
+and inside are at most $Ce^{-c'b_0}\sqrt{d'}$. For a unit vector, the mean squared length on the circle dominates the
+squared centre value plus $(d'/2)^2$ times the squared derivative length, by the Taylor series. The inverse bound
+supplies the lower bound at the centre. Thus $\norm{L'}\le Ce^{-c'b_0/2}(d')^{-3/4}$. Integrate between the endpoints
+$I$ and $V_dV_a^\dagger$. The integrable power makes the error independent of all condition numbers.
+\end{proof}
+
+\begin{lem}[Recovery in two norms]\label{orderrec}
+Set $r_0=\tr_Y r_1=G_Z\Omega_0 G_Z$. There exists $\Gamma_*$ supported on $ZY$ with, for $\eta=C e^{-c b_0}$,
+\begin{align}
+ \norm{\tr_Y\Gamma_*^\dagger\Gamma_*-I}&\le\eta,\label{traceop}\\
+ (1-\eta)r_1\le\Gamma_* (r_0\otimes I_Y)\Gamma_*^\dagger
+ &\le(1+\eta)r_1 .\label{positive}
+\end{align}
+\end{lem}
+\begin{proof}
+For the once-cut list let $V,V_0$ be the two polar unitaries and $M,M_0$ their weights, using $\Omega_r,\Omega_{r0}$
+respectively. Suppress identities on $Y$ in products. Define
+\begin{align*}
+ W_0&=V^\dagger V_0,\qquad B=\sqrt{\Omega_r}W_0\Omega_{r0}^{-1/2},\\
+ \Gamma_a&=G_a B G_a^{-1}=M^{1/2}M_0^{-1/2}
+          =V\sqrt{\Omega_r}\Omega_{r0}^{-1/2}V_0^\dagger .
+\end{align*}
+The equalities use both polar expressions for the positive square roots. Since $\tr_Y M=M_0$,
+$\tr_Y\Gamma_a^\dagger\Gamma_a=I$. Define the column norm by
+$\norm T_{\rm col}=\norm{\tr_Y T^\dagger T}^{1/2}$.
+It is the norm of the column with entries $T(I\otimes\ket y)$ over a basis of $Y$, with input space the complement of
+$Y$. A left multiplier costs its operator norm, as does a right multiplier missing $Y$. In the last expression for
+$\Gamma_a$ the middle factor has column norm one. Thus \lref{polar} bounds the difference from the twice-cut version
+by $Ce^{-c b_0}$ in column norm, and bounds the difference of the two $W_0$'s in operator norm. For the twice-cut
+list the factors away from the exit have trivial polar unitary, so these versions are supported beyond the second cut.
+
+With $Q(t)=e^{-\ii t K_Z}e^{\ii tK_a}$, use the kernel of \lref{factor} to set
+\begin{align}
+ \Gamma_*&=G_Z\left(\int_{\mathbb R} k(t) Q(t)B Q(t)^\dagger\,\dd t\right)G_Z^{-1}\notag\\
+ &=\int_{\mathbb R} k(t+\ii/2) Q(t)\Gamma_a Q(t)^\dagger\,\dd t .\label{smooth}
+\end{align}
+Translate the contour upward by $\ii/2$, continuing the adjoint as the inverse. The exponential factors then cancel
+$G_Z$ and insert $G_a$ around $B$. All matrices on the translated strip are bounded at fixed size and the kernel
+decays doubly exponentially.
+
+For $|t|\le\delta_0 b_0$ the localized unitary of \lref{echo} commutes with the twice-cut versions. Replacing both
+factors and returning to the original ones therefore costs $Ce^{-c b_0}$, decreasing $c$ to absorb the time factor.
+In the shifted integral use column norm and the fact that $Q(t)$ misses $Y$. At larger times the conjugated column
+still has norm one. The shifted kernel integrates to one, giving $\norm{\Gamma_*-\Gamma_a}_{\rm col}\le Ce^{-c b_0}$.
+Taking column Gram matrices proves \eqref{traceop}.
+
+For the unshifted integral consider $\Omega_1^{-1/2}G_Z^{-1}\Gamma_* G_Z\Omega_0^{1/2}$. Its integrand apart from $k(t)$ is
+\[
+ (\Omega_1^{-1/2}Q(t)\Omega_1^{1/2}) W_0
+ (\Omega_0^{-1/2}Q(t)^\dagger\Omega_0^{1/2}).
+\]
+Since $W_0$ misses the entrance by the first cut, it commutes with $\Omega_l$, which the display uses. For short times use \lref{echo} and the preceding commutation
+comparison for $W_0$. For larger times the contribution is at most $C\exp(Ch-c e^{\delta_0 b_0})$ by the global
+bound. Increase $c_0$ to make this exponentially small in $b_0$. The displayed average is thus within $Ce^{-c b_0}$
+of a unitary in operator norm. Compare its singular values with one and undo the congruence to obtain~\eqref{positive}.
+\end{proof}
+
+\begin{prop}[Removing an interior region]\label{map}
+Let $h\ge h_0(c_0)$, so that $\lfloor b_0/100\rfloor>r$ and $Che^{-cb_0}<1/2$. For $J$ as in Definition~\textup{\ref{band}} there is a linear map $P_J$ supported on $J^{+w}$, acting as the identity
+superoperator on other factors, such that
+\[
+ \mathrm{ran}\,P_J\subset\mathcal A_J,\qquad
+ P_J|_{\mathcal A_{J^{+w}}}=\id,\qquad
+ \norm{P_J(M)}_*\le (1+Ce^{-cw})\norm M_* .
+\]
+All three conclusions hold with arbitrary finite reference systems.
+\end{prop}
+\begin{proof}
+Let $\mathcal P$ be the trace adjoint of
+$D\mapsto\Gamma_*[(\tr_Y D)\otimes I_Y]\Gamma_*^\dagger$.
+It outputs an identity on $Y$. By \eqref{traceop}, $H_*=\mathcal P(I)$ is within $\eta$ of identity. Put
+$P_0(M)=H_*^{-1}\mathcal P(M)$. This fixes every matrix supported outside $ZY$ by the bimodule property there. Its
+operator norm is at most $(1+\eta)/(1-\eta)$. Schwarz for the completely positive subunital map $\mathcal P/(1+\eta)$
+and \eqref{positive} give
+\[
+ \norm{P_0(M)r_1^{1/2}}_2^2
+ \le\frac{1+\eta}{(1-\eta)^2}\tr r_1\mathcal P(M^\dagger M)
+ \le\frac{(1+\eta)^2}{(1-\eta)^2}\norm{M r_1^{1/2}}_2^2 .
+\]
+The correction multiplies on the left.
+Interpolate the analytic family $T_z(M)=P_0(M r_1^{-z})r_1^z$. Imaginary powers are unitary on both edges. For
+clarity, for input $M=U|M|$ of unit $p$-norm use $U|M|^{pz}$, and in the bilinear trace test for $D=V|D|$ of
+conjugate norm one use $V|D|^{p'(1-z)}$, $p'=p/(p-1)$. Powers are on supports. On the near edge the input and test
+have operator and trace norms one respectively, and on the far edge both have Hilbert--Schmidt norm one. Scalar three
+lines at $s$ and duality give the weighted Schatten bound for $P_0$ with factor $1+C\eta$.
+
+Conjugate $P_0$ by $\Adv_{\widehat U}$ on the output and its inverse on the input. The tubes miss $J$ and the
+operation is supported in $J^{+w}$. It has the required range and fixes the stated exterior exactly.
+Lemma~\textup{\ref{weights}} transfers the norm estimate to $\norm{\cdot}_*$, absorbing $h e^{-cb_0}$ by the choice of $c_0$.
+If the band is empty because $Y$ fills the lattice, the same formulas hold with trivial factors and no cuts. For $h<h_0(c_0)$ the averaging map $\mathcal E_J$ of \lref{split} has the first two properties and norm at most $e^{Cs|J|}$, which is bounded in terms of $h_0(c_0)$, so the later estimates extend to these $h$ after enlarging their constants.
+\end{proof}

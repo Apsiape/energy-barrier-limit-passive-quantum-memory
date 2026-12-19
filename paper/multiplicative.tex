@@ -1,0 +1,300 @@
+\section[Multiplicative recovery]{A multiplicative recovery bound}\label{sec:multi}
+A channel that approximately recovers a Gibbs state could make an absolute
+error larger than the quantity we want to bound. We compare logarithms.
+The far boundary of our strip pairs with an exact channel. On the near
+boundary a Gaussian average pays for a change of time by a quadratic term.
+Kim's entropy derivative~\cite[Eqs.~(11)--(15) and Proposition 1]{kim} then gives a relative
+entropy charge. The next section evaluates that charge at consecutive optima.
+
+\begin{defn}[Block functionals]\label{def:fun19}
+In Definition~\ref{def:cutsblock} let $G=e^{-sK}$, $\eta=m/(m+1)$.
+For $T\ge0$ and $H>0$ on the block define
+\begin{equation}\label{eq:fun19}
+ a(T)=\left(\tr (G^{-1}TG^{-1})^\eta\right)^{1/\eta},\quad
+ F(H)=\tr (GHG)^{-m},\quad b(H)=F(H)^{-1/m}.
+\end{equation}
+For a density $r$ put $T(r)=G r^{1+2s}G$, so $a(T(r))=1$.
+\end{defn}
+
+\begin{prop}[Multiplicative recovery]\label{prop:multi27}
+Fix the volume bound $n\le C_{\rm v}h^q$. Let
+\begin{equation}\label{eq:gamma26}
+ \gamma=e^{K+V},\qquad \tr\gamma=1,\qquad
+ \operatorname{supp}V\subset (A^{+60w})^c,\qquad
+ \lVert\log\gamma\rVert\le C_{\rm g}(n+w)^b
+\end{equation}
+with fixed $b\ge1$. For every block density $r$,
+\begin{equation}\label{eq:multi27}
+ \log M(r)\ge -\tfrac12(1-2s)D(r\Vert\gamma)-C,\qquad
+ M(r)=\max_{\mathcal R\in\mathcal P(A,D_0)}
+                  \sqrt{a(\mathcal R(T(r)))} .
+\end{equation}
+Within this polynomial volume class $C$ is independent of the area of the
+cuts, $h$ and the spectrum of $r$. Fix the local bounds and $C_0$, then $q,C_{\rm v}$,
+then $b,C_{\rm g}$ (in Lemma~\ref{lem:adj40}, $C_{\rm g}$ depends on $C_0$), then the Taylor exponent $b_1$ below, then $c_0$
+sufficiently large, and finally the lower threshold on $h$.
+\end{prop}
+
+In this argument $\sigma$ will denote an auxiliary density and
+$H(\rho)=-\tr\rho\log\rho$ denotes its entropy for any density $\rho$.
+For the proof first take $r$ faithful with
+$\lVert\log r\rVert\le C_{\rm r}(n+w)^{b+2}$ for a fixed sufficiently large
+$C_{\rm r}$. This restriction is removed at the end. Let
+$I=[-a_0w,a_0w]$, $I'=2I$, $k(u)=\pi^{-1/2}e^{-u^2}$,
+$\kappa=\int_I k(u)\,\dd u$ and $\dd\mu(u)=k(u)\,\dd u/\kappa$ on $I$. Write
+\[
+ r(v)=V_v^\dagger r V_v,\quad B_v=r(v)_Y,\quad
+ \tau_u=r(u)_{YZ},\quad \sigma^0=\int_{\mathbb R} k(v)r(v)\,\dd v .
+\]
+We use $c_2>0$ common to \eqref{eq:prod28}, \eqref{eq:ord29} and the
+derivative estimates for $Q-V$. Fix $0<\nu<c_2/2$. All subsequent generic
+decay rates $c$ are at most $\nu$ and may decrease.
+
+\begin{lem}[Domination on the translated interval]\label{lem:reg30}
+There is a density $\sigma$ with polynomial log norm, also for its marginals,
+such that for every $v\in I'$,
+\begin{equation}\label{eq:reg30}
+\begin{gathered}
+ \|\sigma-\sigma^0\|_1\le P e^{-\nu w},\qquad
+ \sigma^0\le (1+P e^{-\nu w})\sigma,\qquad
+ B_v\le P e^{\nu w}\sigma_Y,\\
+ \tr_{XZ}[(Q(v)-V_v)^\dagger r(Q(v)-V_v)]
+   \le P e^{-(2c_2-\nu)w}\sigma_Y .
+\end{gathered}
+\end{equation}
+\end{lem}
+\begin{proof}
+Set $N_1(v)=\sqrt r V_v$ and $N_2(v)=e^{c_2w}\sqrt r(Q(v)-V_v)$.
+Their Hilbert--Schmidt norms and those of their derivatives are at most $P$.
+For either $N$, a vector $x$ has a point $v_0\in I'$ at which
+$\|N(v_0)x\|^2$ is at most its mean. Integration and Cauchy--Schwarz give
+\[
+ \|N(v)x\|^2\le \frac{2}{|I'|}\int_{I'}\|N(t)x\|^2\,\dd t+
+                 2|I'|\int_{I'}\|N'(t)x\|^2\,\dd t .
+\]
+Thus $\Omega=\sum_j\int_{I'}(N_j^\dagger N_j+N_j'{}^\dagger N_j')\,\dd v$
+has trace at most $P$ and dominates either square up to a polynomial.
+Normalize $\sigma^0+e^{-\nu w}\Omega$ to obtain $\sigma$. Taking partial
+traces gives the last two inequalities. A common lower bound $e^{-P}I$
+for the translates gives one of the same form for $\sigma$ and its
+marginals.
+\end{proof}
+
+\subsection{The far boundary pairs with a channel}
+For $v=u-\ii z$ define
+\begin{equation}\label{eq:strip31}
+\begin{aligned}
+ F_u(z)&=Q(v)^{-1}\gamma^{(1-2s)z}V_u,\\
+ f(z)&=\int_I\tr\!\left[
+ \tau_u^{-z}\tr_X\!\left(V_u^\dagger r^{1+2sz}Q(v)\right)
+ \sigma_Y^{z-1}\sigma_{XY}^{1-z} F_u(z)\right]\dd\mu(u).
+\end{aligned}
+\end{equation}
+The outer trace restores all omitted identities. These functions are analytic,
+with norms or absolute values bounded by $\exp(P)$ on $|\Re z|\le1$.
+Indeed each exponential splits into a unitary and a factor of log norm
+at most $P$, and dimension factors cost at most $\exp(Cn)$.
+
+\begin{lem}[Exact pairing]\label{lem:far32}
+For every real $t$, $|f(1/2+\ii t)|\le M(r)$.
+\end{lem}
+\begin{proof}
+At $z=1/2+\ii t$ we have $Q(v)=G U$ with
+$U=\mathcal U(-2\ii s(u+t))$ unitary. For an orthonormal basis of $X$
+write $J_a=\langle a|_X\otimes I$. Put
+\[
+ L_{ab}=\sigma_{XY}^{1-\bar z}\sigma_Y^{\bar z-1}J_b^\dagger J_a .
+\]
+Summing the input over $a$ traces out $X$. In $\sum_b L_{ab}^\dagger L_{ab}$
+the middle powers combine into $\sigma_{XY}$, whose $X$ trace is $\sigma_Y$.
+The two powers of $\sigma_Y$ cancel it, leaving $J_a^\dagger J_a$.
+Thus $U L_{ab}U^\dagger$ are Kraus operators of a channel
+$\mathcal R_{u,t}\in\mathcal P(A,D_0)$ by Lemma~\ref{lem:circuit}.
+Form the rows $D,C$ with~entries
+\[
+ D_{ab}=G^{-1}U L_{ab}U^\dagger G r^{1/2+s},\qquad
+ C_{ab}=V_u J_b^\dagger\tau_u^{-z}J_a V_u^\dagger r^{1/2+2s\ii t}.
+\]
+The integrand in \eqref{eq:strip31} equals
+$\sum_{a,b}\tr D_{ab}^\dagger\gamma^{(1-2s)z}C_{ab}$.
+Indeed cycling the powers of $r$ together leaves
+$J_a V_u^\dagger r^{1+2sz} G U J_a^\dagger$ inside the sum over $a$.
+The sum over $b$ inserts the identity on $X$, and
+$U^\dagger G^{-1}=Q(v)^{-1}$. In $CC^\dagger$ the sum over $a$ gives
+$\tau_u$ between $\tau_u^{-z}$ and $\tau_u^{-\bar z}$, so $CC^\dagger=I$.
+Also $DD^\dagger=G^{-1}\mathcal R_{u,t}(T(r))G^{-1}$.
+Consequently
+\[
+ \|D\|_{2\eta}=\sqrt{a(\mathcal R_{u,t}(T(r)))},\qquad
+ \|\gamma^{(1-2s)z} C\|_{1/(1/2-s)}=(\tr\gamma)^{1/2-s}=1 .
+\]
+Since $1/(2\eta)=1/2+s$, Schatten H\"older followed by averaging proves the
+claim without any additive error.
+\end{proof}
+
+\subsection{Translation costs a quadratic term on the near boundary}
+In \eqref{eq:strip31} replace $Q(u+t)$ in the partial trace by $V_{u+t}$
+and $F_u(\ii t)$ by $L(t)R_u(t)$ of Lemma~\ref{lem:common29}. Call the result
+$g(\ii t)$. Substituting $t=-\ii z$ in the exponential formulas defines an
+analytic $g(z)$ with the same crude $\exp(P)$ bound.
+
+\begin{lem}[Gaussian comparison]\label{lem:near36}
+For $|t|\le a_0w$,
+\begin{equation}\label{eq:near36}
+ |f(\ii t)-g(\ii t)|\le P e^{-cw},\qquad |g(\ii t)|\le(1+P e^{-cw})e^{t^2}.
+\end{equation}
+\end{lem}
+\begin{proof}
+For contractions $L,R$ on $XY,YZ$ put
+$P_L=\tr_X(\sigma_{XY}^{1-\ii t}L)$ and $T_L=\sigma_Y^{\ii t-1}P_L$. Then
+\begin{equation}\label{eq:cois33}
+ \tr \sigma_Y T_LT_L^\dagger=\|\sigma_Y^{-1/2}P_L\|_2^2\le1.
+\end{equation}
+Indeed the adjoint of $B\mapsto\sigma_Y^{-1/2}\tr_X(\sqrt{\sigma_{XY}}B)$
+sends $H$ to $\sqrt{\sigma_{XY}}\sigma_Y^{-1/2}H$, a Hilbert--Schmidt
+isometry by partial trace. Apply the map to $\sigma_{XY}^{1/2-\ii t}L$.
+With $Q_*$ in the partial trace and $LR$ as last factor, the absolute
+integrand is
+\begin{equation}\label{eq:pair34}
+ \left|\tr r^{1+2s\ii t} Q_* T_L R\tau_u^{-\ii t}V_u^\dagger\right|
+ \le \left(\tr B_* T_L T_L^\dagger\right)^{1/2},\qquad
+ B_*=\tr_{XZ} Q_*^\dagger r Q_* .
+\end{equation}
+Here we traced out $X$ in $\sigma_{XY}^{1-\ii t}L$ and undid the other
+partial trace. Split $r^{1+2s\ii t}$ into two half powers with the imaginary
+power on one side and use Hilbert--Schmidt Cauchy--Schwarz.
+
+The estimates extend to sums by the ordered norm. Replacing $Q$ by $V$
+costs at most $P e^{-(c_2-\nu/2)w}\|F_u(\ii t)\|_{\rm ord}$ by
+\eqref{eq:reg30} and \eqref{eq:cois33}, with the norm at most
+$1+P e^{-c_2w}$. The second change costs at most $P e^{\nu w/2}$
+times the error in \eqref{eq:ord29}. This proves the first bound.
+For the second, $T=T_{L(t)}$ is independent of $u$. Set $v=u+t$
+and apply scalar Cauchy--Schwarz after extending the nonnegative integrals,
+\[
+ |g(\ii t)|\le \kappa^{-1}
+ \left(\int_{\mathbb R}\frac{k(v-t)^2}{k(v)}\,\dd v\right)^{1/2}
+ \left(\tr\sigma^0_Y TT^\dagger\right)^{1/2}.
+\]
+Completing the square gives $e^{2t^2}$ for the integral. Now use
+\eqref{eq:reg30}, \eqref{eq:cois33} and the Gaussian tail.
+\end{proof}
+
+\subsection{The entropy derivative controls the logarithm}
+\begin{lem}[First variation of the strip]\label{lem:entropy39}
+We have $f(0)=1+O(P e^{-cw})$ and
+\begin{equation}\label{eq:entropy39}
+ \Re f'(0)\ge -(1-2s)D(r\Vert\gamma)-P e^{-cw}.
+\end{equation}
+The first two derivatives of $f,g$ are bounded by $P$ on a disk about
+zero of inverse polynomial radius.
+\end{lem}
+\begin{proof}
+By \eqref{eq:near36} the functions are bounded by a constant on the
+imaginary segment $|t|\le1$. On $0\le x\le1/2$, $|y|\le1$ the log modulus
+at $z=x+\ii y$ is majorized by a constant plus $CP(3x+y^2-x^2)$. This is
+harmonic and dominates the crude bound on the three outer sides. Reflect
+for the left half. The functions are therefore bounded by a constant on
+a disk of radius $1/(CP)$, and Cauchy's formula on a smaller disk proves
+the derivative assertion. Taking an imaginary difference quotient in
+\eqref{eq:near36} with step $e^{-cw/2}$ gives
+$f'(0)=g'(0)+O(P e^{-c'w})$ for some $c'>0$. At zero the $X$ trace of
+$\sigma_{XY}$ cancels $\sigma_Y^{-1}$ and $\tr\tau_u=1$, so $g(0)=1$.
+
+The derivatives of $L(-\ii z),R_u(-\ii z)$ at zero are
+\[
+ B_L=K_{XY}-K_Y,\qquad B_R(u)=K_{YZ}+(1-2s)e^{2\ii suK_{YZ}}V e^{-2\ii suK_{YZ}} .
+\]
+By the version of \eqref{eq:ord29} with $V_{u+t}^\dagger$,
+\begin{equation}\label{eq:gener37}
+ B_L+B_R(u)=V_u^\dagger(2sK+(1-2s)\log\gamma)V_u+O(P e^{-cw}).
+\end{equation}
+Indeed take a real difference quotient at $t=0$ and divide by $\ii$.
+Both sides before differentiation have second derivative bounded by $P$
+on the real line since $\|V\|\le P$, so the same exponential step works.
+In particular $K_{XY}-K_Y+K_{YZ}=K$ because no term meets both ends.
+
+Write $\bar r=\int_I r(u)\,\dd\mu(u)$, $A_0=\sigma_Y$, $B_0=\bar r_Y$.
+Equation~\eqref{eq:reg30} and the omitted Gaussian tail give
+$\|\bar r-\sigma\|_1\le\delta$ and $B_0\le(1+\delta)A_0$ for
+$\delta=P e^{-cw}$. If $T=\tr_X(\sigma_{XY}B)$ for $B$ on $XY$, then
+\begin{equation}\label{eq:cancel38}
+ |\tr B_0 A_0^{-1}T-\tr T|\le\sqrt{\delta}\,\|B\|.
+\end{equation}
+Indeed $J=A_0^{-1/2}B_0 A_0^{-1/2}$ has $\tr A_0J=1$ and
+$J^2\le(1+\delta)J$. Thus $\|\sqrt{A_0}(J-I)\|_2^2\le\delta$.
+Pair this matrix with $A_0^{-1/2}T$ and use \eqref{eq:cois33} at $t=0$.
+
+We can now differentiate $g$ under the integral. The derivative of
+$\tau_u^{-z}$ contributes $\int_I H(\tau_u)\,\dd\mu$. Differentiating
+$r^{1+2sz}V_{u-\ii z}$ gives $-2sH(r)-2s\tr rK$ after tracing, since
+$V_{u-\ii z}=V_u e^{-2szK}$. The two powers of $\sigma$ give
+\[
+ \tr B_0\log A_0-\tr B_0 A_0^{-1}\tr_X(\sigma_{XY}\log\sigma_{XY})
+ =H(\sigma_{XY})-H(\sigma_Y)+O(P e^{-cw})
+\]
+by \eqref{eq:cancel38} and trace continuity against $\log A_0$.
+The right derivative contributes $\int_I\tr r(u)B_R(u)\,\dd\mu$ exactly.
+The left derivative gives $\tr B_0 A_0^{-1}\tr_X(\sigma_{XY}B_L)$,
+which equals $\tr\bar r B_L$ within $P e^{-cw}$ by \eqref{eq:cancel38}.
+Their sum is $2s\tr rK+(1-2s)\tr r\log\gamma$ to this accuracy by
+\eqref{eq:gener37}.
+
+Finally conditional entropy is concave by strong subadditivity with a
+classical mixing register. Continuity extends this to the integral and
+bounds the error in replacing $\sigma$ by $\bar r$, since the log dimension
+is $O(n)$. Thus
+\begin{align*}
+ H(X\mid Y)_\sigma+\int_I H(\tau_u)\,\dd\mu
+ &\ge \int_I [H(X\mid Y)_{r(u)}+H(YZ)_{r(u)}]\,\dd\mu-P e^{-cw}\\
+ &\ge H(r)-P e^{-cw}.
+\end{align*}
+The last inequality is strong subadditivity on each translate.
+The two explicit energy terms cancel, giving \eqref{eq:entropy39}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:multi27}]
+Apply harmonic majorization to $\log|f|$ at $0<\xi<1/4$ in the strip
+of width $1/2$. One can first use $\log(|f|+\epsilon)$ and let
+$\epsilon\downarrow0$. The far boundary has mass $2\xi$. The near
+boundary density, obtained by mapping the strip to a half-plane by
+$e^{2\pi\ii z}$, is
+\[
+ \frac{\sin(2\pi\xi)}{\cosh(2\pi t)-\cos(2\pi\xi)}.
+\]
+It is at most $C\xi/(\xi^2+t^2)$ for $|t|\le1$ and
+$C\xi e^{-2\pi |t|}$ elsewhere. Its second moment is $O(\xi)$ and the
+mass beyond $a_0w$ is $O(\xi e^{-cw})$. On the central interval
+\eqref{eq:near36} bounds the near log modulus by $t^2+P e^{-cw}$.
+Use the crude bound $P$ elsewhere and Lemma~\ref{lem:far32} on the far
+side. Taylor expansion on the disk of Lemma~\ref{lem:entropy39} supplies
+the other inequality,
+\begin{align*}
+ \log|f(\xi)|&\le 2\xi\log M(r)+C\xi+P e^{-cw},\\
+ \log|f(\xi)|&\ge -\xi(1-2s)D(r\Vert\gamma)-P\xi^2-P e^{-cw}.
+\end{align*}
+For the lower estimate take $\xi$ small enough for $|f(\xi)-1|\le1/2$
+and use $\log|1+x|\ge\Re x-C|x|^2$ there.
+Choose $b_1$ large so $\xi=(n+w)^{-b_1}$ meets the disk conditions and
+$P\xi\le1$. Next choose $c_0$ so that $P e^{-cw}/\xi\le1$ for large $h$.
+This is possible because $n\le C_{\rm v}h^q$ and $w=\lceil c_0\ell\rceil$.
+Division by $2\xi$ proves \eqref{eq:multi27} under the preliminary log bound.
+
+For general $r$ use $r'=(1-\delta)r+\delta I/d$ with block dimension $d$,
+$\delta=\exp[-C_1(n+w)^{b+2}]$ and fixed $C_1$. This specifies the
+preliminary constant $C_{\rm r}$ before $b_1$ is chosen. Entropy continuity
+and \eqref{eq:gamma26} change $D$ by at most $P\sqrt\delta$.
+For any channel with Kraus operators $K_j$ the row with entries
+$G^{-1}K_j G r^{1/2+s}$ has $2\eta$-norm $\sqrt{a(\mathcal R(T(r)))}$.
+Trace preservation bounds the Hilbert--Schmidt norm of the row difference by
+\[
+ \|G^{-1}\|\|G\|\,\|(r')^{1/2+s}-r^{1/2+s}\|_2
+ \le \|G^{-1}\|\|G\|\sqrt{d\delta}.
+\]
+The densities commute and each scalar power changes by at most
+$\sqrt\delta$. Row rank is at most $d$, so the difference in $2\eta$-norm
+is at most $e^{Cn}\sqrt\delta$, also after taking maxima.
+As $D(r'\Vert\gamma)\le C_{\rm g}(n+w)^b$, this is less than half
+the lower bound for $M(r')$ for large $w$. Absorbing $\log 2$ and the
+entropy error proves the result.
+\end{proof}

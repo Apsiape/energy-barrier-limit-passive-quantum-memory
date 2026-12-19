@@ -1,0 +1,94 @@
+\section[The higher-dimensional law]{Production and the higher-dimensional law}\label{higherproof}
+We return to the physical partition of width $100w$. The new neighbourhood
+$\widehat U$ enters the sum of dissipation tests. All three conditional
+mutual informations keep the original cuts.
+
+\begin{prop}[Production on a piece]\label{prop:high43}
+For $D\ge3$, put $\widehat g_X=j_K(\widehat U,\rho^s e^{sK})^2$.
+With the reference included in the full complement,
+\begin{equation}\label{eq:high43}
+ \sum_{i=1}^3 I(J_i:J_{i+1}^c\mid Y_i)_\rho
+ \le Ch^C\left(e^{-cw}+e^{Cs h^{D-2}\ell^{b_D}}\widehat g_X^{1/4}\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+By \pref{gibbs}, $d_*=d_K(X^{+15w},\rho^s e^{sK})$ gives an error in trace norm
+at most \mbox{$Ch^C(d_*+e^{-cw})$} to a Gibbs state with a potential
+outside $X^{+10w}$. Indeed $|X^{+16w}|\le Ch^D$ by \lref{separation}.
+The term $K_l-K$ in the exterior potential reinstates the full list
+as in \eqref{cmp}. Since $J_4$ ends at $8w$, \lref{weightedkim} applies
+at all three cuts, with $F=J_{i+1}^c$ including the reference.
+Use \lref{continuity} twice on $J_i$ with
+$\omega_d(v)\le C(1+\log d)\sqrt v$ for dimension $d$.
+This gives $Ch^C(e^{-cw}+d_*^{1/2})$
+for the sum. Substitute \eqref{eq:broad41} and
+$j_K(\widehat U,\rho^s e^{sK})=\widehat g_X^{1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of \thref{static} for $D\ge3$]
+Insert \eqref{eq:broad41} into \eqref{priorbound} and choose $j=1$
+in \eqref{test}. The power $1/16$ on the distance gives $1/32$ on
+$\widehat g_X$. As in the planar proof, the spatial error of
+\eqref{priorbound} is at most $Ch^{A_0}e^{-c_*w}$ with $A_0,c_*$
+independent of $c_0$. Take $c_0>(A_0+4(D+4))/c_*$ in addition to
+the bounds in Part III and increase the threshold on $h$.
+This proves \eqref{rankhyp}.
+\end{proof}
+
+\begin{prop}[A common record at scale $h$]\label{prop:time44}
+Under Assumptions~\textup{\ref{local}}--\textup{\ref{bath}}, for $D\ge3$,
+large $h$ and $T\ge1$, one finite bath measurement
+independent of the input and reference gives
+\begin{equation}\label{eq:time44}
+ I(R:S_T\mid Z)\le CN\left[
+ {\bf1}_{h<L}\frac{w^2}{h^2}+h^{-D-4}
+  +h^C e^{Cs h^{D-2}\ell^{b_D}}T^{-2s/96}\right].
+\end{equation}
+\end{prop}
+\begin{proof}
+First suppose the partition is used.
+By \lref{double}, $\bar\delta$ is at most $Ch^D$ times the $3/8$ power
+of the sum in \eqref{eq:high43}. If $\bar\delta\le1$, Jensen's inequality
+in \eqref{directeq} bounds the expected infimum by
+$Ch^D\bar\delta^{1/9}$. For $\bar\delta>1$ use a constant answer
+and dimension. Hence a measurement on $Y_2'$~gives
+\[
+ \EE_t\inf_{Z_X}\cost
+ \le h^{-D-4}+Ch^C e^{Cs h^{D-2}\ell^{b_D}}\widehat g_X^{1/96},
+ \qquad \tfrac14\cdot\tfrac38\cdot\tfrac19=\tfrac1{96}.
+\]
+As in the proof of \thref{static}, choose $c_0$ last to absorb the
+polynomial times the spatial error. No exponential in the cut size
+multiplies that error. Each site is within $C_7W\ell$ of a distinct
+core site for every test set containing it. The multiplicity is at most
+$C(1+W\ell)^D$, a polynomial in $\ell$. Thus \pref{implication} applies
+with $\theta=1/96$. Use the reserve count of \lref{separation}.
+For $L<1000w$ with $h\ge L$, use \lref{whole} with constant answer.
+For $u\ge C'(1+L)^{D-1}+C''\log h$ its exponential tail suffices
+after increasing $C''$. Below that threshold $s\log T=O(1)$,
+since $L=O(w)$ and $s=O(w^{-D})$, so dimension suffices in
+\eqref{eq:time44}.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{law} and \ref{higher} for $D\ge3$]
+For large $u$ take
+\[
+ h=\left\lfloor c\left(u/\log^{b_D}(2+u)\right)^{1/(D-2)}\right\rfloor .
+\]
+For $c$ small, $Ch^{D-2}\ell^{b_D}\le(\log T)/96$.
+Since $s\log T$ dominates every fixed multiple of $\log h$, the last
+term of \eqref{eq:time44} is at most $h^{-D-4}$. For $h<L$ the reserve contributes a fraction at most
+\[
+ C w^2/h^2\le C' u^{-2/(D-2)}\log^{2+2b_D/(D-2)}(2+u).
+\]
+For $h\ge L$ there is no reserve. For bounded $u$ use dimension.
+The private and coherent information statements follow by the same
+chain rule as in the plane. Lemmas~\ref{secret} and \ref{bell}
+below give the bound on $k$ in \eqref{eq:cut46}.
+For the side-length cutoff take $h=L$ directly. Once
+$u\ge C L^{D-2}\log^{b_D}(2+L)$ the right side of \eqref{eq:time44}
+is $O(L^{-4})$. This falls below the positive information required by either test
+for large $L$. The density estimate covers bounded $L$ by increasing
+the constant. In three dimensions the density and cutoff log powers
+are respectively $26$ and $12$.
+\end{proof}

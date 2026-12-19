@@ -1,0 +1,121 @@
+\section[A rank-dependent estimate]{A rank-dependent estimate for the same\\ local measurement problem}\label{rank}
+The direct estimate \eqref{directeq} loses a power on the doubled informations. For a fixed error in \eqref{test} we retain the live Schmidt tail explicitly. We first bound correlations seen by a measurement on
+a small factor. We then compress that factor on each member of an auxiliary ensemble, while keeping the actual record
+on $Y_2'$.
+
+\begin{lem}[Third moments and a local test]\label{moments}
+In dimension $d$ there is a single finite POVM, independent of the state, whose answer $Z$ on $A$ satisfies
+\[
+ I(U:Z)\ge \frac{c}{d}\norm{\rho_{AU}-\rho_A\otimes\rho_U}_1^2
+\]
+for any $\rho_{AU}$ with $\dim A=d$.
+\end{lem}
+\begin{proof}
+For uniform complex unit vector $v$ and $P_v=\ket v\bra v$ the first three moments~are
+\[
+ \EE P_v^{\otimes j}=\frac{\sum_{\pi\in\mathfrak S_j} U_\pi}
+                              {d(d+1)\cdots(d+j-1)} .
+\]
+Here $U_\pi$ permutes tensor factors. Indeed a standard complex Gaussian has independent direction and radius with
+moment of order $2j$ given by the denominator by radial integration. In an entry of its tensor moment, barred and
+unbarred indices must match by phase invariance. Multiplicity $a$ contributes $a!$ by the one-coordinate radial
+integral, giving the numerator. By compact convexity a finite distribution matches the three moments simultaneously.
+Use its probabilities times $dP_v$ as effects.
+
+Write $\sigma=\rho_A\otimes\rho_U$ and $\Delta=\norm{\rho-\sigma}_1$. For a Hermitian contraction $H$ attaining
+$\tr H(\rho-\sigma)=\Delta$, set $H_0=H-I_A\otimes\tr_A H/d$. The pairing is unchanged and $\norm{H_0}\le2$. On the
+measured state consider $X(v)=\bra v H_0\ket v$. The second moment formula gives a difference of means
+$\Delta/(d+1)$. In a basis diagonalizing $\rho_A$ with probabilities $p_i$, the third moment gives
+\[
+ d\EE[\bra v\rho_A\ket v X(v)^2]
+ =\frac{\sum_{ij}(1+p_i+p_j)H_{ij}H_{ji}}{(d+1)(d+2)}
+ \le \frac{12}{d}I_U ,
+\]
+where $H_{ij}$ are blocks of $H_0$. The three contractions with a singleton trace of $H_0$ vanish. The transposition
+of the two copies of $H_0$ gives weight one, and the two cycles give $p_i,p_j$. Use
+$\sum_{ij}H_{ij}H_{ji}=\tr_A H_0^2\le4dI_U$.
+
+Read this observable conditionally on $U$ for the proof. The relative entropy of the resulting laws under
+$\rho,\sigma$ is at most $I(U:Z)$ by data processing. For $0\le a\le1$ nonnegativity of relative entropy against the
+exponentially tilted product law gives
+\[
+ I(U:Z)\ge a\EE_\rho X-\log\EE_\sigma e^{aX}
+       \ge a\Delta/(d+1)-C a^2/d.
+\]
+Use the scalar Taylor remainder for $|X|\le2$ and the second-moment bound under $\sigma$. Choose $a=c'\Delta$ with a
+sufficiently small absolute $c'$.
+\end{proof}
+
+\begin{lem}[Formation loss and compression]\label{loss}
+Write $b_d(t)=t\log(ed/t)$ on $0<t\le1$ with $b_d(0)=0$ and constant extension above one. For the pure state of
+\lref{few} put $d=\max(2,\dim A)$, $L_0=\max(2,\dim(AMS))$ and $g=\EF(AMS:U)-\EF(S:U)$. One rank-one measurement of
+$B$ gives, simultaneously for $j\ge1$,
+\begin{align}
+ 0\le g&\le C b_{L_0}(\sqrt\delta),\notag\\
+ I(A:U\mid Z)&\le C b_d(f_j(A:SUB))+g+
+                    C b_{j+1}(\sqrt{(j+1)g}).\label{compress}
+\end{align}
+\end{lem}
+\begin{proof}
+Recover $AMS$ from $S$ as in \lref{few}. The recovered state has purified distance at most $\sqrt\delta$ to the
+target. Transfer a rank-one formation measurement from one of two matched purifications to the other and compare the
+mean $AMS$ entropies using \lref{continuity}. Both ensembles are pure. Reversing the roles bounds the absolute change
+by $C b_{L_0}(\sqrt\delta)$. Recovery and discarding are local operations, proving the bounds on $g$.
+
+Choose $Z$ to realize the first formation cost. Every further measurement on $AM$, allowed to depend on $Z$, has
+answer $W$ satisfying $I(U:W\mid Z)\le g$. Indeed after rank-one refinement the conditional $SU$ vectors are pure
+with mean $U$ entropy at least $\EF(S:U)$, whereas the initial mean equals $\EF(AMS:U)$. Forgetting the refinement
+only decreases the information.
+
+As a hypothetical test, measure $M$ to realize the ensemble attaining the mean tail $f_j(A:SUB)$ of \lref{ensemble},
+and call its answer $a$. This can be done alongside $Z$ because the supports are disjoint. Keep the first $j$ Schmidt
+directions on $A$ chosen by $a$, sending their complement to an erasure flag. The resulting $A_0$ has dimension at
+most $j+1$. The branch miss probability $u$ has mean $f_j$, since forgetting $Z$ leaves the original ensemble. In each branch
+\[
+ I(U:A)\le I(U:A_0)+2h_2(u)+2u\log d .
+\]
+Indeed coherently flag the two subspaces and copy the flag. Discarding its copy costs at most twice the flag entropy
+by the chain rule and the entropy triangle inequality. The remaining flag is classical, and erasing the failure block
+costs at most $2u\log d$.
+
+Include in $W$ the answer $a$ and the local test of \lref{moments} on $A_0$. The bound $g$ therefore controls
+$I(U:a\mid Z)$ and gives mean squared trace-norm difference from product on $UA_0$ at most $C(j+1)g$. Apply
+conditional entropy continuity to $A_0$ against its branch product state. Cauchy--Schwarz and concavity of $b_{j+1}$
+bound the mean compressed information by the last term of \eqref{compress}. The flag error averages to at most
+$C b_d(f_j)$. Ignoring $a$ preserves the actual $AUZ$ marginal, whose conditional information is at most
+$I(U:a\mid Z)+I(U:A\mid Za)$. The only actual measurement is the fixed one producing $Z$.
+\end{proof}
+
+\begin{prop}[Rank-dependent record]\label{rankbound}
+In Definition~\textup{\ref{costs}} put $d=\max(2,\dim X)$ and
+$g_2=\EF(J_2J_2'Y_2:U_2)-\EF(Y_2:U_2)$. At each $t$ a single measurement of $Y_2'$ satisfies for all $j$
+\begin{align}
+ \cost&\le\delta_2+\delta_3+C b_d(f_j(X:Y_1)+\delta_1)
+              +g_2+C b_{j+1}\big(\sqrt{(1+j)g_2}\big).\label{rankrecord}
+\end{align}
+For any fixed $M_0>0$, the pieces of Definition~\textup{\ref{pieces}} satisfy
+\begin{equation}\label{rankaverage}
+ \EE_t\inf_{Z_X}\cost\le h^{-M_0}+C_{M_0}h^{2D}\cl_h(X).
+\end{equation}
+\end{prop}
+\begin{proof}
+By recovery \cite[Eqs.~(2)--(3)]{fr} at the first cut, a channel on $Y_1$ applied to $\rho_{XY_1}$ approximates the
+doubled marginal on $XU_1$ to purified distance $\sqrt{\delta_1}$, after discarding surplus systems. This channel
+cannot increase Schmidt number by Kraus refinement. Thus $f_j(X:U_1)\le2(f_j(X:Y_1)+\delta_1)$ by the triangle
+inequality. In \lref{loss} set $A=X$, $M=(J_2J_2')\setminus X$, $S=Y_2$, $U=U_2$ and $B=Y_2'$. Then $SUB=U_1$.
+Restrict the answer estimate to $FF'$ and use the first and third cost arguments of \pref{direct}. This proves
+\eqref{rankrecord}.
+
+If $\bar\delta>1$ use a constant answer and the dimension bound. Otherwise geometry gives $\log L_0\le C_2 h^D$ and ${\log(1+\dim X)}\le C_2 h^D$.
+For $d'\le\exp(C_3 h^D)$ and any fixed $K>0$,
+\[
+ b_{d'}(t)\le (1+C_3 h^D+K h^D)t+e^{-K h^D}
+\]
+by maximizing $t\log(1/t)-K h^D t$ for $t\le1$ and using monotonicity above one. By Jensen,
+$\EE g_2\le C_K h^D\sqrt{\bar\delta}+C e^{-K h^D}$.
+Choose $K>2C_2+2$ before multiplying by $1+j$ and taking a square root, so the residual remains exponentially small.
+The last term of \eqref{rankrecord} then contributes at most
+$C_K h^{3D/2}\sqrt{1+j}\,\bar\delta^{1/4}$ plus an exponentially small remainder. The other terms cost at most
+$C_K h^D(f_j+\bar\delta^{1/4})$ up to the same type of remainder. Minimize over $j$ and absorb remainders into
+$h^{-M_0}$ for large $h$.
+\end{proof}

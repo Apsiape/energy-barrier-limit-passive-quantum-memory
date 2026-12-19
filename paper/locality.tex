@@ -1,0 +1,218 @@
+\section[Planar factorization]{Planar boundaries admit a local factorization}\label{locality}
+The exchange estimate pays for every term crossing a patch boundary. For a long narrow rectangle this includes both
+long edges. We will replace that step by maps on separated subrectangles. This section develops the support bounds,
+the factorization and a comparison of weighted norms. Section~\textup{\ref{recovery}} constructs the maps. The argument
+follows the cut and recovery methods of \cite[Sections 6--8 and Appendix A]{plane}. Nishikawa and Kuwahara
+\cite[Theorems 1--2 and Lemma 8]{nkplane} also exploit one-dimensional control of a cut for planar Gibbs updates and
+conditional independence. Here we need an error relative to the weight at a small imaginary time, and constants
+independent of the total lattice size.
+
+\begin{defn}[Ball expansions]\label{balls}
+An expansion at a site $x$ with rate $q>0$ writes $O=\sum_{j\ge0}O_j$ with $O_j$ supported on the ball of radius
+$j+r$ about $x$ and $\sum_j e^{qj}\norm{O_j}\le C_q$. We allow several summands at an index, counting all their
+norms. The centre is called a root. Fixed changes to the additive radius only affect constants. Bounds for
+time-dependent generators are uniform in their path parameter.
+\end{defn}
+
+\begin{lem}[Real-time localization]\label{real}
+For local lists $H$ of the fixed bounds, $O$ supported in a ball of radius $j+r$ and $\alpha_t^H=\Adv_{e^{\ii tH}}$,
+the evolution has a decomposition on balls enlarged by $l\ge0$ whose terms have norms bounded by
+\[
+ C_q(1+j)^C e^{v_q |t|-q l}\norm O .
+\]
+Every fixed finite $q$ is allowed. Filtering by a scalar kernel with all exponential moments of its absolute value
+sends a sufficiently high rate to any prescribed finite rate. If two lists coincide within distance $d$ of a common
+local input, the filtered outputs differ by an expansion of weighted norm at most $C_q e^{-q d}\norm O$ at rate $q$.
+\end{lem}
+\begin{proof}
+For an operator $B$ of norm one at a site $y$ let $C_B(Z,t)$ be the supremum of $\norm{[\alpha_t^H(A),B]}$ for
+contractions on $Z$. Differentiate the commutator using just the terms meeting $Z$. The Jacobi identity gives a
+commutator with the transported sum of these terms, removed by a unitary evolution, and a source bounded by
+$2\sum_{a:a\cap Z\ne\varnothing}\norm{H_a} C_B(a,t)$.
+Iteration of the integrated inequality gives chains of overlapping terms, with $|t|^k/k!$ at depth $k$. The first sum
+costs $C|Z|$, each next one costs $C$ by incidence, and a contributing chain satisfies $kr\ge\dist(Z,y)$. The
+remainder vanishes by the factorial bound. Weight by $\exp(q'(kr-\dist(Z,y)))$ to get
+$C|Z|e^{v_{q'}|t|-q'\dist(Z,y)}$, including depth zero. Average over single-site unitaries off the enlarged ball and
+telescope. Summing over distance shells and taking differences of successive normalized partial traces gives the
+claimed expansion with $q'>q$.
+
+To compare lists use Duhamel's formula. Each term of their difference is commuted with an evolved observable. The
+same chain proof for a fixed-size final support bounds the sum over distant terms by $C_q e^{v_q|t|-qd}$ for local
+input, after increasing rates. Integrate against the kernel. To promote any such norm comparison to a weighted
+expansion, take differences of successive conditional expectations onto balls. The norm of each difference is bounded
+both by twice the total error and by the two high-rate tails. Their geometric mean is summable at the requested rate
+when the starting rates are large enough. For a ball expansion as input split at radius $d/2$, using the same proof
+for small balls and the high-rate tail for the others. The corresponding statements for $\Gamma_s^H$ on fixed local
+inputs follow from \lref{radius}, since the first $d/(2r)$ commutators agree for sufficiently large $d$.
+\end{proof}
+
+\begin{lem}[Conjugation along segments]\label{segments}
+In the plane suppose the generator of a matrix evolution of duration at most one has roots within fixed distance of a
+bounded number of axial segments, with bounded root multiplicity. Assume uniform ball expansions of sufficiently high
+finite rate. For each prescribed output rate $q$, conjugation sends an operator $T$ on a radius-$j$ ball to a sum on
+balls of radii $C_2(j+1)+l$ with
+\begin{equation}\label{projected}
+ \sum_{l\ge0} e^{q l}\norm{T_l}\le C_q e^{C_3(j+1)}\norm T .
+\end{equation}
+Here $C_2$ is geometric and $C_3$ depends only on low-rate bounds. The estimate includes partial, inverse,
+right-ordered and adjoint evolutions.
+\end{lem}
+\begin{proof}
+Project onto each of the two coordinates $x_1+x_2$ and $x_1-x_2$ (Figure~\textup{\ref{projfig}}). For one projection cover each summand by its
+projected interval of bins, of length at most a constant times its ball radius plus one. At each bin the sum of twice
+the norms of terms covering it, weighted by $e^{a\cdot\mathrm{length}}$, is bounded by $B_a$ for every required
+finite $a$. Indeed at radius $i+r$ at most $C(1+i)$ roots per segment can contribute. This also holds in cyclic bins.
+Choose the unweighted bound $B_0$ first.
+
+Expand conjugation in time-ordered nested commutators. Use the same list of nonzero terms for both projections. In
+one projection start with the initial interval of length $l_0=O(j+1)$ and enlarge by the intervals of the successive
+factors. Each meets the current interval. Call a step extending if the interval grows. For $k$ extending steps of
+lengths $m_1,\ldots,m_k$, put $m'=\sum_i m_i$. Internal steps always cost at most $B_0(l_0+m')$ each. For $n$
+internal steps their interlacings with the extending steps have integrated volume at most
+$\binom{n+k}{k}/(n+k)!=1/(n!k!)$. These bounds hold for time-dependent coefficients by summing internal choices at
+each time. Internal steps leave the interval unchanged, so the list of possible extensions depends only on earlier
+extensions. Summing in $n$ gives $e^{B_0(l_0+m')}/k!$. Each extending interval contains an endpoint. Its weighted sum
+is bounded by $2B_{a+B_0}$, absorbing both $e^{B_0m'}$ and the weight $e^{a m'}$. Summing over $k$ therefore costs at
+most $e^{B_0 l_0+2B_{a+B_0}}$.
+
+On a torus retain a connected arc until the circle fills. If $j+1$ or either total growth length exceeds a fixed
+small fraction of $L$, a radius bounded by a constant times their sum covers the entire torus. Otherwise lift the
+initial ball and successively lift each intersecting ball along an already touched site. Their two projections remain
+in the short lifted arcs through the initial centre. Indeed each lifted interval meets the old one and both fit in
+the uniquely continued arc of length less than half the period. This rules out a second inverse image of the same
+pair of cyclic bins. In either case the physical radius is bounded by $C_2(j+1)$ plus a constant times the sum of the
+two extension lengths. Cauchy--Schwarz on the common list with doubled weights proves \eqref{projected}. Reversing
+the time order, changing signs or taking adjoints gives the other cases.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{scope}
+\fill[sea!8] (0,0) rectangle (4.4,2.45);
+\draw[ink] (0,0) rectangle (4.4,2.45);
+\foreach \x in {.3,1.1,1.9,2.7,3.5,4.3}\fill[sea] (\x,2.45) circle (2pt);
+\draw[rust,thick] (1.2,2.75)--(4.25,-.3);
+\draw[rust,thick] (.35,-.3)--(3.4,2.75);
+\node[below] at (2.2,-.49) {Two diagonal projections};
+\end{scope}
+\begin{scope}[shift={(6.4,.15)}]
+\draw[ink] (0,0)--(6.4,0);
+\foreach \x in {0,.4,...,6.4} \draw[ink] (\x,-.09)--(\x,.09);
+\draw[sea!45,line width=3pt] (.8,.53)--(4.4,.53);
+\draw[ink,line width=3pt] (1.6,1.25)--(3.2,1.25);
+\draw[rust,line width=3pt] (3.6,1.98)--(5.6,1.98);
+\draw[dashed] (4.4,.36)--(4.4,2.28);
+\node[left] at (.63,.53) {current};
+\node[left] at (1.43,1.25) {internal};
+\node[left] at (3.43,1.98) {extending};
+\node[below] at (3.2,-.64) {Growth in one projection};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the dots are roots on one axial segment of a boundary, and the two lines are level sets of the diagonal coordinates $x_1+x_2$ and $x_1-x_2$, which bound the bins of the two projections. Each axial segment has bounded multiplicity in a diagonal bin. Right, in either projection an interval extending the current support (bottom bar) must cover an endpoint, marked by the dashed line.}\label{projfig}
+\end{figure}
+
+\subsection{A relative error at both interfaces}
+\begin{defn}[The separating band]\label{band}
+Let $J$ be a rectangle or a bounded union of rectangles with sides $O(h)$ in the plane. Rectangles may cross periodic
+seams or end at a physical boundary. With $b_0=\lfloor w/4\rfloor$, set
+\[
+ Y=J^{+b_0},\qquad Z=J^{+2b_0}\setminus Y,\qquad E=(YZ)^c .
+\]
+Here $Z$ denotes the band, locally in Sections~\textup{\ref{locality}} and \ref{recovery}. Delete the interactions crossing
+its two interfaces to obtain $K_0=K_E+K_Z+K_Y$. Restore $V_0=K-K_0$ on $K_\lambda=K_0+\lambda V_0$,
+$0\le\lambda\le1$. We call $E$ the entrance and $Y$ the exit. Missing interfaces contribute zero.
+\end{defn}
+
+Each distance sublevel set is a union of the same bounded number of enlarged rectangles. Its boundary lies along a
+bounded number of axial segments of total length $O(h)$, even after splitting at periodic seams. The distance
+function is 1-Lipschitz, so distinct level cuts separated by a fixed fraction of $b_0$ are physically separated up to
+the interaction range.
+
+\begin{lem}[Thermal factorization]\label{factor}
+Let $k(t)$ be proportional to $\exp(-\cosh t)$ with integral one and let $f(x)=\int k(t)e^{\ii tx}\dd t$. With
+continuous values at zero put
+\[
+ A(x)=(f(x)-1)/x,\qquad B(x)=(1-e^{x/2}f(x))/x.
+\]
+Starting at the identity, evolve
+\[
+ U'=A(\ad_{K_\lambda})(V_0)U,\qquad
+ F'=F B(\ad_{K_\lambda})(V_0).
+\]
+Then $U$ is unitary and $e^{-K/2}=U e^{-K_0/2}F$ at the endpoint. Both multipliers have integral kernels with all
+absolute exponential moments.
+\end{lem}
+\begin{proof}
+In an eigenbasis at fixed $\lambda$, with energy difference $x$, the derivative of the exponential has multiplier
+$(e^{-x/2}-1)/x$ against $V_0 e^{-K_\lambda/2}$ by the integral derivative formula. This equals $A(x)+e^{-x/2}B(x)$.
+Uniqueness of the linear differential equation gives the factorization. The real odd multiplier $A$ gives a
+skew-adjoint generator. Translating $k(t)$ to $k(t+\ii/2)$ multiplies its Fourier integral by $e^{x/2}$ by contour
+displacement. Both kernels have mass one and decay doubly exponentially in the closed strip. Use
+$(e^{\ii tx}-1)/x=\ii\int_0^t e^{\ii ux}\dd u$ and swap the integrals.
+\end{proof}
+
+\begin{lem}[Localization in the two required norms]\label{localized}
+Isolate the tubes of levels within $\lfloor b_0/100\rfloor$ of the two interfaces by deleting terms that cross their
+boundaries. Use the resulting $K_\lambda^d$ inside the two multipliers of \lref{factor}, with $V_0$ unchanged, to
+obtain $\widehat U,\widehat F$. They split into independent entrance and exit factors and satisfy
+\begin{equation}\label{relerror}
+ \norm{F^{-1}\widehat F-I}+
+ \norm{e^{sK}\widehat U U^\dagger e^{-sK}-I}\le Ch e^{-c b_0}
+\end{equation}
+for sufficiently large $C_0,c_0$.
+\end{lem}
+\begin{proof}
+The two tubes evolve independently since no term crosses their boundaries. Every new deletion is at distance at least
+$c b_0$ from every original crossing root, for large $w$. By \lref{real} the difference of the two $B$ generators at
+each root has weighted expansion norm $C_q e^{-q b_0}$ at any prescribed finite rate (start at a larger rate). For
+left evolutions $P'=HP$, $Q'=H'Q$, the left generator of $P^{-1}Q$ is $P^{-1}(H'-H)P$. Reverse the time order of the
+right evolutions to view their endpoints as left products. Conjugation by partial products satisfies \lref{segments}.
+Summing \eqref{projected} against the high-rate differences and then over $O(h)$ roots costs $Ch e^{-c b_0}$.
+Integration bounds the first error by the exponential of this quantity minus one, which has the asserted size for
+large $c_0$.
+
+For the second product first conjugate both generators by $e^{sK}$. For $H=K_\lambda$ or $K_\lambda^d$ a crossing
+term $v$ gives
+\begin{equation}\label{echoeq}
+ \Adv_{R_H(s)}\!\left(A(\ad_H)(\Gamma_s^H(v))\right),
+ \qquad R_H(x)=e^{xK}e^{-xH}.
+\end{equation}
+This follows by commuting the two functions of $\ad_H$. The two expressions inside parentheses have expansions of
+every required rate with exponentially small weighted difference by Lemmas~\textup{\ref{radius}} and \ref{real}. The
+generators $R_H'R_H^{-1}=\Gamma_x^K(K-H)$ on $0\le x\le s$ have roots along the original cuts and the tube
+boundaries, with the required rates by \lref{radius}. Thus \lref{segments} bounds the conjugated expansions, with
+rates chosen successively from the desired output back to the input.
+
+For clarity, the difference of these last two generators has roots only on the distant tube boundaries. In the
+Duhamel difference of their conjugation maps, first apply the partial evolution to the input in \eqref{echoeq}.
+Commute each resulting ball of radius $i+r$ with a difference term of radius $j+r$. A nonzero term requires
+$i+j+2r\ge c b_0$. There are at most $C(1+i+j)^2$ possible other roots and the output radius around the original root
+is at most $2(i+j)+C$. The remaining partial conjugation costs at most $Ce^{C(i+j)}$ in norm by \lref{segments}.
+Summation at sufficiently high starting rates gives $C_q e^{-q b_0}$ in norm at each requested rate. The conditional
+expectation argument of \lref{real} gives the corresponding weighted difference. The low-rate bounds are fixed before
+the higher rates in \eqref{projected}, so a finite list of choices and a sufficiently small upper bound on $s$ suffice.
+
+Finally view the conjugated endpoints as right products by reversing time. For $P'=PH$, $Q'=QH'$ the right generator
+of $QP^{-1}$ is $P(H'-H)P^{-1}$. Apply \lref{segments} once more to the differences just bounded and integrate as for
+$F$. This proves the second estimate with the indicated order of multiplication.
+\end{proof}
+
+\begin{lem}[Comparison of the weights]\label{weights}
+Put $G_I=e^{-K_I/2}$ for $I=E,Z,Y$. Write $l,r$ for entrance and exit factors and set
+\[
+ \Omega_l=G_E\widehat F_l\widehat F_l^\dagger G_E,\qquad
+ \Omega_r=G_Y\widehat F_r\widehat F_r^\dagger G_Y,\qquad
+ r_1=G_Z\Omega_l\Omega_r G_Z,\quad
+ \widetilde\sigma=\widehat U r_1\widehat U^\dagger.
+\]
+For all $M$, $\norm{M\widetilde\sigma^s}_p$ and $\norm M_*$ are within a factor $1+Ch e^{-c b_0}$ in both directions.
+\end{lem}
+\begin{proof}
+The two weights $\Omega_l,\Omega_r$ have disjoint supports. Multiplying the localized factorization by its adjoint
+gives $\widetilde\sigma$. Writing $\widehat F=F(I+D)$ with $\norm D\le Ch e^{-cb_0}$ compares this density in
+positive order with $W e^{-K}W^\dagger$, $W=\widehat U U^\dagger$, between factors $(1\pm\norm D)^2$. Raise to the
+power $2s\le1$ by operator monotonicity, apply congruence by $M$ and take the Schatten $p/2$ norm. After square roots
+it remains to compare $\norm{MW e^{-sK}}_p$ with $\norm M_*$. Right multiplication by $e^{sK}W e^{-sK}$ and its
+inverse costs at most $1+Ch e^{-cb_0}$ by \eqref{relerror}.
+\end{proof}

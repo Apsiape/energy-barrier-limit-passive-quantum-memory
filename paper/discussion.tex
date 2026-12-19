@@ -1,0 +1,44 @@
+\Needspace{8\baselineskip}
+\section[Discussion and outlook]{Discussion and outlook}\label{discussion}
+For the measurement in \thref{law}, the conditional mutual information per site $I(R:S_T\mid Z)/N$ tends to zero as the waiting time grows. It may
+still be difficult to implement the measurement. The construction allows collective access to the entire environment,
+including its purification. Restricting the observer to spatially local operations or to the mixed bath alone changes
+the problem.
+
+The estimates leave a substantial gap in time. In the plane, for commuting systems and sufficiently small local perturbations the
+private information decays at least as a power of time \cite[Theorems A and F]{private}. Whether this holds for every
+planar interaction under the same dissipation assumption remains open. The whole-system polynomial Bell cutoff of
+\cite[Theorem~D]{plane} gives a reason to ask for such a bound at intermediate scales.
+
+In higher dimensions the leading power comes from a transverse cut through
+a shell. Two logarithmic costs have different origins. The reserve at
+intersecting walls contributes the factor $\ell^2$ in the density.
+The block comparison takes $O(p\ell)$ steps of width $100w$, and a
+path in the geometric subdivision costs $O(h^{D-2}W^2\ell^2)$ sites.
+Reducing this second loss would improve even the single-qubit cutoff.
+The commuting bound of \cite[Theorem A]{private} has neither loss.
+Appendix~\ref{example} limits improvements based solely on faster
+spatial decay of the doubled information.
+
+For the complete exact bath the comparison with Yuan \cite[Theorem 11]{yuan} needs no further hypothesis. Take his
+codes \cite[Theorem 46 and Corollary 13]{yuan} with unit violation energies, put each qubit on its own site after a
+fixed rescaling of the lattice, give unused sites dimension one, and take $I,X,Y,Z$ divided by $\sqrt2$ as the basis
+at each qubit. A single-qubit Pauli $P$ maps each syndrome sector onto one sector, so on that sector its component of
+gap $x$ in Definition~\textup{\ref{exact}} equals $P/\sqrt2$ for the single gap $x=\beta\Delta E$ and vanishes for
+every other gap, whether or not equal gaps are grouped. On mixtures of Pauli error labels of a code state with an
+untouched reference the bath therefore acts exactly as the reversible classical chain with rates
+$(\kappa/2)\min(1,e^{-\beta\Delta E})$, which depend only on the syndrome, are bounded per qubit and include $Y$
+updates, as the lifetime argument after \cite[Eq.~(23)]{yuan} for the thermal encoding \cite[Eq.~(C3)]{yuan}
+requires. Definition~\textup{\ref{exact}} and \pref{davies} give Assumptions~\textup{\ref{markov}} and
+\textup{\ref{bath}} for the same generator.\par\Needspace{5\baselineskip}
+At a sufficiently low fixed temperature and for each fixed $\eps>0$, this
+family stores $k\ge cL^{D-2}\log^{-(2+\eps)}L$ qubits at joint entanglement fidelity $2/3$ for
+$\log T\ge cL^{D-2}\log^{-(1+\eps)}L$ \cite[Eq.~(25)]{yuan}. For this bath the powers in Theorems~\ref{law} and
+\ref{higher} are therefore sharp up to logarithmic factors. Establishing the sharp logarithmic dependence remains open.
+
+\section*{How this work was done}\phantomsection
+\addcontentsline{toc}{section}{How this work was done}\label{method}
+The proofs use finite-dimensional entropy inequalities, analytic interpolation and geometric counting. The arguments
+with auxiliary copies take limits of finite ensembles. The spatial estimates bound finite matrix products before
+optimizing the size of a region. The example in Appendix~\textup{\ref{example}} is evaluated by an exact determinant
+calculation. No numerical computation or formal proof certificate enters the results.

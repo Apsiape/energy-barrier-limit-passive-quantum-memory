@@ -1,0 +1,234 @@
+\section[The logarithmic recursion]{A logarithmic recursion on nested cores}\label{sec:logrec}
+Here $H$ denotes a positive test matrix, $K$ the signed interaction list.
+We now choose the comparison state in Proposition~\ref{prop:multi27}.
+The first variation at one optimum controls an inverse moment of the next.
+A local evolution estimate then converts this moment into a bound on the
+relative entropy. This gives a contraction for the logarithm of the loss.
+
+\begin{lem}[Reverse H\"older and the channel test]\label{lem:dual20}
+For the functionals in \eqref{eq:fun19},
+\[
+ b(H)=\inf_{a(T)\ge1}\tr TH,\qquad
+ a(T)=\inf_{b(H)\ge1}\tr TH .
+\]
+For $D_0=AB$ and remaining sites $C$, the following tests with $\Lambda\ge1$
+are equivalent. In each, $\mathcal R=(\Phi\otimes\id_C)\tr_A$ for some
+channel $\Phi:B\to AB$ that may depend on the argument.
+\begin{align}
+ &\text{For every }T\ge0\text{ some }\mathcal R\text{ gives }
+ a(\mathcal R(T))\ge \Lambda^{-1}a(T). \label{eq:dual19}\\
+ &\text{For every }H>0\text{ some }\mathcal R\text{ gives }
+ F(\mathcal R^* H)\le \Lambda^m F(H). \label{eq:dual20}
+\end{align}
+\end{lem}
+\begin{proof}
+Absorb the weights into $G^{-1}TG^{-1}$ and $GHG$. On positive scalars,
+H\"older applied to $\sum_j (x_j y_j)^\eta y_j^{-\eta}$ gives
+\[
+ \sum_j x_j y_j\ge
+  \left(\sum_j x_j^\eta\right)^{1/\eta}
+  \left(\sum_j y_j^{-m}\right)^{-1/m}.
+\]
+Equality has $x_j$ proportional to $y_j^{-m-1}$. In the eigenbasis
+of either factor taking the diagonal of the other preserves the pairing
+and relaxes its constraint by scalar Jensen for powers $\eta$ and $-m$.
+Choosing commuting factors gives equality, by a positive limit for singular
+$T$. In particular both functionals are concave.
+
+Fix $H$ and suppose \eqref{eq:dual19}. For each $T$ with $a(T)\ge1$
+some channel gives $\tr H\mathcal R(T)\ge b(H)/\Lambda$.
+For any finite list of these $T$ the compact convex set of channel value
+vectors meets the orthant above that target. Otherwise strict separation
+from the orthant, with a nonnegative normal normalized to sum one, contradicts
+the bound for that convex combination of inputs. Compactness of the channels
+gives simultaneous attainment by the finite intersection property.
+Taking the infimum gives \eqref{eq:dual20}. Conversely fix $T$, use
+\eqref{eq:dual20} for $H$ in the convex set $b(H)\ge1$, and repeat
+the separation with target $a(T)/\Lambda$. The second infimum gives
+\eqref{eq:dual19}.
+\end{proof}
+
+\begin{defn}[Nested optima]\label{def:opt}
+Take $k_0=\lceil C_3 p\ell\rceil$, $W=100k_0w$, $A_i=A^{+100iw}$
+for $0\le i\le k_0$, and the common domain $D_0=A^{+W}$. Choose $C_3$
+from the fixed volume bound so $k_0\ge(m+1)\log(Cn)$, with $C$ large
+enough for the endpoint below. For $H>0$ put
+\[
+ \mathcal P_i=\mathcal P(A_i,D_0),\qquad
+ f_i=\max_{\mathcal R\in\mathcal P_i} b(\mathcal R^*H),\qquad
+ y_i=\log(b(H)/f_i).
+\]
+The maxima are positive by unitality of the adjoints and compactness.
+The $f_i$ decrease weakly by inclusion. For maximizers $\mathcal R_i$ set
+\[
+ D_i=\mathcal R_i^*H/f_i,\qquad r_i=(G D_i G)^{-m},\qquad T_i=T(r_i).
+\]
+\end{defn}
+
+\begin{lem}[First variation]\label{lem:firstopt}
+The $r_i$ are densities, $a(T_i)=\tr D_iT_i=1$, and
+\[
+ \tr H\mathcal R(T_i)\le f_i\quad(\mathcal R\in\mathcal P_i),\qquad
+ \tr D_{i+1}T_i\le f_i/f_{i+1}\quad(i<k_0).
+\]
+\end{lem}
+\begin{proof}
+Homogeneity gives $b(D_i)=1$, hence $\tr r_i=1$. Use
+$G D_i G=r_i^{-1/m}$ for the other normalizations.
+The differential of $b$ at $H'$ in direction $Z$ is
+$F(H')^{-1/m-1}\tr (GH'G)^{-m-1}GZG$. At $H'=f_iD_i$
+this is $\tr T_i Z$. The derivative toward $\mathcal R^*H$ is
+nonpositive by convexity of the feasible set and maximality.
+Take $\mathcal R=\mathcal R_{i+1}$ for the last inequality.
+\end{proof}
+
+\subsection{The logarithm is local in the interior}
+\begin{lem}[Local evolutions on an induced block]\label{lem:block40}
+Let $K$ be an internal list and $Y_0\ge0$ any matrix avoiding a core $P_0$.
+Assume $B=e^{sK}Y_0 e^{sK}>0$ and $\lVert\log B\rVert\le C(n+w)$.
+For a site unitary $O$ at depth greater than $3w$ in $P_0$,
+\[
+ \lVert\operatorname{Ad}_{B^{\ii t}e^{-2\ii stK}}O-O\rVert
+ \le P e^{-cw}\qquad(|t|\le1).
+\]
+\end{lem}
+\begin{proof}
+We give the finite-block argument for the sign used here. Let $K_b$
+be the restriction to the ball of radius $w$ at the site, and $K_d$
+the list after deleting the terms crossing that ball. For $0\le\Re z\le1/2$
+set
+\[
+ L(z)=\operatorname{Ad}_{B^z e^{-sK} e^{(1-2z)sK_b}}O .
+\]
+On the far edge $L$ is unitary. Indeed $B^{1/2}e^{-sK}$ is a unitary
+times $\sqrt{Y_0}$ by polar decomposition and $Y_0$ misses the ball.
+On the near edge
+\[
+ L(\ii t)=\operatorname{Ad}_{B^{\ii t}R}O_b(t),\qquad
+ R=e^{-sK}e^{sK_d},\qquad O_b(t)=\operatorname{Ad}_{e^{-2\ii stK_b}}O .
+\]
+The detached exterior cancels. The left generator of
+$R(x)=e^{-xK}e^{xK_d}$ is
+\[
+ J(x)=-\operatorname{Ad}_{e^{-xK}}(K-K_d).
+\]
+Lemma~\ref{lem:prodcomplex} on each crossing term gives $\|J(x)\|\le Cw^D$
+for $0\le x\le s$. Thus $\|R(x)^{\pm1}\|\le C$ since $sw^D$ is bounded.
+
+For $|t|\le w$, truncate both the full and ball evolutions of $O$ and
+each summand of $J(x)$ after $\lfloor w/(5r_0)\rfloor$ commutators.
+The series estimate in Lemma~\ref{lem:prodcomplex} gives tails $Ce^{-cw}$
+per term since $2sw\to0$. The first two truncations agree and their
+support misses every truncated crossing term. Hence
+$\|[J(x),O_b(t)]\|\le Cw^D e^{-cw}$. Differentiating
+$[R(x),O_b(t)]$ gives $J(x)[R(x),O_b(t)]+[J(x),O_b(t)]R(x)$.
+Integration and the tail bounds give
+\begin{equation}\label{eq:nearblock}
+ \lVert\operatorname{Ad}_R O_b(t)-\operatorname{Ad}_{e^{-2\ii stK}}O\rVert
+ \le Ce^{-cw}.
+\end{equation}
+The argument also holds for $O^\dagger$.
+
+The log norms of $L$ and its inverse are bounded above by a constant on
+both edges and by $Ce^{-cw}$ for $|\Im z|\le w$ there.
+The harmonic function $\Re(C'e^{-c'w}\cos(z-1/4))$ majorizes these
+bounds for $0<c'<\min(c,1)$ and sufficiently large $C'$.
+Apply the maximum principle to scalar pairings divided by the exponential
+of the analytic majorant on expanding rectangles. At each fixed block size
+the strip norms are finite and bounded independently of imaginary part.
+Thus for $|\Im z|\le2$ the two log norms are at most
+$\epsilon=Ce^{-c'w}$. On an interior circle of radius $a$ around $z$ in
+this rectangle the mean of $\|L(\cdot)v\|^2$ for unit $v$ is at least
+$\|L(z)v\|^2+a^2\|L'(z)v\|^2$ by its Taylor series. The inverse bound gives
+$\|L(z)v\|\ge e^{-\epsilon}$, hence $\|L'(z)\|\le C\sqrt\epsilon/a$.
+
+Join $d$ to $d+\ii t$ through the line of real part $1/4$, with
+$d=e^{-w}$. Radii half the distance to the nearer vertical boundary
+bound the variation by $C\sqrt\epsilon(1+\log(1/d))$. For the two
+segments of length $d$ at heights $0,t$, use
+\[
+ L(x+\ii t)=\operatorname{Ad}_{B^{\ii t}B^x R e^{-2xsK_b}} O_b(t).
+\]
+This follows by commuting the detached exterior past the ball.
+For $0\le x\le d$, $d\lVert\log B\rVert\le1$ for large $c_0$,
+$\|R^{\pm1}\|\le C$ and $s\|K_b\|\le C$. The conjugating product
+and its inverse are bounded. Differentiating them inserts $\log B$
+or $-2sK_b$, costing at most $P$. Hence the variation on these two
+segments is at most $Pd$.
+Thus $L(\ii t)$ and $L(0)$ agree up to $P e^{-cw}$.
+Apply \eqref{eq:nearblock} at both endpoints. Only the ambient ball
+volume and incidence bounds entered the proof.
+\end{proof}
+
+\begin{lem}[Entropy at adjacent optima]\label{lem:adj40}
+For $i<k_0$ there is a density $\gamma$ as in \eqref{eq:gamma26} with
+core $A_i$ such that, with $x=f_i/f_{i+1}$,
+\begin{equation}\label{eq:adj40}
+ D(r_i\Vert\gamma)\le m\log x+1 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $j=i+1$ and $\delta=e^{-C_4(n+w)}$. Set
+\[
+ d_0=\|G^{-1}(D_j^{-1}+\delta I)G^{-1}\|_m,\quad
+ \bar D=d_0(D_j^{-1}+\delta I)^{-1},\quad
+ B=G^{-1}\bar D^{-1}G^{-1},\quad \bar r=B^m.
+\]
+Since $\|r_j^{1/m}\|_m=1$,
+$1\le d_0\le1+\delta e^{2s\|K\|}(\dim\mathcal H)^{1/m}
+\le1+e^{-c(n+w)}$ for large $C_4$. We have $\tr\bar r=1$,
+$\|B\|\le1$ and $B\ge\delta d_0^{-1}e^{-2s\|K\|}I$, giving
+$\lVert\log B\rVert\le C(n+w)$. The matrix $\bar D$ still avoids $A_j$.
+Since $\bar D\le d_0D_j$, Lemma~\ref{lem:firstopt} gives
+\[
+ \tr\bar r^{-2s}r_i^{1+2s}=\tr\bar D T_i\le d_0 x .
+\]
+The function $t\mapsto\log\tr\bar r^{1-t}r_i^t$ is convex by expansion
+in the two eigenbases as a log sum of exponentials with nonnegative
+weights. Its value at one is zero and its derivative there is
+$D(r_i\Vert\bar r)$. The secant to $1+1/m$ gives
+$D(r_i\Vert\bar r)\le m\log(d_0 x)$.
+
+Apply Lemma~\ref{lem:block40} with $Y_0=\bar D^{-1}$, $P_0=A_j$.
+Every site of $A_i^{+60w}$ has depth at least $40w$ by the triangle
+inequality. The second derivative of the conjugation on the real axis is
+bounded by $C(\lVert\log B\rVert+2s\|K\|)^2$. A quotient at time $e^{-cw/2}$
+therefore bounds $\|[\log B-2sK,O]\|$ by $P e^{-cw/2}$.
+Multiplying by $m$ uses $2sm=1$. Twirl $\log\bar r-K$ successively
+over the sites of $A_i^{+60w}$ and call the result $V_0$.
+The twirls commute and are contractive, so telescoping costs at most
+$n$ times the last commutator bound including the factor $m$.
+Thus $\lVert\log\bar r-K-V_0\rVert\le P e^{-cw}$ with reduced rate.
+The log trace exponential is one-Lipschitz in operator norm by eigenvalue
+comparison. Subtracting $\log\tr e^{K+V_0}$ from $V_0$ gives $V$ with
+$\lVert\log\bar r-\log\gamma\rVert\le P e^{-cw}$ and
+$\lVert\log\gamma\rVert\le Cm(n+w)+1$, so $b=D+1$ suffices in \eqref{eq:gamma26}.
+Taking expectation in $r_i$ and absorbing $m\log d_0+P e^{-cw}$ into one
+proves \eqref{eq:adj40}.
+\end{proof}
+
+\begin{prop}[Uniform block test]\label{prop:recursion}
+For $D_0=A^{+W}$, \eqref{eq:dual20} holds with a fixed $\Lambda$ for
+either sign of the list.
+\end{prop}
+\begin{proof}
+For $i<k_0$, $A_i^{+100w}\subset D_0$. For each $\mathcal R\in\mathcal P_i$,
+Lemmas~\ref{lem:firstopt} and \ref{lem:dual20} give
+\mbox{$f_i\ge\tr H\mathcal R(T_i)\ge b(H)a(\mathcal R(T_i))$}.
+Maximize and apply \eqref{eq:multi27} and \eqref{eq:adj40}. Since $x\ge1$,
+\[
+ y_i\le C+m\log x=C+m(y_{i+1}-y_i),\qquad
+ y_i\le\frac C{m+1}+\frac m{m+1}y_{i+1}.
+\]
+At the endpoint full depolarization on $D_0$ is allowed. Its adjoint
+averages unitary conjugations, and $b$ is concave. Comparing
+$\|G^{-1}H^{-1}G^{-1}\|_m$ with $\|H^{-1}\|_m$ in both directions
+costs $e^{2s\|K\|}$ each way. Every conjugate therefore has value at
+least $e^{-4s\|K\|} b(H)$. Thus $y_{k_0}\le4s\|K\|\le Cn$.
+Since $k_0\ge(m+1)\log(Cn)$,
+\[
+ y_0\le C+(m/(m+1))^{k_0} Cn\le C+1 .
+\]
+Exponentiating gives \eqref{eq:dual20} with $\Lambda=e^{C+1}$.
+The argument allows repeated cores when an enlargement fills the block.
+\end{proof}

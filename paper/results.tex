@@ -1,0 +1,103 @@
+\section[Main results]{A uniform measurement bounds private information}\label{results}
+We state the bounds for any fixed isometric dilation of the waiting channel. A measurement may depend on the channel,
+dilation and time. It has finitely many outcomes. Their number and the complexity of implementing the measurement are
+unrestricted.
+
+\begin{mainthm}[Private information in every dimension]\label{law}
+Under Assumptions~\textup{\ref{local}}--\textup{\ref{bath}}, for each
+$T\ge0$ there is one finite POVM on $E$ such that for all finite
+references and joint~inputs,
+\begin{align}
+ I(R:S_T\mid Z)/N &\le C\exp(-c u^{1/4})
+        &&(D=2),\label{planarlaw}\\
+ I(R:S_T\mid Z)/N &\le C u^{-2/(D-2)}\log^{\,2+2b_D/(D-2)}(2+u)
+        &&(D\ge3).\label{strong}
+\end{align}
+Here $b_D=2D+6$ for $D\ge3$. The same bounds per site hold for
+$I(M:S_T)-I(M:E)$ for every ensemble and prior, and for twice the
+coherent information for every pure joint input.
+\end{mainthm}
+
+\begin{mainthm}[Storage at the energy-barrier scale]\label{higher}\label{lifetime}
+Under the assumptions of \thref{law}, either storage test of
+Definition~\textup{\ref{scores}} with $k\ge1$ requires
+\begin{equation}\label{eq:cut46}
+\begin{aligned}
+ k&\le C_\delta N e^{-c u^{1/4}},
+ & u&\le C_\delta\log^4(2+N/k) &&(D=2),\\
+ k&\le C_\delta N u^{-2/(D-2)}\log^{\,2+2b_D/(D-2)}(2+u),
+ & u&\le C_\delta L^{D-2}\log^{b_D}(2+L) &&(D\ge3).
+\end{aligned}
+\end{equation}
+For secret bits the constants use the fixed secrecy and error thresholds.
+\end{mainthm}
+In three dimensions the density bound is $C u^{-2}\log^{26}(2+u)$ and
+even a single qubit requires $u\le C_\delta L\log^{12}(2+L)$.
+At any fixed positive storage rate the lifetime is bounded independently of size.
+
+\begin{mainthm}[Local estimate at Schmidt number one]\label{static}
+Under Assumption~\textup{\ref{local}}, for sufficiently large $c_0$
+there are fixed $a,C,h_0$ and neighbourhood constants as in
+Definitions~\textup{\ref{cuts}}--\textup{\ref{hyp}} such that for $h\ge h_0$,
+the following bounds hold for every piece and every joint state,
+\begin{align}
+ f_1(X:Y_1)_\rho+\sqrt{2}\,\bar\delta^{1/4}
+ &\le h^{-24}+Ch^a e^{Cs\ell^4}g_X^{1/32}
+       &&(D=2),\label{onetest}\\
+ \cl_h(X)\le f_1(X:Y_1)_\rho+\sqrt{2}\,\bar\delta^{1/4}
+ &\le h^{-4(D+4)}+Ch^a e^{Cs h^{D-2}\ell^{b_D}}\mathfrak g_X^{1/32}
+       &&(D\ge2).\label{rankhyp}
+\end{align}
+\end{mainthm}
+
+The next two results apply to arbitrary finite-dimensional states.
+Here $S$ denotes a conditioning register and the dimensions need no
+spatial interpretation.
+ 
+\begin{mainthm}[Cost of the two ends]\label{costbound}
+For every state on $ASB$, with $x=I(A:B\mid S)$, $d=\min(\dim A,\dim B)$ and $k\ge1$ an integer,
+\begin{align}
+ \EC(A:B)&\le H(S)/k+\omega_d\bigl(\min(1,C k x^{1/4})\bigr),\label{optcost}\\
+ \EC(A:B)&\le C(1+\log d+H(S))x^{1/8}(1+|\log x|).\label{costeq}
+\end{align}
+The latter expression is zero at $x=0$.
+\end{mainthm}
+
+\begin{mainthm}[One-copy measurement]\label{onecopy}
+For a pure state $\psi_{AMSUB}$ let $\delta=I(AM:U\mid S)$ and
+$l=1+\log\dim(AMS)$. Then
+\begin{equation}\label{single}
+ \min_{Z\ {\rm from\ a\ finite\ POVM\ on}\ B} I(A:U\mid Z)
+       \le 2\EC(A:SUB)_\psi+C l\,\delta^{1/8}.
+\end{equation}
+In the cost on the right $M$ has been discarded.
+\end{mainthm}
+
+\begin{prop}[Spatial limitation]\label{lower}
+In each $D\ge2$ there are nearest-neighbour qubit Gibbs states and slabs at $h=L\to\infty$ with $g_X=f_1(X:Y_1)=0$
+and $\delta_1(t)\ge c_1 e^{-C_1 w}$ for every $t$. Thus even allowing a fixed polynomial in $h$, no universal spatial
+remainder $\exp(-c w^{1+\epsilon})$ with $\epsilon>0$ suffices for these doubled conditional mutual informations.
+\end{prop}
+
+Table~\textup{\ref{constants}} records the choices of constants. Sections~\ref{cost}
+and \ref{record} prove Theorems~\ref{costbound} and \ref{onecopy}.
+Sections~\ref{shells} and \ref{higherproof} prove \thref{static}.
+Sections~\ref{time}--\ref{storage} prove the storage bounds.
+Appendix~\textup{\ref{example}} proves \pref{lower}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{6cm}>{\raggedright\arraybackslash}p{5.7cm}@{}}
+\toprule Constants & Choice & Dependence\\\midrule
+$D,d_0,r,J,z_0,\beta$ & Fixed in Assumption~\textup{\ref{local}} & Microscopic data, including any occupancy bound\\\addlinespace[3pt]
+$b_f,c_f,\gamma,c_{\rm d}$ & Fixed in \eqref{filters} and \eqref{diss} & Additional bath data for time bounds\\\addlinespace[3pt]
+$C_0,c_0$ & Short power, then width in Definition~\textup{\ref{pieces}} & Local bounds and the decay rates in Parts II and III\\\addlinespace[3pt]
+$C_3,C_6,C_7$ & Number of steps and radii of the test sets & Volume exponent and depths of the subdivisions\\\addlinespace[3pt]
+$q,b,b_1$ & Volume, log norm and Taylor exponents in \pref{prop:multi27} & Fixed before $c_0$ as specified there\\\addlinespace[3pt]
+$b_D$ & $4$ in the plane, $2D+6$ above & Dimension only\\\addlinespace[3pt]
+$c,C$ & Positive, may change between bounds & Fixed data above, independent of $L,h,T,\rho,\dim R$\\\addlinespace[3pt]
+$C_\delta$ & Storage cutoff in Section~\textup{\ref{storage}} & Bell margin $\delta$ or secrecy and error thresholds\\
+\bottomrule
+\end{tabular}
+\caption{Dependence of constants. Pure information inequalities use absolute constants. A polynomial in a scale has fixed degree.}\label{constants}
+\end{table}

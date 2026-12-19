@@ -1,0 +1,159 @@
+\section[Entanglement cost]{Small conditional information bounds entanglement cost}\label{cost}
+We first prove a continuity estimate that charges only a changed tensor factor. Then we use a strip integral to build
+two isometries whose order can be exchanged in a specified state. The entropy between their output lists gives the
+entanglement-cost estimate. All registers in this part are finite.
+
+\begin{lem}[Ensembles and distances]\label{ensemble}
+The formation minimum exists and is realized by a rank-one POVM on any purifier. Formation is convex and cannot
+increase under a local channel. The distance $\ddist$ is contractive under channels, satisfies the triangle
+inequality and obeys
+$v\le\ddist\le\sqrt{v(2-v)}$. Moreover $f_j$ is the minimum mean sum of Schmidt probabilities after the first $j$ in
+decreasing order.
+\end{lem}
+\begin{proof}
+The graph of pure states and their entropies is compact. Its convex hull is compact by the finite-dimensional convex
+hull theorem, giving the minimum and convexity. In a Schmidt basis of a purification, the components of each
+subnormalized ensemble vector divided by the corresponding positive Schmidt amplitudes and conjugated give a
+measurement vector. Their outer products sum to the identity on the support by the ensemble identity. Complete on the
+null space. Refining a local channel to individual Kraus outcomes on each member preserves the opposite marginal on
+average, so concavity of entropy proves monotonicity.
+
+The maximum overlap of purifications is $\Fid$, by the polar decomposition of $\sqrt\alpha\sqrt\eta$ and enlargement
+of the purifying space. Thus $\ddist$ is the minimum trace distance of purifications. Matching two comparisons on
+their common middle purification proves the triangle inequality. Isometric dilation and partial trace give
+contractivity and $v\le\ddist$. For the upper bound, take $G=\eta+(\alpha-\eta)_+=\alpha+(\alpha-\eta)_-$. Its trace
+is $1+v$. On its support $\norm{\sqrt\alpha G^{-1/2}}\le1$ and
+\begin{equation}\label{overlap}
+ \Re\tr\eta\sqrt\alpha G^{-1/2}
+ =\tr\sqrt G\sqrt\alpha-\Re\tr(G-\eta)\sqrt\alpha G^{-1/2}\ge1-v .
+\end{equation}
+The first term is at least one by operator monotonicity. The left side is at most $\Fid$ by trace duality since
+$\norm{G^{-1/2}\sqrt\eta}\le1$.
+
+For the last assertion, purify a rank-$j$ mixture with orthogonal flags and match an optimal purification of $\alpha$
+to it. Each normalized vector in the induced ensemble of $\alpha$ overlaps a rank-$j$ vector in squared modulus at
+most the sum of its leading $j$ probabilities, by projecting onto the latter vector's left support. Cauchy--Schwarz
+over the flags bounds the squared overlap by the mean of these sums. Conversely, truncate each ensemble vector to
+these coefficients, normalize and reweight the mixture proportionally to the original weights times the retained
+masses. The flagged purifications attain that mean as squared overlap. Compactness gives the minimum as before.
+\end{proof}
+
+\begin{lem}[Continuity with a common tensor factor]\label{continuity}
+At trace distance $v$ the conditional entropy of a $d$-dimensional register changes by at most $\omega_d(v)$,
+independently of the conditioning dimension. For $\alpha,\eta$ on $AB$ and any common state $\zeta$ on $A'B'$, with
+$d=\min(\dim A,\dim B)$ and $b=\sqrt{v(2-v)}$,
+\[
+ \left|\EF(\alpha\otimes\zeta)-\EF(\eta\otimes\zeta)\right|\le\omega_d(b),
+ \qquad |\EC(\alpha)-\EC(\eta)|\le\omega_d(b).
+\]
+\end{lem}
+\begin{proof}
+We give Winter's argument \cite[Corollary 4, its proof and Proposition 5]{winter}. The state $G/(1+v)$ above has two
+mixture representations using the normalized positive and negative parts of the difference. Conditional entropy
+exceeds its average over a binary mixture by between zero and the entropy of the mixing bit, by adjoining the bit and
+using strong subadditivity. The two residual entropies differ by at most $2\log d$. Rescaling gives the~first~bound.
+
+Suppose $A$ is the smaller side. The vector of $\sqrt\alpha G^{-1/2}\sqrt\eta$ has marginal operators bounded by
+$\alpha$ and $\eta^{\mathsf T}$, since both states are dominated by $G$. Add to its projector the tensor product of
+the two marginal deficits divided by their common trace, omitting a zero deficit. The resulting coupling has these
+two exact marginals. By \eqref{overlap} its overlap probability with $\ket{\sqrt\eta}$ is at least $(1-v)^2$, hence
+its trace distance to that pure state is at most $b$.
+
+Use an optimal formation measurement for $\eta\otimes\zeta$ on its square-root purification. Repeat with the coupling
+in the first slot. The register $A'B'$ together with the answer is unchanged since the first purifying marginal is
+still $\eta^{\mathsf T}$. The new ensemble may be mixed, but its mean left entropy bounds formation from above by
+refinement. On subtracting the original mean, the entropy of $A'$ given the answer cancels. Apply conditional entropy
+continuity to $A$ given $A'$ and the answer. Reverse the two states to get the other inequality. Replacing one tensor
+factor at a time, dividing by the number of copies and taking the limit proves the cost bound.
+\end{proof}
+
+The analytic strip comes from Kim \cite[Eqs.~(11), (15)]{kim}. The far edge also enters the crossed entropy
+inequality \cite[Theorem C.2]{private}. Goel \cite[Eq.~(4.2) and Proposition A.4]{goel} retains both edges for Gibbs
+states. Here unitarity controls the imaginary edge for an arbitrary density, and we need both orders at one time.
+
+\begin{lem}[Two ordered products]\label{strip}
+For a faithful state $\xi_{ASB}$ let $x=I(A:B\mid S)_\xi$ and $z=1/2+\ii t$. With $t$ uniform on $[-1,1]$,
+\begin{equation}\label{order}
+ \EE_t\norm{\xi^z-\xi_{BS}^z\xi_S^{-z}\xi_{AS}^z}_2^2\le Cx
+\end{equation}
+and the same estimate holds in the reverse order. There is a common $t$ with both norms at most $C\sqrt x$.
+\end{lem}
+\begin{proof}
+On $0\le\Re z\le1/2$ set
+$f(z)=\tr \xi^{1-z}\xi_{BS}^z\xi_S^{-z}\xi_{AS}^z$.
+It is bounded for the fixed density by its finite exponential expansion. On the imaginary edge $|f|\le1$ by
+unitarity. On the other edge $\xi^z$ has Hilbert--Schmidt norm one. The ordered product has the same norm, since in
+its squared norm tracing over $B$ first gives $\xi_S^{-\bar z}\xi_S\xi_S^{-z}=I$. Hence $1-\Re f$ is nonnegative
+throughout. Direct differentiation gives $f(0)=1$, $f'(0)=-x$.
+
+The far-edge Poisson density at real $y\in(0,1/2)$ is
+$\sin(2\pi y)/(\cosh(2\pi t)+\cos(2\pi y))$, by mapping the strip to the upper half-plane with $e^{2\pi\ii z}$. Drop
+the nonnegative near-edge term, divide by $y$ and apply Fatou's lemma as $y\downarrow0$. This gives
+\[
+ \int_{\mathbb R}\frac{\pi(1-\Re f(1/2+\ii t))}{\cosh^2(\pi t)}\,\dd t\le x .
+\]
+Twice the numerator without $\pi$ is the squared difference in \eqref{order}. The weight is bounded below on the
+requested interval. Interchange the two ends and average the sum.
+\end{proof}
+
+\begin{lem}[Two lists of outputs]\label{lists}
+For every positive integer $k$ and faithful $\xi$ as in \lref{strip}, there is a state $\tau_k$ on $k$ pairs with
+identical matched marginals $\eta$ such that
+\[
+ \EF(\tau_k)\le H(S)_\xi,\qquad v(\eta,\xi_{AB})\le\min(1,C k^2\sqrt x).
+\]
+\end{lem}
+\begin{proof}
+Choose the common $z$ and write $\theta=\xi_S$. On the memory $S$ introduce two isometries by their output matrices
+\[
+ P_{aa'}=\bra a\xi_{AS}^z\ket{a'}\theta^{-z},\qquad
+ Q_{bb'}=\bra b\xi_{BS}^z\ket{b'}\theta^{-z}.
+\]
+The indices $i=(a,a')$ or $j=(b,b')$ are emitted coherently. Both maps preserve $\theta$ upon forgetting the output.
+Indeed $\sum_i P_i^\dagger P_i=I$ follows by tracing $\xi_{AS}^{\bar z}\xi_{AS}^z$ over $A$, and
+$\sum_iP_i\theta P_i^\dagger=\theta$ follows by tracing the opposite product. The calculation for $Q$ uses $B$.
+
+Start with the memory purification $\ket{\theta^z}$. Emitting $P$ then $Q$ gives the vector of the ordered product in
+\eqref{order}, by multiplying blocks. The opposite order gives the other product. In either case the first indices
+have marginal within $C\sqrt x$ of $\xi_{AB}$. Subtracting the vectors gives
+\[
+ \sum_{ij}\norm{[P_i,Q_j]\sqrt\theta}_2^2\le Cx.
+\]
+Emit $k$ copies of the first isometry and then $k$ of the second (Figure~\textup{\ref{emissions}}). The initial purifier and all first outputs are on
+the left, the final memory and all second outputs on the right. Entanglement across this cut is $H(S)_\xi$, since the
+memory at the cut has density $\theta$ and the suffix is isometric. Discard the private indices, purifier and final memory.
+
+For pair $i$ move to an interleaving in which its two emissions are consecutive, preserving each list's order. This
+takes at most $k^2$ adjacent interchanges. Each costs $C\sqrt x$ in vector norm by the commutator estimate, since the
+prefix leaves memory marginal $\theta$ and the suffix is isometric. The consecutive pair has the two-output marginal
+by stationarity. Take a common random permutation of both lists. This averages the matched marginals and preserves
+the formation upper bound by convexity and local unitary invariance.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\draw[flow] (-.45,0)--(11.2,0);
+\foreach \x/\n in {.9/1,2.4/2,4.4/k}{
+ \node[box,fill=sea!10,minimum width=1.05cm] at (\x,0) {$P$};
+ \draw[flow] (\x,.49)--(\x,1.1) node[above]{$A_{\n}A'_{\n}$};}
+\foreach \x/\n in {6.4/1,7.9/2,9.9/k}{
+ \node[box,fill=rust!10,minimum width=1.05cm] at (\x,0) {$Q$};
+ \draw[flow] (\x,.49)--(\x,1.1) node[above]{$B_{\n}B'_{\n}$};}
+\foreach \x in {3.4,8.9}{
+ \node[fill=white,inner sep=1.5pt] at (\x,0) {$\cdots$};
+ \node at (\x,1.38) {$\cdots$};}
+\draw[ink,dashed] (5.4,-.7)--(5.4,1.72);
+\node[below] at (5.4,-.72) {memory entropy $H(S)$};
+\node[left] at (-.45,0) {$S$};\node[right] at (11.2,0) {$S$};
+\end{tikzpicture}
+\caption{Memory $S$ passes through $k$ copies of $P$ and then $k$ of $Q$ (Lemma~\textup{\ref{lists}}). Discard the primed outputs. The entropy $H(S)$ at the dashed cut bounds the entanglement of formation of all matched pairs $(A_i,B_i)$ together.}\label{emissions}
+\end{figure}
+
+\begin{proof}[Proof of \thref{costbound}]
+The broadcasting theorem \cite[Theorem 1]{wb}, proved in Appendix~\textup{\ref{broadcast}} for the regularized formula, gives
+$k\EC(\eta)\le\EC(\tau_k)\le\EF(\tau_k)$ with no independence requirement. Apply Lemmas~\textup{\ref{lists}} and
+\ref{continuity}, using $\sqrt{v(2-v)}\le\min(1,\sqrt{2v})$ and monotonicity of $\omega_d$. Approximation by faithful
+densities and continuity give \eqref{optcost} also at a kernel. For $0<x<1$ choose $k=\lceil x^{-1/8}\rceil$, using
+$\omega_d(t)\le Ct\log(ed/t)$. For $x\ge1$ use $\EC\le\log d$. At zero let $k\to\infty$.
+\end{proof}

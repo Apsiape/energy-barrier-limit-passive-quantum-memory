@@ -1,0 +1,280 @@
+\section[Two local approximations]{Two local approximations for the recovery bound}\label{sec:ordered}
+The recovery argument uses two boundaries of a complex strip. On one we need
+a channel with exact support. On the other we need an approximation with a
+factor independent of a real translation. We prove the two estimates separately.
+All Hamiltonians in this section are dimensionless. We use $\ii=\sqrt{-1}$ in
+exponentials and write $\operatorname{Ad}_U B=UBU^{-1}$.
+
+\begin{defn}[Block and cuts]\label{def:cutsblock}
+Consider a subset of the lattice with $n-1$ sites and the internal list $K$,
+of either sign. We work with $D\ge3$ in Part III. We write $r_0=r$ for the diameter bound of Assumption~\ref{local}. Distances are ambient and enlargements are intersected with
+the block. We fix $n\le C_{\rm v}h^{q}$, and use
+$\ell=\log(2+h)$, $w=\lceil c_0\ell\rceil$, $p=2m$, $s=1/p$ as above.
+For a core $A$ choose a domain $D_0\supset A^{+100w}$. In this section and the next
+the three regions are
+\[
+ X=A^{+10w},\qquad XY=A^{+30w},\qquad Y=XY\setminus X,\qquad Z=(XY)^c .
+\]
+Juxtaposition means union. A subscript on $K$ denotes the internal list.
+Let $\mathcal P(A,D_0)$ consist of channels on $D_0$, extended by the identity
+outside, which first trace out $A$ and then map $D_0\setminus A$ to $D_0$.
+Equivalently their adjoints have range avoiding $A$.
+\end{defn}
+
+Figure~\ref{fig:cutsblock} locates the cuts. Throughout, $P$ in an error
+bound denotes a fixed polynomial in $n+w$ whose coefficients and degree may
+increase a finite number of times. We choose the width coefficient after
+these polynomials. Empty regions have one-dimensional spaces.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.175cm,y=1cm, font=\small]
+ \fill[ink!10] (-7,0) rectangle (10,.72);
+ \fill[sea!14] (10,0) rectangle (30,.72);
+ \fill[black!5] (30,0) rectangle (68,.72);
+ \foreach \a in {5,45}{
+  \filldraw[draw=rust,fill=rust!30,postaction={pattern=north east lines,pattern color=rust}]
+   (\a-2,-.16) rectangle (\a+2,.88);
+  \draw[thick] (\a,-.23)--(\a,.99) node[above]{cut at $\a w$};}
+ \draw (68,0)--(-7,0)--(-7,.72)--(68,.72);
+ \draw[densely dotted] (68,0)--(74,0) (68,.72)--(74,.72);
+ \foreach \a in {0,10,30} \draw (\a,0)--(\a,.72);
+ \draw (60,0)--(60,.16);
+ \node at (-3.5,.36) {$A$};
+ \node at (20,.36) {$Y$};
+ \node at (37,.36) {$Z$};
+ \draw[|-{Stealth[length=2mm]}] (60,.98)--node[above]{potential $V$}(73,.98);
+ \draw[<->] (-7,-.4)--node[pos=.50,fill=white,inner ysep=0pt]{$X$}(10,-.4);
+ \foreach \a in {0,10,30,60} \node[below] at (\a,-.42) {$\ifnum\a>0 \a w\else 0\fi$};
+ \draw[|-{Stealth[length=2mm]}] (-7,-1.1)--node[fill=white]{$D_0$ extends through at least $100w$ (off scale)}(74,-1.1);
+\end{tikzpicture}
+\caption{Distance from the core $A$. The hatched bands $[3w,7w]$ and
+$[43w,47w]$ around the cuts carry the two corrections to the circuit. The
+region $Z$ continues beyond $60w$, where the exterior potential $V$ may act.
+The channel domain $D_0$ extends through at least $100w$, off scale.}\label{fig:cutsblock}
+\end{figure}
+
+\subsection{Short complex times preserve a product expansion}
+For an operator $M$ let $\|M\|_{\rm prod}$ be the infimum of $\sum_j|a_j|$
+over sums $\sum_j a_j U_j$ with $U_j$ products of site unitaries.
+Multiplication of expansions proves submultiplicativity. The norm dominates
+operator norm. On $d$ sites it is at most $C^d$ times operator norm by expansion
+in tensor products of shift and clock matrices, since each normalized trace
+coefficient is bounded by operator norm. Restricting expansions of an operator
+supported on those sites to them costs nothing. Indeed normalized partial trace
+of a product on the other sites contributes a scalar of modulus at most one.
+
+\begin{lem}[Product norm under complex conjugation]\label{lem:prodcomplex}
+Let $U$ be a product of a fixed number of factors $e^{y_j K_j}$ with
+$|y_j|\le y$, each list obeying the local bounds. For $y$ below a fixed
+positive threshold and $M$ supported on $d$ sites,
+\[
+ \lVert\operatorname{Ad}_{U^{\pm1}} M\rVert_{\rm prod}
+       \le (1+Cy)^{d+C}\|M\|_{\rm prod}.
+\]
+\end{lem}
+\begin{proof}
+Take a uniform integer bound $a\ge1$ for the size of a term.
+After $j$ nested commutators the support of each summand has size at most
+$d+aj$. At most $C(d+aj)$ terms meet it, and each commutator costs at most
+twice the product norm of that term, hence at most a constant. For $d>0$
+the sum of product norms at total degree $k$ is at most
+\[
+ \|M\|_{\rm prod}\frac{(Cy)^k}{k!}\prod_{j=0}^{k-1}(d+aj).
+\]
+Here the multinomial sum over the fixed number of successive series is absorbed
+in $C^k$. Summation gives $(1-aCy)^{-d/a}$ times the initial norm,
+which gives the claim after reducing the threshold. The scalar case is exact.
+Reverse the order and signs for the inverse.
+\end{proof}
+
+Delete terms crossing either $A^{+5w}$ or $A^{+45w}$ to obtain $K_0$.
+Let $K_b,K_{0b}$ be the lists restricted to the union of the bands
+$[3w,7w]$ and $[43w,47w]$ in distance from $A$. For large $w$,
+$W_0=K-K_0=K_b-K_{0b}$. Define
+\begin{equation}\label{eq:circuit}
+ \mathcal U(y)=e^{yK_0}e^{-yK_{0b}}e^{yK_b},\qquad
+ V_v=e^{-2\ii svK},\qquad Q(v)=e^{-sK}\mathcal U(s-2\ii sv).
+\end{equation}
+
+\begin{lem}[Exact support and relative error]\label{lem:circuit}
+If $y$ is imaginary, conjugating every Kraus operator of a channel on $XY$
+that discards $X$ by $\mathcal U(y)$ gives a channel in $\mathcal P(A,D_0)$.
+For fixed $a_0>0$ and real $|v|\le3a_0w$,
+\begin{equation}\label{eq:prod28}
+ Q(v)^{-1}=E(v)V_v^\dagger,\qquad
+ \sum_{\pm}\|E(v)^{\pm1}-I\|_{\rm prod}\le P e^{-cw}.
+\end{equation}
+The same bound holds for the first derivatives of the differences and, in
+operator norm, for $Q(v)-V_v$ and its first derivative.
+\end{lem}
+\begin{proof}
+The outer band gates miss $XY$ and $K_0$ cannot propagate a Kraus operator
+through the outer cut. In the adjoint the original output avoids $X$.
+The inner band gates act within $X$ and the outer ones outside it.
+The last conjugation by $e^{yK_0}$ leaves the inner component through $5w$
+untouched. Thus the adjoint maps into the algebra avoiding $A$. Removing
+the identity factor there is a unital completely positive map, giving the
+asserted factorization.
+
+Set $E=\mathcal U(y)^{-1}e^{yK}$. Direct differentiation gives
+\[
+ (\partial_y E)E^{-1}
+ =\operatorname{Ad}_{\mathcal U(y)^{-1}}
+  \bigl(W_0-\operatorname{Ad}_{e^{yK_0}}
+                    \operatorname{Ad}_{e^{-yK_{0b}}}W_0\bigr).
+\]
+For each term of $W_0$ every nonzero commutator sequence attaches a new
+term to the current support. For interaction range $r_0\ge1$, fewer than
+$\lfloor w/(2r_0)\rfloor$ attachments cannot reach a term outside the
+corresponding band. Up to those degrees $K_{0b}$ may be replaced by $K_0$,
+so the coefficients inside the parentheses vanish. At degree $k$ the proof
+of Lemma~\ref{lem:prodcomplex} bounds the sum for each initial term by
+$C(C|y|)^k$, since its size is bounded. Each resulting summand has support
+of size at most $a(k+1)$. The outside conjugation therefore costs at most
+$(1+C|y|)^{a(k+1)+C}$ per summand. Choose a fixed disk so the resulting
+geometric ratio is below $1/2$. With at most $Cn$ initial terms the generator
+has product norm at most $Cn e^{-cw}$ on that disk.
+
+Integration along a radius, for $E$ and for the inverse with generator on the
+right, bounds each difference from identity by $\exp(Cn e^{-cw})-1$.
+This is at most $P e^{-cw}$ for sufficiently large $c_0$.
+Since $sw\to0$ as $h\to\infty$, $y=s-2\ii sv$ lies in the disk even on unit
+complex neighbourhoods of the real segment. Cauchy's formula bounds the
+derivatives. Substitution gives \eqref{eq:prod28}, and $Q=V E^{-1}$ on
+the segment gives the last assertion since $\|V'_v\|\le 2s\|K\|$.
+\end{proof}
+
+\subsection{Signed evolutions admit a common first factor}
+We use the ordered norm
+\[
+ \|M\|_{\rm ord}=\inf_{M=\sum_j L_jR_j}\sum_j\|L_j\|\|R_j\|,
+ \qquad L_j\text{ on }XY,\quad R_j\text{ on }YZ .
+\]
+Left $XY$ and right $YZ$ unitaries are isometries. Left multiplication by
+a product of site unitaries is also isometric, since its $Z$ part passes
+through $L_j$. Thus left multiplication by $E$ costs at most
+$\|E\|_{\rm prod}$. We give the time-dependent version of the ordered
+estimate of Kim~\cite[Lemma 1 and Eqs.~(20)--(30)]{kim}.
+
+\begin{lem}[Ordered evolution with an arbitrary exterior]\label{lem:ordered29}
+Let $U$ solve $U'=-\ii H(t)U$ from identity for duration $T_0$, with
+piecewise constant bounded local lists of either sign and any extra
+piecewise constant Hermitian term in $Z$. Suppose
+$d=\operatorname{dist}(X,Z)>r_0$. For restrictions use the same schedule,
+including the extra term only on $YZ$. Then
+\begin{equation}\label{eq:orderr}
+ \|U-U_{XY}U_Y^\dagger U_{YZ}\|_{\rm ord}
+ \le \exp\!\left(Cn T_0^2 e^{CT_0-cd}\right)-1 .
+\end{equation}
+The constants are independent of the norm and time dependence of the extra
+term. When an end is empty the factorization is exact, with a scalar exterior
+assigned to $YZ$.
+\end{lem}
+\begin{proof}
+Use the time-reversed schedule with negated generators to form $U^\dagger$.
+Denote its propagator by $B(t,v)$, $B(t)=B(t,0)$, and its generator again by
+$H(t)$. Write $\|\cdot\|_{\rm rev}$ for the reversed order $ZY,YX$. Taking adjoints
+returns the original order. Let $G_*(t)$ be the supremum of $\|B\|_{\rm rev}$
+over all such lists on the block with duration at most $t$. It is finite,
+for one may expand a unitary in matrix units on $X$ with contractive
+coefficients on $ZY$. It is nondecreasing. Inserting products of site
+unitaries at arbitrary times does not increase this supremum. Indeed
+$B_2 P_1 B_1=P_1(P_1^\dagger B_2P_1)B_1$ moves a product $P_1$ to the
+left. This preserves the interaction bounds, the exterior support and
+the elapsed time. Left multiplication by the accumulated product preserves
+the reversed norm.
+
+For fixed $O$ on $YX$ set
+\[
+ D_O(t)=OB(t)-B(t)B_{YX}(t)^\dagger O B_{YX}(t),\qquad
+ J(t)=B_Y(t)^\dagger B_{YX}(t).
+\]
+Since $H-H_{ZY}=H_{YX}-H_Y$, differentiation on each segment gives
+\[
+ (B_{ZY}^\dagger B J^\dagger)'=-\ii B_{ZY}^\dagger D_{H-H_{ZY}}J^\dagger.
+\]
+All propagators are continuous at the joins. Left $ZY$ and right $YX$
+unitaries preserve the norm, hence
+\begin{equation}\label{eq:orderedint}
+ \|B(t)-B_{ZY}(t)J(t)\|_{\rm rev}
+ \le \int_0^t\|D_{H(v)-H_{ZY}(v)}(v)\|_{\rm rev}\,\dd v .
+\end{equation}
+For the integrand we use two identities. With arguments $v$ suppressed on the right, they read
+\begin{align*}
+ \partial_v(B(t,v)D_O(v))
+ &=-\ii B(t,v)\bigl(D_{[O,H_{YX}]}+[O,H-H_{YX}]B\bigr),\\
+ D_{PQ}&=P D_Q+D_P B_{YX}^\dagger Q B_{YX}.
+\end{align*}
+The first follows by the product rule, with
+$\partial_v B(t,v)=\ii B(t,v)H(v)$, and the second by inserting the
+intermediate term $P B B_{YX}^\dagger Q B_{YX}$. The arbitrary exterior
+commutes with $O$ and is absent from $H_{YX}$.
+
+Here are the iteration details. Expand one term meeting $X$ in site products
+and split its $D$ by the second identity. The sum of absolute coefficients is
+bounded and the new $D$'s concern individual site unitaries. Left prefixes
+are products of site unitaries and right suffixes are $YX$ unitaries.
+Integrate the first identity from $0$ using $D_O(0)=0$. For a site unitary
+only the boundedly many incident terms contribute. Each commutator with
+such a term has a site product expansion with total coefficient at most $C$.
+The first summand again splits into single-site $D$'s at distance at most
+$r_0$ from the previous site. The second summand terminates the iteration
+and vanishes unless the site lies within $r_0$ of $Z$.
+
+After $k$ integrations all left propagators have consecutive time intervals.
+In a terminated term these intervals together with the final $B(v)$ partition
+$[0,t]$. The intervening site products can be moved left as above, and all
+right suffixes multiply to a $YX$ unitary. Thus each such norm costs at most
+$G_*(t)$. In a continuing term expanding the last $D$ directly costs at
+most $2G_*(t)$ by the same argument. The coefficient sum including the
+initial splitting is at most $C^{k+1}$ and the ordered simplex has volume
+$t^k/k!$. The remainder tends to zero. Termination requires $k\ge1$
+and $d\le (k+1)r_0$. Multiplying the series by
+$e^{c((k+1)r_0-d)}\ge1$ on those indices gives per initial term
+\[
+ C G_*(t)\sum_{k\ge1}\frac{(Ct)^k}{k!}e^{c((k+1)r_0-d)}
+ \le C G_*(t)t e^{Ct-cd}.
+\]
+This is the first integral comparison, retaining the actual elapsed time.
+
+Sum over at most $Cn$ initial terms in \eqref{eq:orderedint}. With
+$\lambda(v)=Cn v e^{Cv-cd}$ the difference costs at most
+$\int_0^t\lambda(v)G_*(v)\,\dd v$. The product approximant has norm at most
+one, so taking the supremum gives
+$G_*(t)\le1+\int_0^t\lambda(v)G_*(v)\,\dd v$.
+Gronwall gives $G_*(t)\le\exp(\int_0^t\lambda)$.
+Substitution back into the difference integral bounds it by
+$\exp(\int_0^t\lambda)-1$. Taking adjoints proves \eqref{eq:orderr}.
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{lem}[Common first factor]\label{lem:common29}
+Let $\gamma=\exp(K+V)$ for Hermitian $V$ supported outside $A^{+60w}$,
+allowing scalars. For a sufficiently small fixed $a_0>0$ and
+$|u|,|t|\le a_0w$,
+\begin{equation}\label{eq:ord29}
+ \|Q(u+t)^{-1}\gamma^{(1-2s)\ii t} V_u-L(t)R_u(t)\|_{\rm ord}
+ \le P e^{-cw},
+\end{equation}
+where the unitary factors are
+\[
+ L(t)=e^{\ii tK_{XY}}e^{-\ii tK_Y},\qquad
+ R_u(t)=e^{2\ii s(u+t)K_{YZ}} e^{(1-2s)\ii t(K_{YZ}+V)}e^{-2\ii suK_{YZ}} .
+\]
+The bound also holds with $V_{u+t}^\dagger$ in place of $Q(u+t)^{-1}$.
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{lem:ordered29} to the three segments, read right to
+left, of $V_{u+t}^\dagger\gamma^{(1-2s)\ii t} V_u$. Absorb signs in the
+lists and use absolute durations. Their sum is at most $C a_0w$,
+whereas the separation is at least $20w$. First take $a_0$ small and
+then $c_0$ large, so that the exponent in \eqref{eq:orderr} is
+polynomial times an exponentially small quantity and is less than one.
+The restricted times on $XY$ and $Y$ add to
+$2s(u+t)+(1-2s)t-2su=t$. This gives the same $L(t)$ for every $u$.
+The third restriction is exactly $R_u(t)$. The ordered norm of the full
+product is therefore at most $1+P e^{-cw}$. Left multiplication by
+$E(u+t)-I$ costs at most its product norm by the observation above,
+so \eqref{eq:prod28} finishes the proof.
+\end{proof}

@@ -1,0 +1,245 @@
+\section[Introduction]{Introduction}\label{intro}
+A magnet can remember a bit long after the bath has learned its value.
+A quantum memory has to do more. To return half of a Bell pair it must
+retain correlations with the other half that a classical record in the
+bath cannot explain. How long can a local system do this with no
+intervention between encoding and decoding?
+
+In a three-dimensional cube of side $L$ we prove that the logarithm of
+the lifetime of even one qubit is at most linear in $L$ up to logarithmic
+factors. This ceiling applies to every bounded finite-range Hamiltonian,
+including noncommuting interactions, at fixed positive temperature under
+Gibbs-preserving Markov dynamics with uniform dissipation in every
+single-site direction. The complete exact Davies--Metropolis bath is
+one example (\pref{davies}). Both the encoder and the decoder may act
+on the entire system.
+
+The power in dimension $D\ge3$ is $D-2$, the largest possible power of the energy barrier
+for a logical error in a local stabilizer code. The system here need have
+no distinguished code space. Yuan's constructions attain this power up to
+logarithms \cite[Theorem 11]{yuan}. For the complete exact bath both his
+lifetime argument and our assumptions apply to the same generator, so the
+power is sharp up to logarithms there (Section~\textup{\ref{discussion}}).
+
+A secret bit obeys the same ceiling as a qubit. An ordinary bit may be
+public. Engineered diagonal Hamiltonians at low temperature can keep
+public bits on the larger logarithmic time scale $L^{D-1}$ up to
+logarithms \cite[Theorems B and 11.1]{private}. In this sense private
+information lives one dimension lower than public information. Our
+bound concerns what remains after one measurement of the purified bath.
+It does not bound the lifetime of public classical data at the private scale.
+For commuting interactions and their sufficiently small perturbations this separation was proved in
+\cite[Theorems A and F and Corollary 3.1]{private}, with the cutoff $u\le C_\delta L^{D-2}$ and no
+logarithmic factors. Here neither commutation nor smallness is assumed.
+
+\subsection{One measurement works for all encodings}
+Fix the waiting time $T$ and write $u=1+\log(1+T)$. In the experiment of
+Figure~\ref{experiment}, the observer chooses a single finite measurement
+before the input is known. The bounds hold simultaneously for every
+joint input of the lattice and any reference.
+
+\paragraph{Theorem A (informal).}
+One measurement bounds the conditional mutual information per site
+in every dimension $D\ge2$. In the plane the bound is
+$C\exp(-cu^{1/4})$. In higher dimensions it is $Cu^{-2/(D-2)}$
+up to powers of $\log(2+u)$ (\thref{law}).
+
+\paragraph{Theorem B (informal).}
+Storing $k$ secret bits or $k$ qubits at fixed accuracy in the plane
+requires $u\le C_\delta\log^4(2+N/k)$.
+In dimensions $D\ge3$ even one secret bit or qubit requires
+$u\le C_\delta L^{D-2}\log^{2D+6}(2+L)$ (\thref{higher}).
+At fixed positive storage rate the lifetime is bounded independently of size. For ordinary and hence secret
+messages this was already known for every interaction, with a cutoff polynomial in $N/k$
+\cite[Corollary~3.1 and Theorem~D]{private}. Here the cutoffs are $\log^4(2+N/k)$ in the plane and $L^{D-2}$
+up to logarithms above it, they come from one classical bath record, and they also cover the joint Bell test.
+Table~\textup{\ref{landscape}} compares these bounds with earlier storage limits.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\node[box,minimum width=2.6cm] (s) at (0,0) {encoded system};
+\node[box,minimum width=2.9cm] (w) at (4.1,0) {thermal evolution};
+\node[box] (y) at (8.2,0) {output $S_T$};
+\node[box] (e) at (4.1,-1.55) {purified bath $E$};
+\node[box,fill=sea!9,line width=.8pt] (m) at (8.2,-1.55) {fixed measurement};
+\node[box] (r) at (0,1.5) {reference $R$};
+\draw[flow] (s)--(w);\draw[flow] (w)--(y);\draw[flow] (w)--(e);
+\draw[flow] (e)--(m);\draw[flow] (m)--++(2,0) node[right]{$Z$};
+\draw[flow] (r)--(8.2,1.5) node[right]{unchanged};
+\draw[ink,dashed] (s)--(r);
+\draw[ink,dashed] (8.2,1.28)--(y);
+\node[anchor=west,text=sea] at (8.5,.87) {$I(R:S_T\mid Z)$};
+\end{tikzpicture}
+\caption{One storage experiment. The observer holds the entire complementary output, the purified bath $E$, and applies the fixed measurement (heavy box), chosen before the input, with answer $Z$. The decoder receives only the system output $S_T$. Dashed lines indicate correlations.}\label{experiment}
+\end{figure}
+
+
+\paragraph{Theorem C (informal).}
+A state that nearly satisfies the local Gibbs identities has two
+properties. A core and a separated ring are close to separable, and
+three conditional mutual informations in a purification are small.
+The error depends on the cost of cutting a shell (\thref{static}).
+
+\paragraph{Theorems D and E (informal).}
+Two estimates hold for arbitrary finite-dimensional states.
+Small conditional mutual information bounds entanglement cost when
+we also charge the entropy of the conditioning system (\thref{costbound}).
+For a pure state on five registers, that cost and a second conditional
+mutual information control what one measurement on a specified register
+can leave correlated on the others (\thref{onecopy}). The measurement
+uses one copy even though the cost is defined through many copies.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule Setting & Conclusion & Source\\\midrule
+Planar local stabilizers & Constant energy barrier for a logical error & Bravyi--Terhal \mbox{\cite[Theorem~2]{bt}}\\\addlinespace[4pt]
+Planar commuting qubits & Joint Bell lifetime ${aT=O_\delta((N/k)\log(2+N/k))}$ & Wang \mbox{\cite[Theorem~11.1]{wang}}\\\addlinespace[4pt]
+Planar general interactions & Polynomial cutoff for one qubit & Earlier work \mbox{\cite[Theorem~D]{plane}}\\\addlinespace[4pt]
+Commuting, $D=3$ & Joint Bell cutoff $u=O_\delta(L)$ & Wang \cite[Theorem~10.1 and Proposition~9.5]{wang}\\\addlinespace[3pt]
+Stabilizers, $D\ge3$ & Specified Pauli dynamics and encodings, $\log T=O(L^{D-2})$ & Yuan \cite[Theorem~73]{yuan}\\\addlinespace[3pt]
+Commuting or weakly perturbed, $D\ge3$ & Classical outcome, density $O(u^{-2/(D-2)})$ & Earlier work \cite[Theorems~A and~F]{private}\\\addlinespace[3pt]
+General, $D\ge2$ & Quantum register, density $O(u^{-2/(D-1)})$ & Earlier work \cite[Theorem~D]{private}\\\addlinespace[3pt]
+General planar interactions & Classical outcome, density $O(\exp(-cu^{1/4}))$ & This paper, \thref{law}\\\addlinespace[3pt]
+General, $D\ge3$ & Classical outcome, density $O(u^{-2/(D-2)})$ up to logs & This paper, \thref{law}\\
+\bottomrule
+\end{tabular}
+\caption{Storage limits under the dynamics of each source. Density is conditional mutual information per site. In the planar Bell estimate $a$ denotes Wang's dissipation strength.}\label{landscape}
+\end{table}
+
+\subsection{What the storage test changes}
+For local stabilizer Hamiltonians, Bravyi and Terhal \cite[Theorem 2]{bt} move a logical string through the plane at
+bounded energy cost. Haah and Preskill \cite[Theorem 3 and Section~VIII]{hp} locate a logical operator on a thin slab
+for commuting projector codes and explain the difficulty of splitting it into local operations. Landon-Cardinal and
+Poulin \cite[Noise model]{lp} study a bounded-energy error sequence under local topological order. A barrier concerns
+a path between states of a code. The question in Figure~\textup{\ref{experiment}} ranges over encodings anywhere in the
+Hilbert space.
+
+In higher dimensions a stabilizer logical operator fits in a slab of
+bounded thickness \cite[Proposition 1]{bt}. Sweeping it along a second
+axis exposes only $O(L^{D-2})$ sites at the advancing boundary. Yuan \cite[Appendix C, Theorem 73]{yuan}
+turns it into an upper bound by a reversible-chain comparison. His
+single-qubit Pauli dynamics includes $X,Z$ updates with a heat-bath rate
+comparison. The input lies in the code space or uses the decoder-defined
+thermal encoding. The test is recovery of the entire register at
+entanglement fidelity $2/3$.
+
+Wang also bounded joint Bell storage for
+stabilizer Hamiltonians in every $D\ge3$ and for commuting Hamiltonians
+in three dimensions \cite[Theorems 7.3, 8.1 and 10.1]{wang}.
+His survival bound \cite[Theorem 5.2]{survival} counts logical Pauli
+observables that can be read separately. His path analysis
+\cite[Section 1]{wangpath} studies how often a thermal error is used
+on a logical path. Here one decoder must return the entire register.
+
+On the construction side, Balasubramanian, Davydova and Lin
+\cite[Theorem 1.1(1), Eq.~(3), and Section 1.3, item 6]{bdl} give a three-dimensional
+stabilizer memory for one qubit that persists to fixed error for a stretched-exponential time
+at sufficiently low temperature. They leave the best exponent open.
+Yuan \cite[Theorem 11 and Eqs.~(23)--(24)]{yuan} obtains the power $D-2$
+for both the logarithmic lifetime and the number of logical qubits up to
+logarithmic losses. A rate comparison for a classical error process
+does not by itself establish the matrix inequality used here; for the exact bath both hold (Section~\textup{\ref{discussion}}).
+
+In the commuting plane a complete local Davies bath already gives a linear one-qubit upper bound for arbitrary
+encodings \cite[Theorem A]{commuting}. Wang \cite[Eq.~(11.3)]{wang} proves, at fixed thickness, a joint Bell bound of
+the form
+\[
+ F\le 2^{-k}\exp\!\left(CN\,\frac{\log(2+z)}{1+z}\right),
+ \qquad z=aT/B_t ,
+\]
+where $B_t$ is fixed by thickness and microscopic parameters. At $F\ge2^{-k}+\delta$, taking logs gives a lower bound
+$\log(1+2^k\delta)\ge c_\delta k$ on the exponent. Inverting the increasing function $(1+z)/\log(2+z)$ gives the rate
+in Table~\textup{\ref{landscape}}, by substitution of a sufficiently large multiple of $(N/k)\log(2+N/k)$. His right-weighted
+unfiltered dissipation bound \cite[Eq.~(8.3)]{wang} differs from the averaged symmetric bound below. This sharper
+Bell estimate applies on the intersection of the hypotheses.
+
+For general planar interactions, \cite[Theorems D and F(D)]{plane} already excludes superpolynomial single-qubit
+lifetimes, and in particular a self-correcting quantum memory. With a finite exponent $b_{\rm pl}$ depending only on
+$\beta$ and the local bounds, it gives a polynomial cutoff $N^{b_{\rm pl}}$ for one qubit and, from
+$N^{b_{\rm pl}+2}$, diamond distance $O(N^{-7/2})$ to an entanglement-breaking channel. This is stronger for a single
+qubit. If $\log(2+N/k)=o((\log N)^{1/4})$, our cutoff $\exp(C\log^4(2+N/k))$ is $N^{o(1)}$, and hence lies below
+these polynomial cutoffs for all sufficiently large $N$.
+
+Our information estimate holds at all times. Measuring a quantum conditioning system can increase conditional mutual
+information. Thus the quantum register of \cite[Theorem D]{private} presents a further problem even once its
+information bound is known. We prove Claim L of \cite[Appendix J]{private} in the plane (Corollary~\textup{\ref{directplane}}; in the notation of that claim $b=4$ and
+$\theta=1/72$).
+
+\subsection{How equilibrium enters}
+At sufficiently high temperature Bakshi, Liu, Moitra and Tang \cite[Theorem 4.20]{blmt} prove separability of the
+entire Gibbs state under their locality bounds. At arbitrary fixed temperature, Kim \cite[Theorem 1 and Proposition
+1]{kim} and Nishikawa and Kuwahara \cite[Theorem 1]{nk} obtain exponential decay of conditional mutual information
+across a separating region. We use Kim's ordered products of real-time evolutions to allow an unrestricted term in
+the exterior.
+
+Goel's Theorem 4.1 \cite{goel} already gives exponentially accurate separability of separated Gibbs regions with a
+polynomial size factor, including additional interactions inside the target regions. It covers multiple regions and
+the corresponding doubled regions. This overlaps the separated-region separability conclusion of our Gibbs case, with a polynomial factor in the total site count in the general geometry. His Theorems 1.3 and A.13 also address the locality of a tilted Gibbs logarithm and the Markov estimate with terminal interactions. His companion \cite[Theorem D]{companion} treats
+structured families of weighted joint tests along lines. Here the input to the measurement lemma can be any finite
+state. The bound charges specified nearby dimensions, even for an arbitrarily large exterior. The measurement has a
+prescribed support in a purification, which is essential when combining the answers.
+
+\subsection{Proof idea and dependencies}
+
+Surround a piece by three rings. In a purification there is a second copy of each ring. The first cut bounds the
+entanglement cost between the inside and the doubled outside. Imagine a memory emitting two lists of systems. A small
+conditional mutual information lets us interchange emissions from different lists. Many matched pairs then have
+nearly the same state, while the entanglement across the two lists is bounded by the memory entropy. The
+broadcasting inequality of Wyderka et al.\ \cite[Theorem 1]{wb} divides that budget among the matched pairs.
+
+Entanglement cost is an asymptotic quantity. The single-copy measurement theorem uses the second cut to control what an
+auxiliary measurement on a few copies can reveal. Sampling unused copies lets one keep just one actual input. The
+third cut limits how much information the answer can add when the system is already known. Figure~\textup{\ref{ringfig}} in
+Section~\textup{\ref{rings}} shows the cuts for one piece, and \lref{assembly}
+combines measurements on disjoint regions.
+
+The geometric problem is to make the cut errors small. Entropy production supplies approximate identities for small
+powers of the state. We compare a patch with a Gibbs state having a free exterior potential. Opening the entire
+boundary of a long planar strip would cost an exponential in its length. Instead we construct a linear map supported
+on a slightly thicker strip and apply it on both sides of a short transverse cut. Recursing leaves a total exponent
+polynomial in the logarithm of the length.
+
+
+A broad face in higher dimensions defeats the planar count. We use
+a second argument. On a finite block we maximize a reciprocal power
+of a weighted inverse moment over channels that discard a core.
+The multiplicative recovery bound compares the optimum to the one
+for a slightly larger core. The ordered evolution has a first factor
+common to all translations. A Gaussian average controls the cost of
+translation. This permits Kim's entropy derivative
+\cite[Eqs.~(11)--(15)]{kim} to control a logarithm without an additive
+error in the recovered amplitude. The logarithmic recursion gives a
+bounded loss per subdivision. A cut through a face now costs the size
+of a ridge, of order $h^{D-2}$ up to logarithms at scale $h$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\node[box] (a) at (0,2) {Entanglement cost\\Section~\ref{cost}};
+\node[box] (b) at (4.8,2) {One-copy measurement\\Section~\ref{record}};
+\node[box] (c) at (9.6,2) {Three cuts\\Section~\ref{rings}};
+\node[box] (d) at (0,0) {Planar factorization\\Sections~\ref{locality}--\ref{recovery}};
+\node[box] (e) at (4.8,0) {Planar subdivision\\Section~\ref{shells}};
+\node[box,fill=sea!9,line width=.8pt] (f) at (9.6,-1.55) {Channel and storage\\Sections~\ref{time}--\ref{storage}};
+\node[box] (g) at (0,-3.1) {Block recovery\\Sections~\ref{sec:ordered}--\ref{sec:logrec}};
+\node[box] (h) at (4.8,-3.1) {Higher-dimensional cuts\\Section~\ref{sec:broad}};
+\node[box] (j) at (4.8,-1.55) {Gibbs comparison\\Section~\ref{patch}};
+\foreach \x/\y in {a/b,b/c,c/f,d/e,e/f,g/h,j/f,h/f,j/e} \draw[flow] (\x)--(\y);
+
+\end{tikzpicture}
+\caption{The information estimates and the spatial estimates meet in the
+storage proof. The Gibbs comparison enters the planar proof in
+Section~\ref{shells} and the higher-dimensional proof in
+Section~\ref{higherproof}, inside the channel and storage box.
+The left column shows the starting points of the three arguments.}\label{dependencies}
+\end{figure}
+
+Section~\ref{setting} fixes the model and Section~\ref{results} states the
+results. Figure~\ref{dependencies} shows the dependencies. Part I proves
+the information inequalities. Part II compares the local state with a
+Gibbs state and treats the plane, adapting \cite[Sections 6--8 and
+Appendix A]{plane}. Part III treats higher dimensions. Part IV combines
+disjoint measurements and converts information into lifetimes. The appendices cover broadcasting, Schmidt number, spatial decay and prior results.
+The proofs are analytic. No result has been formally verified.

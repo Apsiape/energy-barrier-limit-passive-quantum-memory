@@ -1,0 +1,123 @@
+\section[Three cuts and a local record]{Two cuts give separability and three give a local record}\label{rings}
+To use \thref{onecopy} we need two different conditional mutual informations in the same purification. First we
+compare each with its ordinary counterpart. The first cut will bound the cost in \eqref{single}, the second will
+bound the error and the third will control the effect of keeping the measurement outcome.
+
+\begin{lem}[Doubling]\label{double}
+For any $\chi_{LBR}$ and $t$ uniform on $[-1,1]$, in the vector $\ket{\chi^{1/2+\ii t}}$,
+\begin{equation}\label{doubleeq}
+ \EE_t I(LL':RR'\mid B)
+ \le C(1+\log\dim L)\, I(L:R\mid B)_\chi^{3/8}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Take $\chi$ faithful and $z=1/2+\ii t$. In the vector of $\chi_{LB}^z\chi_B^{-z}\chi_{BR}^z$, reshape across
+$LL'B:B'RR'$. Its coefficient matrix has entries
+\[
+ \sum_{a,b}(\chi_{LB}^z)_{\ell i,\ell'a}
+              (\chi_B^{-z})_{ab}(\chi_{BR}^z)_{b r,j r'} .
+\]
+The first rectangular matrix has column Gram matrix $\chi_B$ by tracing out $L$. The last has row Gram matrix
+$\chi_B$ by tracing out $R$. Removing the two outer isometries leaves $\chi_B^{1-z}$, so the cut entropy is
+$H(B)_\chi$. Tracing the live $R$ in the product times its adjoint cancels the two middle powers against $\chi_B$,
+giving the exact live $LB$ marginal. Thus $H(LL'\mid B)=0$ in this comparison vector. Taking the adjoint at reflected
+time interchanges copies up to conjugation, so the reversed product has $H(LL'\mid B')=0$.
+
+In the true vector purity gives
+$I(LL':RR'\mid B)=H(LL'\mid B)+H(LL'\mid B')$.
+Bound each term by comparison with the appropriate product using \lref{continuity}. At distance $v$ the modulus is at
+most $C(1+\log\dim L)v^{3/4}$. Trace distance is bounded by vector distance. Apply \lref{strip} and Jensen's
+inequality. Approximate a singular state by faithful states. The powers converge at the kernel since their real part
+is positive, and the entropy bounds allow bounded convergence.
+\end{proof}
+
+\begin{prop}[Two successive cuts]\label{twocuts}
+Take a density $\chi_{AHSV}$ and let
+\[
+ x_1=I(A:SV\mid H),\quad x_2=I(AH:V\mid S),\quad n_1=1+\log\dim(AHS).
+\]
+In its doubled vector define $\Delta_1=I(AA':SV(SV)'\mid H)$ and $\Delta_2=I(AH(AH)':VV'\mid S)$. For each $t$ a
+finite measurement of $S'$ gives
+\begin{align}
+ I(A:VV'\mid Z)&\le Cn_1(\Delta_1^{1/9}+\Delta_2^{1/8}),\label{tworecord}\\
+ f_1(A:V)_\chi&\le C n_1^2(x_1^{1/32}+x_2^{1/32}).\label{separable}
+\end{align}
+The bound on the live state is independent of the dimension of $V$.
+\end{prop}
+\begin{proof}
+In \thref{onecopy} set $M=H(AH)'$, $U=VV'$, $B=S'$. The error uses $\delta=\Delta_2$ and $l\le2n_1$. The remaining
+cost is $\EC(A:SV(SV)')$. Discarding $A'$ in the first cut gives $I(A:SV(SV)'\mid H)\le\Delta_1$. Apply
+\thref{costbound} on that marginal of the very same vector. Use $y^{1/8}(1+|\log y|)\le Cy^{1/9}$ for $0<y\le1$, and
+the dimension bound above one. This gives \eqref{tworecord}.
+
+In each branch discard $V'$ and compare with the product of the two marginals. For densities $\alpha,\eta$, Jensen's
+inequality in their spectral bases gives
+\[
+ D(\alpha\Vert\eta)\ge-2\log\tr\sqrt\alpha\sqrt\eta
+ \ge-2\log\Fid(\alpha,\eta)\ge\ddist(\alpha,\eta)^2.
+\]
+Indeed the weights in the first expectation are $\alpha_i|\langle i|j\rangle|^2$ and the argument of the logarithm is
+$\sqrt{\eta_j/\alpha_i}$. The relative entropy to the product is the mutual information. Mix the product comparisons
+with weights proportional to the branch probabilities times the squared branch fidelities. Matching classical flags
+gives squared fidelity at least their original mean after the flags are dropped, with the zero case automatic. Since
+the unconditioned live state is always $\chi_{AV}$, this bounds $f_1$ by \eqref{tworecord}. Average the right side
+and apply \lref{double} at both cuts. The resulting exponents $1/24$ and $3/64$ can both be decreased to $1/32$ on
+$[0,1]$. Use $f_1\le1$ otherwise.
+\end{proof}
+
+\begin{defn}[Three costs of a local measurement]\label{costs}
+Set $XY=X^{+10w}$, $Y=XY\setminus X$, $F=(XY)^c$. For a measurement of $(XY)'$ with classical answer $Z_X$ in the
+doubled vector, let
+\begin{equation}\label{ell}
+ \cost=I(X:F\mid Y)+I(X:FF'\mid Z_X)+I(Z_X:FF'\mid XY).
+\end{equation}
+Unused registers are traced out. The terms concern the live state, the correlations remaining after measurement and
+the additional correlations revealed by the answer.
+\end{defn}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\lab in {0/primed,1.45/live}{
+ \node[left] at (-.16,\y+.45) {\lab};
+ \foreach \a/\b/\n in {0/1.9/X,1.9/3.4/{},3.4/5/Y_1,5/6.6/Y_2,6.6/8.2/Y_3,8.2/9.7/{},9.7/11.9/F}{
+  \filldraw[draw=ink,fill=ink!5] (\a,\y) rectangle (\b,\y+.9);
+  \ifdim\y pt=0pt
+    \ifx\n\empty\else\node at ({(\a+\b)/2},\y+.45) {$\n^{\prime}$};\fi
+  \else\node at ({(\a+\b)/2},\y+.45) {$\n$};\fi}}
+\filldraw[draw=sea,fill=sea!18,thick] (5,0) rectangle (6.6,.9);
+\node at (5.8,.45) {$Y_2'$};
+\foreach \x/\n in {3.4/1,5/2,6.6/3,8.2/4}{
+ \draw[ink,densely dashed] (\x,-.12)--(\x,2.58);
+ \node[above] at (\x,2.6) {$J_{\n}$};}
+\draw[flow] (5.8,-.05)--(5.8,-.65) node[below]{$Z_X$};
+\draw[ink] (0,-.23)--(0,-.4)--(3.4,-.4)--(3.4,-.23);
+\node[below] at (1.7,-.43) {first core};
+\end{tikzpicture}
+\caption{Increasing distance from $X$ to the right. The vertical boundaries under the labels $J_1,\ldots,J_4$ mark the outer edges of the cores. Only the primed second ring is measured. The first exterior begins beyond $Y_1$. The third exterior $U_3$ includes the blank strip $XY\setminus J_4$ and $F=(XY)^c$, together with their primed copies. Measuring $Y'_2$ gives $Z_X$. The unlabelled cells are $J_1\setminus X$ and $XY\setminus J_4$ with their primed copies.}\label{ringfig}
+\end{figure}
+
+\begin{prop}[A record on the second ring]\label{direct}
+For arbitrary states and the cuts of Definition~\textup{\ref{cuts}} with $|XY|\le C h^D$, at each $t$ one finite POVM on
+$Y_2'$ satisfies
+\begin{equation}\label{directeq}
+ \cost\le\delta_2(t)+\delta_3(t)
+             +C h^D\big(\delta_1(t)^{1/9}+\delta_2(t)^{1/8}\big).
+\end{equation}
+\end{prop}
+\begin{proof}
+Figure~\textup{\ref{ringfig}} shows the regions. Use \eqref{tworecord} with $(A,H,S,V)=(J_1,Y_1,Y_2,J_3^c)$. Its two quantities
+are precisely $\delta_1,\delta_2$.
+Restrict the first side to $X$ and the last to $FF'$ to bound the second cost. In $\delta_2$ retain $J_2$ and the
+live exterior of $J_3$. Move $J_2\setminus X$ and $XY\setminus J_3$ into the conditioning system, giving the first
+cost. Each move drops a nonnegative chain term.
+
+For the third cost keep $J_3$ on the left of $\delta_3$ and perform the selected measurement on $Y_2'\subset J_3'$.
+On the right retain $FF'$ and $XY\setminus J_4$. Move the latter live layers and $J_3$ to the middle, which is now
+$XY$. This proves the three bounds with the same answer. Infima over finite POVMs are measurable in $t$ by taking a
+countable dense family for each finite outcome count and then their union.
+\end{proof}
+
+We use this direct estimate in both dimension regimes. Appendix~\ref{rank}
+gives an alternative that retains the dependence on Schmidt number in
+\eqref{test}.

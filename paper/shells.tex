@@ -1,0 +1,197 @@
+\section[Subdividing thin shells]{Subdividing thin shells proves the planar estimate}\label{shells}
+A narrow transverse cut gives separated rectangles to which \pref{map} applies. The collars grow slightly at each
+subdivision. We count this growth along a single branch of the recursion and then combine the resulting distance
+bound with the two-cut information~estimate.
+
+\begin{lem}[Size and separation of pieces]\label{separation}
+The pieces of Definition~\textup{\ref{pieces}} have $|X^{+16w}|\le C h^D$ for $h\ge h_0(c_0)$, with $C$ depending only on $D$. Distinct pieces in the same family are separated by
+more than $20w$. The reserve has size at most $CNw^2/h^2$ for $h<L$ and zero for $h\ge L$ when the slab partition is used.
+\end{lem}
+\begin{proof}
+The side lengths of a room or panel are at most $2h$, so $|X^{+16w}|\le(3h)^D$ once $32w\le h$. For $h\ge L$ the volume bound is immediate, since slabs lie in the sample and $L^D\le h^D$. In a room depth is
+1-Lipschitz, and a whole intervening shell separates two shells of the same parity. A shortcut between rooms,
+including across a periodic seam, has to cross a band. An odd shell lies behind the first even shell. Parallel panels
+are separated along the normal direction by a room or in a transverse direction by the trimming. Perpendicular panels
+are separated by that trimming as well. Slabs alternate with even count. These gaps have width at least $W_{\rm p}$. For a
+reserved site two distinct coordinates are constrained, one to bands and one to enlarged bands. Each such constraint
+has fraction at most $3W_{\rm p}/h$. Sum over ordered pairs of coordinates.
+\end{proof}
+
+\begin{lem}[Averaging and subdivision]\label{split}
+For a set $M$ of $l$ sites let $\mathcal E_M$ trace out $M$ and restore normalized identities. Then
+\[
+ \norm{\mathcal E_M}_{*\to *}\le e^{Csl},\qquad
+ \norm{(I-\mathcal E_M)V}_*\le C e^{Csl}\sqrt{l g_s(M)} .
+\]
+In the plane, suppose $J=M\sqcup J_1\sqcup\cdots\sqcup J_k$, where $k$ is bounded, the $J_i$ meet the hypotheses of
+\pref{map}, and their $w$-enlargements are disjoint. Then
+\begin{equation}\label{recursive}
+ d(J)\le C e^{Csl}\left(\sqrt{l g_s(M)}+\sum_i d(J_i^{+w})\right).
+\end{equation}
+\end{lem}
+\begin{proof}
+Averaging conjugations by products of independent site unitaries gives $\mathcal E_M$. Delete the terms meeting $M$
+at total strength $O(l)$. The resulting Hamiltonian commutes with all these unitaries, so \lref{radius} bounds the
+short conjugation of each product, or any prefix, by $e^{Csl}$. This proves the first bound by right multiplication.
+Expand the commutator with $V$ along a product of site unitaries. Each site commutator costs at most
+$C\sqrt{g_s(\{x\})}$ by expansion in the site basis. The left factors are unitary, and the combined right product
+including the inverse costs at most $e^{Csl}$. Sum by Cauchy--Schwarz and average.
+
+Apply the maps $P_{J_i}$ and then $\mathcal E_M$. The result avoids $J$ because the enlarged supports are disjoint
+and the last operation acts on $M$ only. Each
+$\norm{(I-P_{J_i})V}_*$ is at most ${(1+\norm{P_{J_i}}_{*\to *})d(J_i^{+w})}$ by exact exterior action. Expand the
+difference from the ordered product with each error acting on the original $V$, multiplying on the left by the
+remaining maps. Their number is bounded. Use the two preceding bounds to obtain \eqref{recursive}.
+\end{proof}
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=.94]
+\begin{scope}
+\fill[ink!7] (0,0) rectangle (5.4,4.4);
+\foreach \i in {0,1,2}{
+ \pgfmathsetmacro{\lo}{.55+.55*\i}
+ \pgfmathsetmacro{\hi}{4.85-.55*\i}
+ \pgfmathsetmacro{\htop}{3.85-.55*\i}
+ \ifnum\i=1 \filldraw[draw=ink,fill=gold!42] (\lo,\lo) rectangle (\hi,\htop);
+ \else \filldraw[draw=ink,fill=sea!20] (\lo,\lo) rectangle (\hi,\htop);\fi}
+\foreach \x in {0,4.85}{\foreach \y in {0,3.85}{
+ \fill[rust!32] (\x,\y) rectangle ++(.55,.55);}}
+\foreach \x in {0,4.85}{\foreach \y in {.55,3.3}{\fill[rust!32] (\x,\y) rectangle ++(.55,.55);}}
+\foreach \x in {.55,4.3}{\foreach \y in {0,3.85}{\fill[rust!32] (\x,\y) rectangle ++(.55,.55);}}
+\draw[ink] (.55,.55) rectangle (4.85,3.85);
+\node at (2.7,2.2) {$A$};\node at (2.7,1.38) {$B$};\node at (2.7,.83) {$A$};
+\node at (2.7,4.12) {panel};
+\node[below] at (2.7,-.2) {Room and reserve};
+\end{scope}
+\begin{scope}[shift={(7.1,.1)}]
+\foreach \x in {0,5.3}\foreach \y in {0,3.6}
+ \filldraw[draw=rust,fill=rust!32] (\x,\y) rectangle ++(.65,.65);
+\filldraw[draw=sea,fill=sea!16] (.86,0) rectangle ++(4.23,.5);
+\filldraw[draw=sea,fill=sea!16] (.86,3.75) rectangle (2.72,4.25);
+\filldraw[draw=sea,fill=sea!16] (3.23,3.75) rectangle (5.09,4.25);
+\foreach \x in {0,5.45}
+ \filldraw[draw=sea,fill=sea!16] (\x,.86) rectangle ++(.5,2.53);
+\filldraw[draw=rust,fill=rust!32] (2.72,3.75) rectangle (3.23,4.25);
+\draw[flow] (2.97,3.17)--(2.97,3.56);
+\node at (2.97,2.87) {next cut};
+\draw[sea,dashed,thick] (.76,3.64) rectangle (2.81,4.36);
+\draw[sea,dashed,thick] (3.14,3.64) rectangle (5.19,4.36);
+\node at (2.97,1.67) {shell interior};
+\node[below] at (2.97,-.3) {Corner cuts and a bisection};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, a room inside its wall. The outer and inner shells, labelled $A$, are even and belong to $A$. The middle shell, labelled $B$, is odd and belongs to $B$ with the wall panels. The reserve is the four L-shaped wall corners (red), where two coordinates are restricted. Right, an exploded view of one enlarged shell; the gaps beside the four corner blocks are for visibility only. Averaging over unitaries removes the red parts: first its four corner blocks, then at the next cut the middle strip of the top face, at the arrow. This cut splits the face into two children, whose dashed collars are disjoint.}\label{shellfig}
+\end{figure}
+
+
+\begin{prop}[Planar weighted distance]\label{planeproj}
+Under Assumption~\textup{\ref{local}} with $D=2$, for all pieces of Definition~\textup{\ref{pieces}},
+\begin{equation}\label{planedist}
+ d(X^{+15w})\le \min\left(1,Ch^C\exp(Cs\log^4(2+h))\sqrt{g_X}\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+Write $H_0=\hx$ for this proof. We construct a tree of applications of \lref{split}. A panel or parallel slab after
+enlargement is a rectangle of width $O(w)$ and length $O(h)$. A shell is a rectangular frame, possibly with empty
+hole. In a lift of the room, its enlargement is the outer rectangle enlarged by $15w$ with the interior hole eroded
+by $15w$, clipped to the sample. The formula follows by maximum-coordinate distance to the four sides. Along a
+periodic axis the omitted band has width at least $100w$, so this lift creates no near contact. If one outer side is at
+most $300w$, use a single narrow enclosing rectangle. Otherwise cut away the corners of the frame (Figure~\textup{\ref{shellfig}}), including $4w$ of extra
+length on each face. The removed set has $O(w^2)$ sites. The remaining long face rectangles have pairwise disjoint
+$w$-enlargements. If a long interval wraps with a gap smaller than $4w$, remove an additional transverse band of
+width $4w$ to open it. A periodic short interval is lifted across its own seam. These choices also work for the
+whole-side slabs.
+
+For explicit size control one can cover a narrow remaining set by its enclosing rectangle and clear the whole
+rectangle, since $d$ is monotone under inclusion. In the frame case the only such filling is across a hole in a
+direction of length $O(w)$, so every added site stays within $O(w)$ of the patch. Cut each long interval of length
+greater than $20w$ near its midpoint by a removed band of width $4w$. The next nodes are the $w$-enlargements of the
+children, as required by \eqref{recursive}. They are rectangles, of length at most half the former length plus $2w+2$
+and width increased by at most $2w$. Clipping at open boundaries only reduces sizes. The initial seam gap, after
+enlargement, still separates across the seam. At subsequent splits the gap in the lift increases for the child
+adjacent to either end. Stop when the long interval has length at most $20w$ and average over the remaining rectangle.
+
+There are $O(H_0)$ generations, and every transverse width is $O(w H_0)$. If $h\ge L$ and $L\le C' w H_0$ for a large
+fixed $C'$, average directly over the whole lattice, of size $O(w^2 H_0^2)$ and within the test enlargement.
+Otherwise $L$ is large enough to keep short directions lifted throughout. When $h<L$ this follows from $w H_0=o(h)$
+as $h\to\infty$ for fixed $c_0$. In all cases choose $C_6$ large enough for all charged sites to lie in $X^{+C_6 w H_0}$.
+
+Each ordinary cut or final node charges $O(w^2 H_0)$ sites. Along a branch the sum is $O(w^2 H_0^2)$, also covering
+direct whole-lattice averaging. Bounded branching and depth $O(H_0)$ give polynomially many nodes and a polynomial
+product of the constant factors in \eqref{recursive}. Since $w=O(H_0)$, unrolling proves \eqref{planedist}. The
+discarded alternative $d\le1$ follows from the~zero~approximant.
+\end{proof}
+
+\begin{prop}[Rank one before the planar substitution]\label{prior}
+In any fixed dimension, for a region with $|X^{+16w}|\le Ch^D$ and $P=X^{+15w}$,
+\begin{align}
+ \bar\delta&\le C h^C(e^{-cw}+d(P)^{1/4}),\label{doubledbound}\\
+ f_1(X:Y_1)_\rho+\sqrt2\,\bar\delta^{1/4}
+ &\le Ch^C\big(e^{-cw}+d(P)^{1/16}\big).\label{priorbound}
+\end{align}
+The same estimates hold with the tested patch replaced by a larger one of polynomial volume including its $w$-neighbourhood.
+\end{prop}
+\begin{proof}
+Use \pref{gibbs}. The extra potential misses $X^{+10w}$ since each site of that enlargement is at distance greater
+than $5w$ from $P^c$. In \pref{twocuts} use the ordinary comparison state with
+\[
+ A=X,\quad H=X^{+w}\setminus X,\quad S=J_1\setminus X^{+w},
+ \quad V=J_1^c .
+\]
+Both conditional mutual informations are at most $Ch^D e^{-cw}$ by \lref{weightedkim}. In each case the entire
+additional potential belongs to the exterior. Equation~\eqref{separable} gives a squared distance to separability at
+most $Ch^C e^{-cw}$ with adjusted constants. Restrict to $Y_1\subset V$ and transfer to $\rho$ using \eqref{cmp}, the
+triangle inequality and $\ddist^2\le2v$. This contributes at most $Ch^C(e^{-cw}+d(P))$.
+
+For each of the three original cuts, \lref{weightedkim} bounds $I(J_i:J_{i+1}^c\mid Y_i)$ in the comparison, since
+$J_4$ extends only $8w$ from $X$. Express the information as a difference of two conditional entropies of $J_i$. A
+trace-distance change $v$ costs at most $Ch^D v^{3/4}$ by \lref{continuity}. Thus the ordinary information in $\rho$
+is at most $Ch^C(e^{-cw}+d(P)^{3/4})$. Equation~\eqref{doubleeq} gives power $9/32$ on $d(P)$, which implies
+\eqref{doubledbound} since $d(P)\le1$. Take the fourth root and add the live estimate. The proof uses only the volume
+bound and the location of the potential, so it applies to the larger patch as well.
+\end{proof}
+
+\begin{proof}[Proof of \thref{static} in the plane]
+Insert \eqref{planedist} into \eqref{priorbound}. The square root of the test sum raised to $1/16$ gives
+$g_X^{1/32}$. More precisely, before choosing $c_0$ the spatial remainder in \eqref{priorbound} is at most
+$C h^{A_0} e^{-c_* w}$ with $C,A_0,c_*>0$ independent of $c_0$. Indeed \eqref{cmp} charges a fixed polynomial in
+$n+w$ depending only on local data and $C_0$, and \eqref{distancebound} has the same uniformity. For $h\ge h_0(c_0)$
+we have $w\le h$ and $n\le C h^D$ with a geometric constant, also for the whole-side slabs. The fixed fractional
+powers and the dimensional factors of \pref{twocuts} and \lref{double} preserve this uniformity. Take
+$c_0>(A_0+24)/c_*$ in addition to the previous lower bounds, and increase $h_0(c_0)$ to absorb the prefactor. The
+constants in the term multiplying $g_X^{1/32}$ may depend on this choice. This proves \eqref{onetest} and hence
+\eqref{rankhyp} in dimension two by the trial $j=1$.
+\end{proof}
+
+\begin{cor}[The thermal case]\label{thermal}
+For the exact Gibbs state in every fixed dimension, including $D=3$, the left side of \eqref{priorbound} is at most
+$Ch^C e^{-cw}$.
+\end{cor}
+\begin{proof}
+The matrix $V$ of Definition~\textup{\ref{avoid}} is scalar on the lattice, so $d(P)=0$. Apply \pref{prior}. The separated
+Gibbs separability conclusion overlaps \cite[Theorem 4.1]{goel}.
+\end{proof}
+
+\begin{cor}[Direct local measurement in the plane]\label{directplane}
+In the plane the pieces admit, for sufficiently large $c_0$, the bound
+\[
+ \EE_t\inf_{Z_X\ {\rm on}\ Y_2'}\cost
+ \le h^{-6}+C h^a\exp(Cs\log^4(2+h))g_X^{1/72}.
+\]
+Only the three original cuts are required for this conclusion.
+\end{cor}
+\begin{proof}
+Insert \eqref{planedist} into \eqref{doubledbound}. For $\bar\delta\le1$, applying Jensen's inequality to
+\eqref{directeq} gives a bound $Ch^2\bar\delta^{1/9}$. For $\bar\delta>1$ the same bound follows by choosing the
+constant answer and using the dimension bound on $X$. The exponents on the test are $1/2$ in the weighted distance,
+$1/8$ in the mean doubled information and $1/72$ in the record bound. The spatial contribution is
+$C h^{A_1} e^{-c_{**} w}$ with $A_1,c_{**}$ independent of $c_0$ by the same argument as for \thref{static}.
+Increasing the width coefficient proves the claim.
+\end{proof}
+
+Thus one may use a measurement on a specified ring to pass directly from \eqref{doubledbound} to the planar channel
+estimate. Lemma~\textup{\ref{double}} handles the doubled cuts for arbitrary states without a separate Gibbs purification
+argument. This proof of \eqref{planarlaw} also bypasses the rank-dependent measurement bound of Appendix~\textup{\ref{rank}}.
+The rank-one conclusion of \thref{static} provides additional information on the unprimed marginal. It uses
+the inner division of $J_1$ into two successive separating regions.

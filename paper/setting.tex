@@ -1,0 +1,289 @@
+\section[Setting and assumptions]{Setting and assumptions}\label{setting}
+We use the dynamics and one-use tests of \cite[Section 2]{private}. We spell them out because changing which systems
+the observer can access changes the question.
+\subsection{The lattice and its channel}
+\begin{ass}[Local interactions]\label{local}
+The system $S$ occupies the box $\{1,\ldots,L\}^D$ or its periodic version, with $D\ge2$ and $N=L^D$. Distances use
+the maximum norm, with periodic distances on a torus. A site has Hilbert space dimension at most $d_0$. The
+Hamiltonian $H=\sum_\lambda H_\lambda$ is fixed. Each Hermitian term has diameter at most $r\ge1$ and norm at most
+$J$, and each site meets at most $z_0$ terms. The inverse temperature $0<\beta<\infty$ is fixed. We set
+\[
+ K=\beta H,\qquad \sigma=e^{-K}/\tr e^{-K},\qquad
+ \alpha_t(A)=e^{\ii tK}Ae^{-\ii tK}.
+\]
+\end{ass}
+We discard scalar terms. Unused sites may have dimension one. A bounded number of spins can form one site, with the
+bath acting on the full site algebra. Alternatively one may take them as separate vertices at the same position, with
+a basis on each spin. With bounded multiplicity the same arguments count vertices in place of positions at a constant
+cost. In this convention $N$ remains the volume.
+
+\begin{defn}[Storage channel and environment]\label{channel}
+We write $\cN_{t,s}$ for the channel on states from $s$ to $t$, and $\cN_T=\cN_{T,0}$. An isometry
+$V_T:S\to S_T\otimes E$ realizes $\cN_T$ by tracing out $E$. We call $E$ the environment. It includes all purifying
+degrees of freedom of an initially mixed bath. A finite measurement on $E$ is a positive operator-valued measure
+(POVM) $\{M_z\}$ with $\sum_zM_z=I$. Its classical answer $Z$ defines the joint output
+\[
+ \omega_{RS_T Z}=\sum_z\tr_E\!\left[(I\otimes M_z)V_T\rho_{RS}V_T^\dagger\right]\otimes\ket z\bra z .
+\]
+Here and below identities on a reference are implicit. The reference $R$ is arbitrary and finite dimensional. The
+environmental support of a finite-dimensional channel can be restricted to the span of the matrix entries of its
+isometry over input and output. Measurements on this span extend to any larger dilation.
+\end{defn}
+
+\begin{ass}[Stationary Markov evolution]\label{markov}
+The completely positive trace-preserving propagators satisfy $\cN_{s,s}=\mathrm{id}$, compose at intermediate times, are absolutely continuous in each
+endpoint on compact intervals and satisfy the following equations almost everywhere.
+\[
+ \partial_t\cN_{t,s}=\cL_{t*}\cN_{t,s},\qquad
+ \partial_s\cN_{t,s}=-\cN_{t,s}\cL_{s*}.
+\]
+The locally integrable frozen generators $\cL_t$ in the Heisenberg picture generate unital
+completely positive semigroups and satisfy $\cL_{t*}\sigma=0$ almost everywhere. The star denotes trace duality.
+\end{ass}
+In particular $\cN_{t,s}(\sigma)=\sigma$ by the second equation. During the wait there is no intervention by the
+encoder or decoder. We allow any spatial range for the dynamics subject to the following bound.
+
+\subsection{Dissipation in every single-site direction}
+\begin{defn}[Norms and tests]\label{norms}
+We use the ordinary trace for the Schatten norms $\norm{X}_p=(\tr |X|^p)^{1/p}$, with $\norm{X}$ the operator norm.
+With $\tau=\sigma\otimes I_R/\dim R$, we set
+\[
+ (X,Y)_{\KMS}=\tr\sqrt\tau X^\dagger\sqrt\tau Y,\quad
+ \norm{X}_{\KMS}=\norm{\tau^{1/4}X\tau^{1/4}}_2,\quad
+ \norm{X}_\tau=\norm{X\sqrt\tau}_2 .
+\]
+The first norm uses the symmetric Kubo--Martin--Schwinger inner product. The last norm places the entire weight on
+the right. At each site take a Hermitian orthonormal basis for the trace inner product on matrices. We denote their
+combined list by $(A_j)_j$, extending each element by identities elsewhere. The sums over $j$ have no volume normalization.
+\end{defn}
+
+If $K=\sum_\lambda \lambda P_\lambda$ is the spectral resolution, write
+\[
+ A_x=\sum_{\lambda-\lambda'=x}P_\lambda A P_{\lambda'},\qquad
+ J_{j\ell}=\sum_x f_\ell(x)(A_j)_x,\qquad
+ \widehat J_{j\ell}= e^{K/4}J_{j\ell}e^{-K/4}.
+\]
+Thus $x$ is the dimensionless output energy minus the input energy. Equal gaps stay grouped. We use either row of the
+following display, with fixed $b_f>0$ and $c_f\ne0$.
+\begin{equation}\label{filters}
+\begin{array}{lll}
+& f_\ell(x)&\dd\nu(\ell)\\[2pt]
+\text{Time shifts}&\exp(-b_fx^2-x/4+\ii\ell x/\beta)&
+ \tfrac12{\bf1}_{[-1,1]}(\ell)\,\dd\ell\\
+\text{Frequency shifts}&c_f\sqrt{\gamma(\ell)}\exp[-b_f(x-\beta\ell)^2]&
+ \dd\ell\quad(\ell\in\mathbb R).
+\end{array}
+\end{equation}
+In the second row $\gamma$ is nonnegative, bounded above and bounded away from zero on $[-1,1]$, and the following
+form is finite. This interval condition suffices. Define
+\begin{equation}\label{form}
+ \cD(X)=\sum_j\int\!\!\int_{\mathbb R}
+ \norm{[\alpha_v(\widehat J_{j\ell}),X]}_{\KMS}^2
+ \frac{\dd v}{\cosh(2\pi v)}\,\dd\nu(\ell).
+\end{equation}
+The time-shift convention is that of \cite[Section 2]{private}. The frequency-shift row includes the Gaussian-filtered
+jumps of Chen, Kastoryano and Gily\'en \cite[Sections I--II]{ckg} for the corresponding choices of parameters and
+transition weight.
+
+\begin{ass}[Dissipation bound]\label{bath}
+At almost every time $t$ there is a probability law $\mu_t$ on the compact closure of the rotations
+$\{\alpha_v:v\in\mathbb R\}$ such that, with fixed $c_{\rm d}>0$, all system matrices satisfy
+\begin{equation}\label{diss}
+ -\Re (X,\cL_t X)_{\KMS}
+ \ \ge\ c_{\rm d}\int\cD(\cU X)\,\dd\mu_t(\cU).
+\end{equation}
+Here $\tau=\sigma$ on the system alone. The same filter parameters and dissipation constant apply throughout the family.
+\end{ass}
+
+\subsection{An example with all energy differences}
+The complete exact Davies--Metropolis dynamics \cite{davies} provides a concrete case of the assumptions for
+noncommuting interactions too. We give the calculation of \cite[Proposition 2.6 and Lemma~B.1]{private} to fix the
+time normalization.
+
+\begin{defn}[Complete exact bath]\label{exact}
+For a nonnegative rate function $a$, write
+\[
+ \cL_a(X)=\sum_{j,x}a(x)\left(B^\dagger X B-\tfrac12\{B^\dagger B,X\}\right),
+ \qquad B=(A_j)_x .
+\]
+The braces denote the anticommutator. The exact bath takes $a(x)=\kappa\min(1,e^{-x})$ for fixed $\kappa>0$,
+including $x=0$, with optional drift $\ii[H,X]$.
+\end{defn}
+
+\begin{prop}[Dissipation for the exact bath]\label{davies}
+Under Assumption~\textup{\ref{local}} the exact bath preserves $\sigma$ and satisfies Assumption~\textup{\ref{bath}} with the time
+shifts of \eqref{filters}, Haar probability on the closed rotation group and
+$c_{\rm d}=\kappa e^{-1/(32b_f)}$. The bound persists on adding any Gibbs-preserving Markov generator.
+\end{prop}
+\begin{proof}
+Write $G=\sqrt{\sigma}$. For the gap $x$, $GB=e^{-x/2}BG$, $B^\dagger=(A_j)_{-x}$ and $B^\dagger B$ commutes with
+$G$. Pairing opposite gaps shows that $\cL_a$ preserves $\sigma$ for every $a(x)=e^{-x}a(-x)$, since
+$B\sigma B^\dagger=e^x\sigma BB^\dagger$. The drift preserves the state and contributes zero real part.
+
+Move a rotation from $X$ to the other factor of each commutator in \eqref{form} by invariance of the norm. Distinct
+gaps define distinct characters on the closed group, since they already differ on the dense one-parameter group. Haar
+averaging thus deletes cross terms between distinct gaps. The tilt in $\widehat J$ cancels $e^{-x/4}$. The remaining
+phases have modulus one, the label measure has mass one and the integral of $1/\cosh(2\pi v)$ is $1/2$. Consequently
+for $q(x)=e^{-2b_fx^2-x/2}$,
+\[
+ \int\cD(\cU X)\,\dd\mu_{\rm H}(\cU)
+ =\tfrac12\sum_{j,x} e^{-2b_fx^2}\norm{[B,X]}_{\KMS}^2
+ =-\Re(X,\cL_q X)_{\KMS}.
+\]
+For the second equality, cycling the trace gives
+\begin{align*}
+ \norm{BX}_{\KMS}^2&=e^{-x/2}(X,B^\dagger B X)_{\KMS},\\
+ \norm{XB}_{\KMS}^2&=e^{x/2}(X,XBB^\dagger)_{\KMS},\\
+ (BX,XB)_{\KMS}&=e^{-x/2}(X,B^\dagger X B)_{\KMS}.
+\end{align*}
+Reverse $x$ in the second sum. All three terms now use the same rate $q(x)$.
+
+The difference rates $a-c_{\rm d} q$ are nonnegative because
+$-2b_f x^2+|x|/2\le1/(32b_f)$. They obey the same opposite-gap identity. Finally any unital completely positive map
+$P$ preserving $\sigma$ in the dual is contractive for $\norm{X G}_2$ by Schwarz and stationarity, and for
+$\norm{G X}_2$ by adjunction of the argument. Interpolate on Hilbert--Schmidt space using
+\[
+ Y\longmapsto\sigma^{z/2}P(\sigma^{-z/2}Y\sigma^{-(1-z)/2})\sigma^{(1-z)/2},
+ \qquad 0\le\Re z\le1 .
+\]
+Imaginary powers are unitary, so scalar three lines at $1/2$ gives KMS contraction. Differentiating the squared norm
+of a stationary semigroup at zero shows that the difference generator and any further stationary generator contribute
+nonnegative dissipation. This proves \eqref{diss}.
+\end{proof}
+
+\subsection{Information, accuracy and secrecy}
+\begin{defn}[Information measures]\label{info}
+Logarithms are natural. For a state $\rho$ the entropy is \mbox{$H(A)=-\tr\rho_A\log\rho_A$}, with $H(A\mid B)=H(AB)-H(B)$ and
+$I(A:B\mid C)=H(A\mid C)-H(A\mid BC)$. We omit a trivial conditioning register. For classical $C$ this is the mean of
+the mutual informations in the conditional states. We write $D(\rho\Vert\eta)=\tr\rho(\log\rho-\log\eta)$ on nested
+supports, and $+\infty$ otherwise. The binary entropy is $h_2(p)=-p\log p-(1-p)\log(1-p)$. Zero terms are interpreted
+by continuity. We set $u=1+\log(1+T)$. For a classical register $M$ and the environment $E$ of
+Definition~\textup{\ref{channel}}, $I(M:S_T)-I(M:E)$ is the private information of the input ensemble. For a pure input, the
+coherent information is $I(R\rangle S_T)=\tfrac12[I(R:S_T)-I(R:E)]$.
+\end{defn}
+
+\begin{defn}[Codes for the channel]\label{scores}
+A classical encoder prepares a state for each of $2^k$ equally likely messages $M$. A decoder acts on $S_T$ and has
+block error $p_e$. The message is $\eps$-secret if
+\[
+ \tfrac12\norm{\omega_{ME}-2^{-k}I_M\otimes\omega_E}_1\le\eps.
+\]
+In one-use lifetime statements we take $p_e$ and $\eps$ at most $1/16$ each.
+
+For $k$ qubits let $q=2^k$ and $\Phi_q$ denote the projector onto $q^{-1/2}\sum_{a=1}^q\ket a\ket a$. The recovered
+entanglement fidelity of encoder $\cE$ and decoder $\cR$ is
+\[
+ F=\tr\big[\Phi_q(\id\otimes\cR\cN_T\cE)(\Phi_q)\big].
+\]
+We require $F\ge q^{-1}+\delta$ for a fixed $\delta>0$. Both channels may be global and depend on $T$. 
+\end{defn}
+
+\begin{defn}[Approximation and doubling]\label{distance}
+For states $\alpha,\eta$ write $v(\alpha,\eta)=\tfrac12\norm{\alpha-\eta}_1$,
+$\Fid(\alpha,\eta)=\norm{\sqrt\alpha\sqrt\eta}_1$ and
+$\ddist(\alpha,\eta)=\sqrt{1-\Fid(\alpha,\eta)^2}$. We write
+\[
+ f_j(A:B)_\alpha=\min_{\eta\colon\,\mathrm{SN}(\eta)\le j}\ddist(\alpha_{AB},\eta)^2 .
+\]
+Schmidt number at most $j$ means a mixture of vectors of Schmidt rank at most $j$. In particular $j=1$ means
+separable. For a matrix $W$, $\ket W=\sum_{ab}W_{ab}\ket a\ket{\bar b}$ uses primed conjugate spaces for the column
+indices. We double a state $\rho$ by the unit vector $\ket{\rho^{1/2+\ii t}}$. A positive-real-part power is zero on
+the kernel. The live, or unprimed, marginal is always $\rho$.
+\end{defn}
+
+\begin{defn}[Formation and cost]\label{formdef}
+For a bipartite density $\xi_{AB}$ let $\EF(\xi)$ be the minimum mean entropy of $A$ over finite pure ensembles for
+$\xi$. The entanglement cost in nats is
+\[
+ \EC(\xi)=\lim_{n\to\infty}\frac{\EF(\xi^{\otimes n})}{n}
+         =\inf_{n\ge1}\frac{\EF(\xi^{\otimes n})}{n}.
+\]
+We use the regularized formula throughout. Product ensembles give subadditivity and hence the equality. For several
+pairs the two parties hold the two entire lists.
+\end{defn}
+We use the continuity bound
+$\omega_d(t)=2t\log d+(1+t)h_2(t/(1+t))$ for $0\le t\le1$.
+
+\subsection{Shells, panels and the three cuts}
+A superscript $+a$ denotes the closed lattice neighbourhood of radius $a$.
+The reference is at infinite distance from the lattice. The physical
+partition is the same in both spatial arguments.
+ 
+\begin{defn}[Pieces at resolution $h$]\label{pieces}
+Take a sufficiently large integer $h$ and set
+\[
+ w=\lceil c_0\hx\rceil,\quad
+ p=2\left\lceil C_0(1+w)^D/2\right\rceil,\quad s=1/p,\quad m=p/2,\quad W_{\rm p}=100w.
+\]
+Choose $C_0$ sufficiently large in terms of local bounds and then $c_0$ sufficiently large. We use the partition of
+\cite[Definitions 6.2 and J.1]{private}. For $h<L$ split each axis into $\lfloor L/h\rfloor$ intervals of lengths
+differing by at most one. Mark the first $W_{\rm p}$ sites of each. The union of marked coordinate bands is the wall. Reserve
+the wall sites with a marked coordinate and another coordinate within $W_{\rm p}$ of a mark. The remaining rectangular parts
+of the wall, split by bands and transverse intervals, are panels. Inside each complementary rectangle (room), the
+sites of integer depth $jW_{\rm p}$ through $(j+1)W_{\rm p}-1$ from its faces form shell $j$, starting at depth zero.
+\[
+ \calA=\{\text{even shells}\},\quad
+ \calB=\{\text{odd shells and panels}\},\quad
+ A=\bigcup\calA,\quad B=\bigcup\calB,\quad C_* = S\setminus(AB).
+\]
+For $h\ge L\ge1000w$, instead divide one axis into $2\lfloor L/(2W_{\rm p})\rfloor$ balanced intervals, forming alternating
+parallel slabs of widths $W_{\rm p}$ to $2W_{\rm p}$, with empty reserve. The parameter $h$ stays unchanged. For $L<1000w$ in this
+regime we use a separate whole-system estimate.
+\end{defn}
+
+\begin{defn}[Tests and cuts]\label{cuts}
+A piece $X\in\calA\cup\calB$ has patch $P=X^{+15w}$. For any $\rho$ on $RS$ and region $Q$ define
+\begin{align}
+ g_s(Q)&=\sum_{j:\,\mathrm{site}(j)\in Q}
+ \norm{A_j\rho^s-\rho^s e^{sK}A_j e^{-sK}}_p^2,\qquad
+ g_X=g_s(X^{+C_6 w\hx}).\label{tests}
+\end{align}
+The four nested regions and three intervening rings are
+\[
+ J_i=X^{+2iw}\ (1\le i\le4),\quad Y_i=J_{i+1}\setminus J_i,\quad
+ U_i=J_{i+1}^c(J_{i+1}^c)'\ (1\le i\le3).
+\]
+Complements include $R$. In the doubled vector of Definition~\textup{\ref{distance}}, with $t$ uniform on $[-1,1]$,~put
+\begin{align}
+ \delta_i(t)&=I(J_iJ_i':U_i\mid Y_i),\qquad
+ \bar\delta=\EE_t\sum_{i=1}^3\delta_i(t),\label{deltas}\\
+ \cl_h(X)&=\min_{1\le j\le\dim X}\big\{f_j(X:Y_1)_\rho+
+                               \sqrt{1+j}\,\bar\delta^{1/4}\big\}.\label{test}
+\end{align}
+Here $\dim X$ denotes Hilbert space dimension and $|X|$ counts sites. The same cuts can be used around any region $X$.
+\end{defn}
+
+\begin{defn}[Neighbourhoods for the matrix estimate]\label{hyp}
+Write $\ell=\log(2+h)$. In $D\ge3$ let $k_0=\lceil C_3p\ell\rceil$,
+$W=100k_0w$ and $\widehat g_X=g_s(X^{+C_7 W\ell})$.
+The constants $C_3,C_7$ are fixed in Sections~\ref{sec:logrec} and
+\ref{sec:broad}. We use
+\[
+ (\mathfrak g_X,b_D)=
+ \begin{cases}
+ (g_X,4),&D=2,\\
+ (\widehat g_X,2D+6),&D\ge3 .
+ \end{cases}
+\]
+Only the set of tested sites changes. The rings and the physical width
+$W_{\rm p}=100w$ stay fixed.
+\end{defn}
+Table~\textup{\ref{notation}} collects the notation of this section.
+
+\begin{table}[ht]
+\centering\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lp{9.4cm}r@{}}
+\toprule Symbol & Meaning & Source\\\midrule
+$S,R,E,Z$ & System, reference, purified environment and classical answer & \ref{channel}\\
+$K,\sigma$ & Dimensionless Hamiltonian and Gibbs density & Assumption~\textup{\ref{local}}\\
+$u,k$ & $1+\log(1+T)$ and message length in bits or qubits & \ref{info}, \ref{scores}\\
+$v,\ddist,f_j$ & Trace distance, purified distance, squared distance to Schmidt number at most $j$ & \ref{distance}\\
+$h,w,p,s$ & Resolution, width, Schatten exponent and reciprocal power & \ref{pieces}\\
+$A,B,C_*$ & Two unions of pieces and the reserve & \ref{pieces}\\
+$P,J_i,Y_i,U_i$ & Patch, enlarged core, ring and doubled exterior & \ref{cuts}\\
+$g_X,\bar\delta$ & Local test sum and mean sum over the three cuts & \ref{cuts}\\
+$W,\mathfrak g_X,b_D$ & Larger buffer, dimension-$D$ test sum and log power & \ref{hyp}\\
+\bottomrule
+\end{tabular}
+\caption{Notation for the lattice estimates. Letters in the information lemmas denote abstract registers until the cuts are substituted.}\label{notation}
+\end{table}

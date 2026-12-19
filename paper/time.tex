@@ -1,0 +1,142 @@
+\section[One measurement for all inputs]{One bath measurement works for every input}\label{time}
+We now pass from a local estimate on an arbitrary state to a channel estimate. We separate the physical rotation used
+to find a state with small tests, the choice of a purification for that state, and the final measurement on the
+specified environment. This is the implication of \mbox{\cite[Proposition~J.2]{private}}, with the scale choices made explicit.
+
+\begin{lem}[Production at one instant, {\cite[Proposition 4.7 and Lemma D.1]{private}}]\label{production}
+Under Assumptions~\textup{\ref{local}}--\textup{\ref{bath}}, for any joint input, $T>0$ and sufficiently large even $p$ with $s=1/p$,
+there exist $t_*\in[0,T]$ and a system rotation $\cU$ in the closed group such that
+\begin{equation}\label{produced}
+ \rho=\cU\cN_{t_*,0}(\rho_{RS}),\qquad
+ g_s(S)\le C(1+p)^C N T^{-2s}.
+\end{equation}
+The system channel $\cN_{T,t_*}\cU^{-1}$ takes $\rho$ to the actual joint output.
+\end{lem}
+\begin{proof}
+Apply the cited production estimate with the two rows of \eqref{filters} as alternatives. The joint stationary weight
+there is $\sigma\otimes I_R/\dim R$. Expansion in reference matrix units extends \eqref{diss} with the very same law
+to every joint matrix, since both sides are sums of the scalar matrix-coefficient forms divided by $\dim R$. Thus the
+constants of the cited lemma are independent of this dimension. Its short-power bound is \eqref{produced}, including
+singular inputs by continuity. A closed-group rotation is unitary conjugation by compactness. Composition proves
+the~last~assertion.
+\end{proof}
+
+\begin{lem}[Combining the pieces]\label{assembly}
+Consider a partition $A,B,C_*$ into two unions of pieces and a reserve. For pieces of $A$ require that their regions
+$XY$ in Definition~\textup{\ref{costs}} be disjoint. In~a~common doubled vector measure these pieces on their primed regions
+and retain all answers as $Z$. Then
+\begin{equation}\label{assemblyeq}
+\begin{split}
+ I(R:S\mid Z)\le{}&2|C_*|\log d_0+
+ \sum_{X\in\calA}\big[I(X:FF'\mid Z_X)+I(Z_X:FF'\mid XY)\big]\\
+ &+ I(R:B\mid A C_*).
+\end{split}
+\end{equation}
+If the $Y$ of every $B$-piece lies in $AC_*$, the last term is at most $\sum_{X\in\calB} I(X:F\mid Y)$.
+\end{lem}
+\begin{proof}
+Use the identity $I(R:S\mid Z)=I(R:S)-I(R:Z)+I(R:Z\mid S)$. Expand $I(R:S)$ in the order $A,C_*,B$. The reserve costs
+at most twice its log dimension and $I(R:A)-I(R:Z)\le I(R:A\mid Z)$.
+
+Order the measured pieces. In the chain rule for $I(R:Z\mid S)$ the term for $Z_X$ is bounded by $I(Z_X:FF'\mid XY)$.
+Indeed all previous answers can be obtained from $F'$. Retain $F$, make those measurements on $F'$, then move the
+previous answers and $F\setminus R$ into the conditioning system. For $I(R:A\mid Z)$ each summand is bounded by
+$I(X:FF'\mid Z_X)$ by producing all other answers from $F'$, retaining $R$ and previous live pieces, then moving all
+except $R$ to the middle. Operations on disjoint primed factors give exactly the marginals used here. For $B$ take
+the chain rule in any order. Starting with $I(X:F\mid Y)$ move $AC_*\setminus Y$ and previous $B$-pieces to the
+middle and discard later pieces. This proves the assertion.
+\end{proof}
+
+This step explains why the private estimate does not extend to public
+messages. With no record the first-family term would require control of
+$I(R:A)$. The local argument bounds $I(X:FF'\mid Z_X)$, whereas
+$I(X:FF')$ can include a classical bit shared by every piece.
+A measurement can reveal that bit and leave little conditional information.
+
+\begin{lem}[Uniform choice, {\cite[Lemmas 7.2--7.3]{private}}]\label{uniform}
+Suppose for every purified input the joint output has some classical extension with finite label and conditional
+mutual information at most $b_0>0$. Then one finite POVM on any specified environment works for all joint inputs with
+bound $2b_0$.
+\end{lem}
+\begin{proof}
+For a purified input the joint output together with the environment is pure. Measuring that purifier can realize its
+given ensemble of conditional states by \lref{ensemble} and grouping. For fixed POVM $M$ let $f_M(p)$ be the
+conditional mutual information for the canonical purification of system density $p$. It is continuous including on
+the boundary. To see concavity, purify $\sum_i a_i p_i$ as $\sum_i\sqrt{a_i}\ket i\ket{\sqrt{p_i}}$ with flag on the
+reference. This differs only by an isometry on the reference support. Dephasing the flag cannot increase conditional
+mutual information. The resulting value is the mean $\sum_i a_i f_M(p_i)$ plus a nonnegative term for the flag.
+
+Select a finite subcover of the open sets $f_M<2b_0$. The downward closure of the vectors of these finitely many
+values is convex by concavity, and closed by compactness of the domain. It excludes the vector with all coordinates
+$2b_0$. Strict separation gives nonnegative weights by downward closure. Normalize them to sum to one. Choosing the
+corresponding measurement randomly and keeping its index as part of the answer gives exactly the weighted mean,
+bounded by $2b_0$ everywhere. Any extension of $p$ is obtained by a channel on its purifying reference, so data
+processing gives the joint-input assertion.
+\end{proof}
+
+\begin{lem}[Whole system]\label{whole}
+With $s_0>0$ a sufficiently small fixed reciprocal even integer, there are constants $a,C,c>0$ such that under
+Assumptions~\textup{\ref{local}}--\textup{\ref{bath}},
+\begin{equation}\label{wholesystem}
+ I(R:S_T)\le C(1+L)^a e^{C s_0 L^{D-1}}T^{-s_0/2}.
+\end{equation}
+In particular for $u\ge C'(1+L)^{D-1}$ with sufficiently large $C'$ the bound is at most $C e^{-cu}$.
+\end{lem}
+\begin{proof}
+Use \lref{production} and order the whole sample by successive coordinate slices. Terms crossing a prefix meet a
+bounded number of layers of the current slice or the periodic seam, including when a slice is partly traversed. Their
+norm sum is $O(L^{D-1})$. Apply \lref{exchange} and the product case of \pref{gibbs}. The distance to a product is
+bounded by $C(1+L)^C e^{Cs_0 L^{D-1}}T^{-s_0}$. Conditional entropy continuity on the lattice alone, using
+$\omega_d(v)\le C(1+\log d)\sqrt v$, bounds the mutual information. The remaining system channel cannot increase it.
+Absorption of the polynomial and boundary exponential gives the~final~assertion.
+\end{proof}
+
+\begin{prop}[Local to global]\label{implication}
+Suppose at the scales of Definition~\textup{\ref{pieces}} that for all~joint~states
+\begin{equation}\label{localgoal}
+ \EE_t\inf_{Z_X}\cost
+ \le h^{-D-4}+Ch^a\exp\!\big(Cs h^{D-2}\ell^{b_D}\big)\mathfrak g_X^\theta
+\end{equation}
+for some fixed $a>0$, $0<\theta\le1$, with measurements on $(XY)'$.
+\par\Needspace{8\baselineskip}Under Assumptions~\textup{\ref{local}}--\textup{\ref{bath}}, for $T\ge1$ whenever the partition is used, one
+finite POVM chosen before the input gives, for every joint input,
+\begin{equation}\label{trade}
+ I(R:S_T\mid Z)\le C |C_*|+CN\left[h^{-D-4}+
+ h^{a'} e^{Cs h^{D-2}\ell^{b_D}}T^{-2s\theta}\right].
+\end{equation}
+The exponent $a'$ depends
+only on $a,\theta$, the fixed dimension and the overlap bound.
+\end{prop}
+\begin{proof}
+Take the state of \lref{production}. The independent parameter $t$ now changes its purification alone. Measurability
+as in \pref{direct} and averaging the sum give one $t$ and one choice of finite measurements within total error
+$Nh^{-D-4}$ of the summed mean bound. Retain just the first family's answers. By \lref{separation} the hypotheses of
+\lref{assembly} hold. 
+
+There are at most $N$ pieces. Each site occurs in at most $Ch^C$ test sets, by counting one distinct core site in the
+enlargement radius for each occurrence. Thus H\"older's inequality and \eqref{produced} give
+$\sum_X \mathfrak g_X^\theta\le N^{1-\theta}(\sum_X \mathfrak g_X)^\theta\le CN h^C T^{-2s\theta}$.
+Send the live system through the remaining channel of \lref{production}, preserving the answer. This gives an
+extension of the correct output. Lemma~\textup{\ref{uniform}} yields the claimed common measurement.
+\end{proof}
+
+\begin{proof}[Proof of \thref{law} in the plane, and of its information clauses]
+Corollary~\ref{directplane} gives \eqref{localgoal} with $b_2=4$
+and $\theta=1/72$. Apply \pref{implication}. For large $u$ take
+$h=\lfloor\exp(c_1 u^{1/4})\rfloor$. For sufficiently small $c_1$,
+$C\ell^4\le\theta\log T$. Since $s^{-1}=O(\ell^2)$, the quantity
+$s\theta\log T$ exceeds $(a'+7)\log h$ for large $u$.
+The bracket in \eqref{trade} is at most $Ch^{-6}$.
+The reserve fraction is $O(w^2/h^2)$ for $h<L$ and zero for
+$h\ge L\ge1000w$. Absorb the polynomial in $w$ into the exponential.
+For $L<1000w$ in the latter scale regime, $u$ dominates $L$,
+so \lref{whole} with constant answer suffices. Dimension covers bounded $u$.
+
+For either dimension regime, data processing and the chain rule give
+\begin{align*}
+ I(R:S_T)-I(R:E)&\le I(R:S_T)-I(R:Z)\\
+ &=I(R:S_T\mid Z)-I(R:Z\mid S_T)\le I(R:S_T\mid Z).
+\end{align*}
+Take a classical reference for private information. For a pure joint input
+the left side is twice the coherent information.
+\end{proof}
