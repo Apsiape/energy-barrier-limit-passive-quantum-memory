@@ -1,6 +1,6 @@
 # The energy-barrier scale limits passive quantum memory for every local Hamiltonian
 
-*One bath measurement bounds private information per site in dimensions $D\ge2$*
+*One bath measurement bounds private information per site in dimensions D ≥ 2*
 
 Seth Douglas ([ORCID 0009-0007-4708-3252](https://orcid.org/0009-0007-4708-3252)) and Nidhal Mghirbi ([ORCID 0009-0005-6534-1118](https://orcid.org/0009-0005-6534-1118)).
 
