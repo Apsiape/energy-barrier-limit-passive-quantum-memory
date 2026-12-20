@@ -3,7 +3,7 @@
 \noindent Lean~4 proves Theorems~\ref{law} and~\ref{higher} for finite-dimensional environments under
 Assumptions~\mbox{\ref{local}--\ref{bath}}, Definitions~\mbox{\ref{channel}--\ref{formdef}} and the constants of
 Table~\ref{constants}, Theorem~\ref{static} under Assumption~\ref{local}, and Theorems~\ref{costbound}
-and~\ref{onecopy} for all finite registers. The table also lists two auxiliary checks. The comparator targets are
+and~\ref{onecopy} for all finite registers. The table below also lists two auxiliary checks. The comparator targets are
 Theorems~\ref{law}, \ref{higher}, \ref{costbound} and~\ref{onecopy} and the two auxiliary checks, all stated in
 \texttt{lean/Statements.lean}. Theorem~\ref{static} is stated with definitions from the proof modules; it is audited
 and replayed as a dependency of Theorem~\ref{law}. The formalization excludes Propositions~\ref{davies}
@@ -25,8 +25,9 @@ dilation one finite measurement of $E$ serves every reference and input, with th
 \addlinespace[.6em]
 Theorem~\ref{higher}
 & \texttt{Barrier.TheoremB}
-& \raggedright\arraybackslash The same class. The secret test, with average block error and secrecy at most $1/16$,
-and for each $\delta>0$ the Bell test imply the cutoffs \eqref{eq:cut46}. Encoder and decoder may depend on $T$.\\
+& \raggedright\arraybackslash The same class. Either test implies the lifetime bounds \eqref{eq:cut46}: the secret
+test with average block error and secrecy at most $1/16$ each, and the entanglement-fidelity test for each fixed
+$\delta>0$. Encoder and decoder may depend on $T$.\\
 \addlinespace[.6em]
 Theorem~\ref{static}
 & \texttt{Barrier.TheoremC}
@@ -37,7 +38,7 @@ reference is carried by non-interacting sites outside the lattice regions.\\
 \addlinespace[.6em]
 Theorem~\ref{costbound}
 & \texttt{Barrier.TheoremD}
-& \raggedright\arraybackslash All finite registers and states, with absolute constants.\\
+& \raggedright\arraybackslash Both bounds on $\EC$, for all finite registers and states, with absolute constants.\\
 \addlinespace[.6em]
 Theorem~\ref{onecopy}
 & \texttt{Barrier.TheoremE}
@@ -52,7 +53,7 @@ commutator norms.\\
 Example
 & \texttt{Barrier.Nonvacuity}
 & \raggedright\arraybackslash For every $D\ge2$, $L\ge1$, $\beta>0$ and positive time-filter width, one qubit under depolarizing
-noise meets all hypotheses of Theorems~\ref{law} and~\ref{higher}, evolves at every positive time and passes the Bell
+noise meets all hypotheses of Theorems~\ref{law} and~\ref{higher}, evolves at every positive time and passes the entanglement-fidelity
 test at $T=0$.\\
 \bottomrule
 \end{tabular}
@@ -117,7 +118,7 @@ lean-toolchain   leanprover/lean4:v4.35.0
 Lean commit      eb6cafb7290e8bd5f2937522d8d804f58f02bafc
 mathlib          56a005855ea17e0b0958f73ec801ae140b0a1679
 SHA-256 of lean/SHA256SUMS
-8295f19eb2a7215d7d3aee9f25a405d4120d2b4901689d560d7846824f1cf340
+ede20f13995d0813f7d78f6c1f361ee2c71826c0fc813fa840c2df9cc8c41467
 \end{verbatim}
 
 \par\Needspace{12\baselineskip}

@@ -1,7 +1,7 @@
 # Lean proofs for the energy-barrier limit on passive quantum memory
 
 Lean 4 proofs of Theorems A–E of *The energy-barrier scale limits passive quantum memory for every local
-Hamiltonian* (Seth Douglas and Nidhal Mghirbi), version 1.1.0, archived at
+Hamiltonian* (Seth Douglas and Nidhal Mghirbi), version 1.2.0, archived at
 [doi:10.5281/zenodo.25401693](https://doi.org/10.5281/zenodo.25401693). Section and equation numbers refer to that
 version.
 
@@ -30,12 +30,12 @@ fresh copy with an empty home directory and cache.
 | Result | Checked declaration | Scope |
 |---|---|---|
 | Theorem A | `Barrier.TheoremA` | Boxes and tori in every dimension D ≥ 2 under Assumptions 1–3 with either filter, every waiting time T ≥ 0 and every finite-dimensional dilation. The constants depend only on the microscopic bounds and the bath. For each T and dilation one finite measurement of the environment serves every reference and input. All three bounds of (7)–(8). |
-| Theorem B | `Barrier.TheoremB` | The same class. The secret test (average block error and secrecy at most 1/16) and, for each δ > 0, the Bell test imply the cutoffs (9). Encoder and decoder may depend on T. |
+| Theorem B | `Barrier.TheoremB` | The same class. Either test implies the lifetime bounds (9): the secret test (average block error and secrecy at most 1/16 each) and, for each fixed δ > 0, the entanglement-fidelity test. Encoder and decoder may depend on T. |
 | Theorem C | `Barrier.TheoremC` | Boxes and tori in every dimension D ≥ 2 under Assumption 1. Both inequalities of (11), hence (10), for all large h, every piece of Definition 2.9, every site test basis and every joint state. The thresholds for C₀ and c₀ depend only on the microscopic bounds. The reference is carried by non-interacting sites outside the lattice regions. Stated in `Barrier/LocalConclusion.lean`; not a comparator target (see below). |
-| Theorem D | `Barrier.TheoremD` | The formation and cost bounds (12)–(13) for all finite registers and states, with absolute constants. |
+| Theorem D | `Barrier.TheoremD` | The two entanglement-cost bounds (12)–(13) for all finite registers and states, with absolute constants. |
 | Theorem E | `Barrier.TheoremE` | The one-copy measurement bound (14) for all finite registers and pure states; the minimum over finite measurements is attained. |
 | Normalization | `Barrier.Nontriviality` | At zero Hamiltonian the time-filter form is finite and equals half the sum of squared KMS commutator norms. |
-| Example | `Barrier.Nonvacuity` | For every D ≥ 2, side length, temperature and positive time-filter width, one qubit under depolarizing noise satisfies all hypotheses of A and B, evolves at every positive time and passes the Bell test at T = 0. |
+| Example | `Barrier.Nonvacuity` | For every D ≥ 2, side length, temperature and positive time-filter width, one qubit under depolarizing noise satisfies all hypotheses of A and B, evolves at every positive time and passes the entanglement-fidelity test at T = 0. |
 
 The definitions of A, B, D and E and of the two checks are in [Statements.lean](Statements.lean), which imports only
 Mathlib; these six are the comparator targets. Theorem C is stated with definitions from the proof modules and is used
@@ -74,7 +74,7 @@ These are the SHA-256 digests of the binaries used here.
 | `leanchecker` | `12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6` |
 
 The `evidence/` directory holds the axiom report, the export digest and the Lean and Nanoda replay logs of the same
-build.
+build. Install paths in `evidence/toolchain.log` are written relative to `$ELAN_HOME`.
 
 ## Sources
 

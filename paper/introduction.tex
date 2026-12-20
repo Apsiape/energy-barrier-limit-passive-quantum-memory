@@ -9,8 +9,8 @@ In a three-dimensional cube of side $L$ we prove that the logarithm of
 the lifetime of even one qubit is at most linear in $L$ up to logarithmic
 factors. This ceiling applies to every bounded finite-range Hamiltonian,
 including noncommuting interactions, at fixed positive temperature under
-Gibbs-preserving Markov dynamics with uniform dissipation in every
-single-site direction. The complete exact Davies--Metropolis bath is
+Gibbs-preserving Markov dynamics, not necessarily in detailed balance, with uniform dissipation in every
+single-site direction. The complete exact Davies--Metropolis bath, the Davies generator with Metropolis rates and all single-site jump operators, is
 one example (\pref{davies}). Both the encoder and the decoder may act
 on the entire system.
 
@@ -28,8 +28,8 @@ logarithms \cite[Theorems B and 11.1]{private}. In this sense private
 information lives one dimension lower than public information. Our
 bound concerns what remains after one measurement of the purified bath.
 It does not bound the lifetime of public classical data at the private scale.
-For commuting interactions and their sufficiently small perturbations this separation was proved in
-\cite[Theorems A and F and Corollary 3.1]{private}, with the cutoff $u\le C_\delta L^{D-2}$ and no
+In dimensions $D\ge3$, for commuting interactions and their sufficiently small perturbations, this separation was proved in
+\cite[Theorems A and F and Corollary 3.1]{private}, with the lifetime bound $1+\log(1+T)\le C_\delta L^{D-2}$ and no
 logarithmic factors. Here neither commutation nor smallness is assumed.
 
 \subsection{One measurement works for all encodings}
@@ -50,9 +50,9 @@ requires $u\le C_\delta\log^4(2+N/k)$.
 In dimensions $D\ge3$ even one secret bit or qubit requires
 $u\le C_\delta L^{D-2}\log^{2D+6}(2+L)$ (\thref{higher}).
 At fixed positive storage rate the lifetime is bounded independently of size. For ordinary and hence secret
-messages this was already known for every interaction, with a cutoff polynomial in $N/k$
-\cite[Corollary~3.1 and Theorem~D]{private}. Here the cutoffs are $\log^4(2+N/k)$ in the plane and $L^{D-2}$
-up to logarithms above it, they come from one classical bath record, and they also cover the joint Bell test.
+messages this was already known for every interaction, with a bound on $T$ polynomial in $N/k$
+\cite[Corollary~3.1 and Theorem~D]{private}. Here the bounds on $u$ are $\log^4(2+N/k)$ in the plane and $L^{D-2}$
+up to logarithms above it, they come from one classical bath record, and they also cover the entanglement-fidelity test.
 Table~\textup{\ref{landscape}} compares these bounds with earlier storage limits.
 
 \begin{figure}[ht]
@@ -94,18 +94,18 @@ uses one copy even though the cost is defined through many copies.
 \centering\small
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.9cm}@{}}
 \toprule Setting & Conclusion & Source\\\midrule
-Planar local stabilizers & Constant energy barrier for a logical error & Bravyi--Terhal \mbox{\cite[Theorem~2]{bt}}\\\addlinespace[4pt]
-Planar commuting qubits & Joint Bell lifetime ${aT=O_\delta((N/k)\log(2+N/k))}$ & Wang \mbox{\cite[Theorem~11.1]{wang}}\\\addlinespace[4pt]
-Planar general interactions & Polynomial cutoff for one qubit & Earlier work \mbox{\cite[Theorem~D]{plane}}\\\addlinespace[4pt]
-Commuting, $D=3$ & Joint Bell cutoff $u=O_\delta(L)$ & Wang \cite[Theorem~10.1 and Proposition~9.5]{wang}\\\addlinespace[3pt]
+2D local stabilizers & Constant energy barrier for a logical error & Bravyi--Terhal \mbox{\cite[Theorem~2]{bt}}\\\addlinespace[4pt]
+2D commuting qubits & Entanglement-fidelity lifetime ${aT=O_\delta((N/k)\log(2+N/k))}$ & Wang \mbox{\cite[Theorem~11.1]{wang}}\\\addlinespace[4pt]
+2D general interactions & Polynomial lifetime bound for one qubit & Earlier work \mbox{\cite[Theorem~D]{plane}}\\\addlinespace[4pt]
+Commuting, $D=3$ & Entanglement-fidelity lifetime bound $u=O_\delta(L)$ & Wang \cite[Theorem~10.1 and Proposition~9.5]{wang}\\\addlinespace[3pt]
 Stabilizers, $D\ge3$ & Specified Pauli dynamics and encodings, $\log T=O(L^{D-2})$ & Yuan \cite[Theorem~73]{yuan}, Wang \cite[Theorem~23]{wanglife}\\\addlinespace[3pt]
 Commuting or weakly perturbed, $D\ge3$ & Classical outcome, density $O(u^{-2/(D-2)})$ & Earlier work \cite[Theorems~A and~F]{private}\\\addlinespace[3pt]
 General, $D\ge2$ & Quantum register, density $O(u^{-2/(D-1)})$ & Earlier work \cite[Theorem~D]{private}\\\addlinespace[3pt]
-General planar interactions & Classical outcome, density $O(\exp(-cu^{1/4}))$ & This paper, \thref{law}\\\addlinespace[3pt]
+General 2D interactions & Classical outcome, density $O(\exp(-cu^{1/4}))$ & This paper, \thref{law}\\\addlinespace[3pt]
 General, $D\ge3$ & Classical outcome, density $O(u^{-2/(D-2)})$ up to logs & This paper, \thref{law}\\
 \bottomrule
 \end{tabular}
-\caption{Storage limits under the dynamics of each source. Density is conditional mutual information per site. The planar Bell estimate holds at fixed thickness, and $a$ denotes Wang's dissipation strength.}\label{landscape}
+\caption{Storage limits under the dynamics of each source. Density is conditional mutual information per site. The planar entanglement-fidelity estimate holds at fixed thickness, and $a$ denotes Wang's dissipation strength.}\label{landscape}
 \end{table}
 
 \subsection{What the storage test changes}
@@ -115,6 +115,28 @@ for commuting projector codes and explain the difficulty of splitting it into lo
 Poulin \cite[Noise model]{lp} study a bounded-energy error sequence under local topological order. A barrier concerns
 a path between states of a code. The question in Figure~\textup{\ref{experiment}} ranges over encodings anywhere in the
 Hilbert space.
+
+For specific self-correcting candidates the barrier controls the time scales of Davies dynamics. For the
+two-dimensional toric code the largest relaxation time under the specified Davies dynamics is bounded uniformly in
+the system size \cite{afh}. Below a critical temperature, dressed logical operators of the four-dimensional toric code
+have relaxation times at least exponential in $L$, and their bound keeps the average input-state fidelity high for
+times exponential in $L$ \cite{ahhh}. See \cite{dklp} for the toric code as a memory and \cite{brown} for a review.
+
+For local commuting Pauli Hamiltonians with the single-qubit Davies couplings of \cite{temme} and a size-independent
+positive minimum transition rate at fixed temperature, the mixing time is at most $O(N^2e^{2\beta\bar\varepsilon})$,
+where $\bar\varepsilon$ is a generalized energy barrier that is at least the usual one \cite{temme}. For cyclic quantum
+doubles in two dimensions the corresponding bound has a barrier independent of the system size \cite{klt}. Chesi,
+Loss, Bravyi and Terhal give thermodynamic stability criteria for stabilizer and subsystem codes \cite{clbt}.
+
+In three dimensions the cubic code has a barrier of order $\log L$ \cite{bh11}. On lattice sizes where it encodes a
+bounded number of qubits, for fixed $0<a<1$ its memory time is at least of order $L^{ac\beta-3}$ for
+$L\le e^{(1-a)\beta/3}$, with a constant $c>0$ from the source \cite{bh13}. A welded code has a barrier growing like
+$L^{2/3}$ \cite{michnicki}, and stabilizer codes with translation and scale symmetry have a bounded barrier
+\cite{yoshida}.
+
+These scales are compatible with \thref{higher}. For a fixed number of qubits the planar upper bound allows a lifetime
+independent of the size. For $D=4$ a time $e^{cL}$ gives $u=cL+O(1)$, below the upper bound
+$C_\delta L^2\log^{14}(2+L)$.
 
 In higher dimensions a stabilizer logical operator fits in a slab of
 bounded thickness \cite[Proposition 1]{bt}. Sweeping it along a second
@@ -126,7 +148,7 @@ thermal encoding. The test is recovery of the entire register at
 entanglement fidelity $2/3$. Wang \cite[Theorems 23 and 29]{wanglife} gives the per-qubit ceiling
 $\log\kappa T\le\beta B_D+O(\log L)$ with $B_D=O(L^{D-2})$ for stabilizer codes, also for individual logical qubits.
 
-Wang also bounded joint Bell storage for
+Wang also bounded storage at fixed entanglement fidelity for
 stabilizer Hamiltonians in every $D\ge3$ and for commuting Hamiltonians
 in three dimensions \cite[Theorems 7.3, 8.1 and 10.1]{wang}.
 His survival bound \cite[Theorem 5.2]{survival} counts logical Pauli
@@ -144,7 +166,7 @@ logarithmic losses. A rate comparison for a classical error process
 does not by itself establish the matrix inequality used here; for the exact bath both hold (Section~\textup{\ref{discussion}}).
 
 In the commuting plane a complete local Davies bath already gives a linear one-qubit upper bound for arbitrary
-encodings \cite[Theorem A]{commuting}. Wang \cite[Eq.~(11.3)]{wang} proves, at fixed thickness, a joint Bell bound of
+encodings \cite[Theorem A]{commuting}. Wang \cite[Eq.~(11.3)]{wang} proves, at fixed thickness, an entanglement-fidelity bound of
 the form
 \[
  F\le 2^{-k}\exp\!\left(CN\,\frac{\log(2+z)}{1+z}\right),
@@ -154,14 +176,14 @@ where $B_t$ is fixed by thickness and microscopic parameters. At $F\ge2^{-k}+\de
 $\log(1+2^k\delta)\ge c_\delta k$ on the exponent. Inverting the increasing function $(1+z)/\log(2+z)$ gives the rate
 in Table~\textup{\ref{landscape}}, by substitution of a sufficiently large multiple of $(N/k)\log(2+N/k)$. His right-weighted
 unfiltered dissipation bound \cite[Eq.~(8.3)]{wang} differs from the averaged symmetric bound below. This sharper
-Bell estimate applies on the intersection of the hypotheses.
+entanglement-fidelity estimate applies on the intersection of the hypotheses.
 
 For general planar interactions, \cite[Theorems D and F(D)]{plane} already excludes superpolynomial single-qubit
 lifetimes, and in particular a self-correcting quantum memory. With a finite exponent $b_{\rm pl}$ depending only on
-$\beta$ and the local bounds, it gives a polynomial cutoff $N^{b_{\rm pl}}$ for one qubit and, from
+$\beta$ and the local bounds, it gives a polynomial lifetime bound $N^{b_{\rm pl}}$ for one qubit and, from
 $N^{b_{\rm pl}+2}$, diamond distance $O(N^{-7/2})$ to an entanglement-breaking channel. This is stronger for a single
-qubit. If $\log(2+N/k)=o((\log N)^{1/4})$, our cutoff $\exp(C\log^4(2+N/k))$ is $N^{o(1)}$, and hence lies below
-these polynomial cutoffs for all sufficiently large $N$.
+qubit. If $\log(2+N/k)=o((\log N)^{1/4})$, our bound $\exp(C\log^4(2+N/k))$ is $N^{o(1)}$, and hence lies below
+these polynomial bounds for all sufficiently large $N$.
 
 Our information estimate holds at all times. Measuring a quantum conditioning system can increase conditional mutual
 information. Thus the quantum register of \cite[Theorem D]{private} presents a further problem even once its

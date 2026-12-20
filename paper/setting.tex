@@ -1,5 +1,5 @@
 \section[Setting and assumptions]{Setting and assumptions}\label{setting}
-We use the dynamics and one-use tests of \cite[Section 2]{private}. We spell them out because changing which systems
+We use the dynamics and one-shot tests of \cite[Section 2]{private}. We spell them out because changing which systems
 the observer can access changes the question.
 \subsection{The lattice and its channel}
 \begin{ass}[Local interactions]\label{local}
@@ -30,15 +30,15 @@ environmental support of a finite-dimensional channel can be restricted to the s
 isometry over input and output. Measurements on this span extend to any larger dilation.
 \end{defn}
 
-\begin{ass}[Stationary Markov evolution]\label{markov}
+\begin{ass}[Gibbs-preserving Markov evolution]\label{markov}
 The completely positive trace-preserving propagators satisfy $\cN_{s,s}=\mathrm{id}$, compose at intermediate times, are absolutely continuous in each
 endpoint on compact intervals and satisfy the following equations almost everywhere.
 \[
  \partial_t\cN_{t,s}=\cL_{t*}\cN_{t,s},\qquad
  \partial_s\cN_{t,s}=-\cN_{t,s}\cL_{s*}.
 \]
-The locally integrable frozen generators $\cL_t$ in the Heisenberg picture generate unital
-completely positive semigroups and satisfy $\cL_{t*}\sigma=0$ almost everywhere. The star denotes trace duality.
+The locally integrable instantaneous generators $\cL_t$ in the Heisenberg picture generate unital
+completely positive semigroups and satisfy $\cL_{t*}\sigma=0$ almost everywhere. The star denotes trace duality. Detailed balance is not assumed.
 \end{ass}
 In particular $\cN_{t,s}(\sigma)=\sigma$ by the second equation. During the wait there is no intervention by the
 encoder or decoder. We allow any spatial range for the dynamics subject to the following bound.
@@ -92,11 +92,11 @@ $\{\alpha_v:v\in\mathbb R\}$ such that, with fixed $c_{\rm d}>0$, all system mat
  -\Re (X,\cL_t X)_{\KMS}
  \ \ge\ c_{\rm d}\int\cD(\cU X)\,\dd\mu_t(\cU).
 \end{equation}
-Here $\tau=\sigma$ on the system alone. The same filter parameters and dissipation constant apply throughout the family.
+Here $\tau=\sigma$ on the system alone, and the left side is the Dirichlet form of $\cL_t$. The same filter parameters and dissipation constant apply throughout the family.
 \end{ass}
 
 \subsection{An example with all energy differences}
-The complete exact Davies--Metropolis dynamics \cite{davies} provides a concrete case of the assumptions for
+The complete exact Davies--Metropolis dynamics \cite{davies}, the Davies generator with Metropolis rates and all single-site jump operators, provides a concrete case of the assumptions for
 noncommuting interactions too. We give the calculation of \cite[Proposition 2.6 and Lemma~B.1]{private} to fix the
 time normalization.
 
@@ -130,13 +130,13 @@ for $q(x)=e^{-2b_fx^2-x/2}$,
  =\tfrac12\sum_{j,x} e^{-2b_fx^2}\norm{[B,X]}_{\KMS}^2
  =-\Re(X,\cL_q X)_{\KMS}.
 \]
-For the second equality, cycling the trace gives
+For the second equality, cycling the trace gives the identities below. Reversing $x$ in the second sum then gives the
+same rate $q(x)$ in all three terms.
 \begin{align*}
  \norm{BX}_{\KMS}^2&=e^{-x/2}(X,B^\dagger B X)_{\KMS},\\
  \norm{XB}_{\KMS}^2&=e^{x/2}(X,XBB^\dagger)_{\KMS},\\
  (BX,XB)_{\KMS}&=e^{-x/2}(X,B^\dagger X B)_{\KMS}.
 \end{align*}
-Reverse $x$ in the second sum. All three terms now use the same rate $q(x)$.
 
 The difference rates $a-c_{\rm d} q$ are nonnegative because
 $-2b_f x^2+|x|/2\le1/(32b_f)$. They obey the same opposite-gap identity. Finally any unital completely positive map
@@ -168,7 +168,7 @@ average block error $p_e$ over these messages. The message is $\eps$-secret if
 \[
  \tfrac12\norm{\omega_{ME}-2^{-k}I_M\otimes\omega_E}_1\le\eps.
 \]
-In one-use lifetime statements we take $p_e$ and $\eps$ at most $1/16$ each.
+In one-shot lifetime statements we take $p_e$ and $\eps$ at most $1/16$ each.
 
 For $k$ qubits let $q=2^k$ and $\Phi_q$ denote the projector onto $q^{-1/2}\sum_{a=1}^q\ket a\ket a$. The recovered
 entanglement fidelity of encoder $\cE$ and decoder $\cR$ is

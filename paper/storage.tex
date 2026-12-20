@@ -1,6 +1,6 @@
-\section[Secret bits and qubits]{Private information limits secret bits and joint Bell storage}\label{storage}
+\section[Secret bits and qubits]{Private information limits secret bits and storage at fixed entanglement fidelity}\label{storage}
 Let $B_T$ denote an upper bound on $I(R:S_T\mid Z)$ with the measurement quantifiers of \thref{law}. We include the
-one-use reductions of \cite[Propositions 8.1 and 8.3]{private}. For the joint Bell test the relevant baseline depends
+one-shot reductions of \cite[Propositions 8.1 and 8.3]{private}. For the entanglement-fidelity test the relevant baseline depends
 on the entire register size.
 
 \begin{lem}[Secret messages]\label{secret}
@@ -19,8 +19,8 @@ $[2+\log(16\cdot17)]/16$ by $h_2(t)\le t\log(e/t)$. This is less than $(14/16)\l
 already for $k=1$.
 \end{proof}
 
-\begin{lem}[Joint Bell advantage]\label{bell}
-For $d=2^k$, $k\ge1$, the recovered Bell probability $F\ge1/d+\delta$ implies $B_T\ge c_\delta k$.
+\begin{lem}[Entanglement-fidelity advantage]\label{bell}
+For $d=2^k$, $k\ge1$, the recovered entanglement fidelity $F\ge1/d+\delta$ implies $B_T\ge c_\delta k$.
 \end{lem}
 \begin{proof}
 Decode after the waiting channel and condition on the bath outcome. Denote the decoded pair states by $\rho_z$.
@@ -30,7 +30,7 @@ $M,V$. For each fixed basis, $I(M:V\mid Z)\le B_T$ by data processing. The ensem
 The average match effect is $(I+d\Phi_d)/(d+1)$. Indeed the second moment of a Haar unit vector projector is
 $(I+\mathrm{Swap})/[d(d+1)]$ by the Gaussian moment computation of \lref{moments} below. Transpose the second factor
 and sum over the $d$ basis vectors. Thus the mean match probability is $p=(1+dF)/(d+1)$. For products of the two
-conditional marginals the mean is at most $2/(d+1)$ since a product has Bell probability at most $1/d$. Pinsker's
+conditional marginals the mean is at most $2/(d+1)$ since a product state has fidelity at most $1/d$ with the maximally entangled state. Pinsker's
 inequality applied to the binary match event and Jensen's inequality therefore give
 $B_T\ge2(d\delta/(d+1))^2$.
 

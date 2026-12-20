@@ -13,7 +13,9 @@ directory, an empty home directory and cache, the official toolchain through ela
 | `lake env lean -j1 -M6144 scripts/Audit.lean` | `PASS 1024 modules, 10318 compiled declarations, 8121 theorem constants`; no axiom other than `propext`, `Classical.choice` and `Quot.sound`; all six declarations of `comparator.json` present |
 | Peak resident memory of the Lean and Lake processes | 4.8 GB |
 
-The tested copy differs from this directory only in documentation: `README.md` has since been rewritten for
-publication, and five build-environment scripts used for the development checks were removed. Every other file,
-including all `.lean` files, `lakefile.lean`, `lake-manifest.json`, `lean-toolchain` and `scripts/Audit.lean`, has
-the same SHA-256 digest as in the tested copy. This receipt is not listed in `SHA256SUMS`.
+The tested copy differs from this directory only in documentation and comments: `README.md` has since been rewritten
+for publication; five build-environment scripts used for the development checks were removed; the install paths in
+`evidence/toolchain.log` are now written relative to `$ELAN_HOME`; and the module comment of `Hypotheses.lean` lost
+one word ("in this checkpoint"), which changes no declaration. Every other file, including every other `.lean` file,
+`lakefile.lean`, `lake-manifest.json`, `lean-toolchain` and `scripts/Audit.lean`, has the same SHA-256 digest as in
+the tested copy. This receipt is not listed in `SHA256SUMS`.
